@@ -1010,6 +1010,18 @@ h3 {
   opacity: 1;
 }
 
+.editions-band[data-active-edition="black-phoenix"]::before {
+  background: linear-gradient(135deg, rgba(0, 0, 0, .9), rgba(31, 14, 5, .78)), url("assets/Black Phoenix.jpg") center / cover no-repeat;
+}
+
+.biplano-page.black-phoenix-page {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .7), rgba(8, 5, 4, .97) 58%), url("assets/Black Phoenix.jpg") center top / cover fixed no-repeat;
+}
+
+html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
+  background: linear-gradient(180deg, rgba(255, 248, 240, .88), rgba(255, 248, 240, .96)), url("assets/Black Phoenix.jpg") center top / cover fixed no-repeat;
+}
+
 .editions-band.is-aura::before {
   background:
     linear-gradient(135deg, rgba(3, 9, 27, 0.94) 0%, rgba(7, 31, 58, 0.84) 48%, rgba(95, 54, 19, 0.78) 100%),
@@ -6910,4 +6922,332 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
   .studio-home-logo {
     width: min(54%, 220px);
   }
+}
+/* Product introduction. */
+#produto.intro-band {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 68vw, 800px);
+  padding: clamp(90px, 11vw, 160px) 0;
+  background: #211a17 url("assets/memora-arte-na-parede.png") center center / cover no-repeat;
+}
+
+#produto.intro-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 12, 12, .94) 0%, rgba(13, 12, 12, .78) 27%, rgba(13, 12, 12, .22) 55%, rgba(13, 12, 12, .08) 100%);
+}
+
+#produto .product-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+
+#produto .product-intro__copy {
+  position: relative;
+  z-index: 1;
+}
+
+#produto .product-intro__copy .eyebrow {
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+#produto .product-intro__copy h2 {
+  max-width: 700px;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+#produto .product-intro__copy > p:last-child {
+  max-width: 570px;
+  margin: 28px 0 0;
+  color: rgba(255, 255, 255, .86);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+  #produto .product-intro { grid-template-columns: 1fr; }
+  #produto.intro-band {
+    align-items: flex-end;
+    min-height: 760px;
+    background-position: center center;
+  }
+  #produto.intro-band::before {
+    background: linear-gradient(0deg, rgba(13, 12, 12, .96) 0%, rgba(13, 12, 12, .8) 32%, rgba(13, 12, 12, .08) 70%);
+  }
+}
+
+@media (max-width: 520px) {
+  #produto.intro-band { min-height: 700px; padding-block: 60px; }
+  #produto .product-intro { gap: 32px; }
+  #produto .product-intro__copy h2 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+}
+
+/* Product characteristics */
+.showcase.section-inner {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, .8fr);
+  gap: clamp(24px, 4vw, 60px);
+  min-height: 620px;
+  margin-block: clamp(48px, 7vw, 100px);
+  padding: clamp(36px, 5vw, 68px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #eee2dc url("assets/mosaico-memora-digital.png") center / cover no-repeat;
+  box-shadow: 0 24px 70px rgba(38, 25, 28, .12);
+}
+
+.showcase .product-panel {
+  min-height: 0;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.showcase .feature-stack {
+  position: relative;
+  gap: 12px;
+}
+
+.showcase .feature-stack article {
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 18px;
+  background: rgba(255, 250, 247, .78);
+  box-shadow: 0 10px 32px rgba(69, 43, 44, .07);
+  backdrop-filter: blur(16px);
+}
+
+.showcase .feature-stack span {
+  display: inline-grid;
+  width: 38px;
+  height: 34px;
+  place-items: center;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: #a82a44;
+  color: #fff;
+  font-size: .7rem;
+  letter-spacing: .04em;
+}
+
+.showcase .feature-stack h3 {
+  margin: 14px 0 8px;
+  color: #211b20;
+  font-size: clamp(1.22rem, 1.8vw, 1.6rem);
+}
+
+.showcase .feature-stack p {
+  color: #5e5256;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px), (orientation: portrait) {
+  .showcase.section-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+    padding: 0 0 20px;
+    background: #eee2dc url("assets/mosaico-memora-digital.png") left center / cover no-repeat;
+  }
+
+  .showcase .product-panel {
+    min-height: clamp(260px, 58vw, 420px);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .showcase .feature-stack {
+    margin: -24px 20px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .showcase.section-inner { margin-block: 40px; border-radius: 20px; }
+  .showcase .product-panel { min-height: 250px; }
+  .showcase .feature-stack { margin-inline: 14px; }
+}
+
+/* Six resources */
+#recursos.resources {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  gap: clamp(28px, 4vw, 48px);
+  min-height: min(900px, 100vh);
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(200px, 24vw, 320px) max(32px, calc((100% - 1180px) / 2)) clamp(42px, 5vw, 72px);
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 11, 11, .08) 0%, rgba(15, 11, 11, .38) 37%, rgba(15, 11, 11, .92) 100%),
+    url("assets/memora-rock-bar.png") center center / cover no-repeat,
+    #171414;
+  color: #fff;
+  box-shadow: none;
+}
+
+#recursos .section-heading {
+  display: flex;
+  min-height: 0;
+  max-width: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+#recursos .section-heading .eyebrow {
+  color: #ffb87c;
+}
+
+#recursos .section-heading h2 {
+  max-width: 740px;
+  color: #fff;
+  font-size: clamp(2.1rem, 4.5vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+#recursos .resource-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+}
+
+#recursos .resource-grid article,
+#recursos .resource-grid article:nth-child(2n),
+#recursos .resource-grid article:nth-child(3n) {
+  padding: 20px 24px 20px 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 0;
+  background: transparent;
+}
+
+#recursos .resource-grid h3 {
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+#recursos .resource-grid p {
+  color: #d2c7c1;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  #recursos.resources {
+    grid-template-columns: 1fr;
+    align-content: end;
+    min-height: 0;
+    padding: 300px 24px 48px;
+    background-position: center, center top, center;
+  }
+  #recursos .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  #recursos.resources { margin: 0; padding: 280px 20px 40px; border-radius: 0; }
+  #recursos .resource-grid { grid-template-columns: 1fr; }
+}
+
+/* Rotating resource descriptions leave the lower part of the photograph visible. */
+#recursos.resources {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .65fr);
+  align-content: start;
+  align-items: center;
+  min-height: min(900px, 100vh);
+  padding: clamp(85px, 12vh, 140px) max(32px, calc((100% - 1180px) / 2)) clamp(300px, 38vh, 400px);
+  background-image:
+    linear-gradient(90deg, rgba(15, 11, 11, .78), rgba(15, 11, 11, .46) 58%, rgba(15, 11, 11, .2)),
+    url("assets/memora-rock-bar.png");
+}
+
+#recursos .resource-rotator { min-width: 0; }
+
+#recursos .resource-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+#recursos .resource-grid article,
+#recursos .resource-grid article:nth-child(2n),
+#recursos .resource-grid article:nth-child(3n) {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 20px 0;
+  opacity: 0;
+  animation: resource-reveal 22.8s infinite both;
+}
+
+#recursos .resource-grid article:nth-child(2) { animation-delay: 3.8s; }
+#recursos .resource-grid article:nth-child(3) { animation-delay: 7.6s; }
+#recursos .resource-grid article:nth-child(4) { animation-delay: 11.4s; }
+#recursos .resource-grid article:nth-child(5) { animation-delay: 15.2s; }
+#recursos .resource-grid article:nth-child(6) { animation-delay: 19s; }
+#recursos .resource-rotator.is-paused article { animation-play-state: paused; }
+
+@keyframes resource-reveal {
+  0% { opacity: 0; transform: translateY(10px); }
+  1.754%, 14.912% { opacity: 1; transform: translateY(0); }
+  16.667%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+#recursos .resource-rotator__toggle {
+  margin-top: 12px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+#recursos .resource-rotator__toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  #recursos.resources {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 18px;
+    min-height: 760px;
+    padding: 72px 24px 320px;
+    background-position: center, center center;
+  }
+  #recursos .resource-rotator { max-width: 480px; }
+}
+
+@media (max-width: 520px) {
+  #recursos.resources { min-height: 720px; padding: 55px 20px 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recursos .resource-grid { gap: 0; }
+  #recursos .resource-grid article,
+  #recursos .resource-grid article:nth-child(n) {
+    grid-area: auto;
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+  #recursos .resource-rotator__toggle { display: none; }
 }

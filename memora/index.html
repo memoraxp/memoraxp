@@ -14,6 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="../memora-ecosystem.css">
+    <link rel="stylesheet" href="home-layout.css">
   </head>
   <body class="ecosystem-page ecosystem-page--memora">
     <header class="site-header ecosystem-header" data-ecosystem-header aria-label="Navegação principal">
@@ -122,13 +123,10 @@
       </section>
 
       <section class="intro-band" id="produto" aria-labelledby="product-title">
-        <div class="section-inner two-column">
-          <div>
+        <div class="section-inner product-intro">
+          <div class="product-intro__copy">
             <p class="eyebrow">objeto + plataforma</p>
             <h2 id="product-title">Uma nova mídia para artistas, eventos e comunidades.</h2>
-          </div>
-          <div class="intro-copy">
-            <img src="assets/pdf-img-005.png" alt="Aplicação visual Memora">
             <p>
               Cada Memora é uma pequena obra de arte com QR Code ou NFC: souvenir,
               credencial, mídia de lançamento, cápsula do tempo e ponto de encontro entre
@@ -139,9 +137,7 @@
       </section>
 
       <section class="showcase section-inner" aria-label="Demonstração visual do Memora">
-        <div class="product-panel">
-          <img src="assets/memora fk.png" alt="Token Memora hexagonal com arte impressa">
-        </div>
+        <div class="product-panel" role="img" aria-label="Mosaico de tokens Memora com símbolos de acesso digital"></div>
         <div class="feature-stack">
           <article>
             <span>01</span>
@@ -150,8 +146,8 @@
           </article>
           <article>
             <span>02</span>
-            <h3>Camadas funcionais</h3>
-            <p>Madeira tratada, núcleo de cortiça e acabamento pensado para toque, uso e exibição.</p>
+            <h3>Fino acabamento</h3>
+            <p>Uma souvenir colecionável com diversas funcionalidades.</p>
           </article>
           <article>
             <span>03</span>
@@ -180,6 +176,7 @@
           <p class="eyebrow">seis recursos</p>
           <h2 id="resources-title">Do copo sobre a mesa ao conteúdo exclusivo na mão.</h2>
         </div>
+        <div class="resource-rotator">
         <div class="resource-grid">
           <article>
             <h3>Arte</h3>
@@ -205,6 +202,8 @@
             <h3>Token</h3>
             <p>Chave autenticada para eventos, conteúdos digitais, controle de acesso e Memora ID.</p>
           </article>
+        </div>
+        <button class="resource-rotator__toggle" type="button" aria-pressed="false" hidden>Pausar animação</button>
         </div>
       </section>
 
@@ -258,6 +257,7 @@
                 <span>05</span>
                 Playoffs NBB
               </button>
+              <button class="edition-mobile-option" type="button" aria-pressed="false" data-edition-jump><span>06</span> Black Phoenix</button>
             </div>
             <div class="edition-track" data-edition-track>
               <article class="edition-slide is-active" data-edition-slide="toninho" aria-labelledby="toninho-title" aria-hidden="false">
@@ -424,6 +424,7 @@
                   </ul>
                 </div>
               </article>
+              <article class="edition-slide" data-edition-slide="black-phoenix" aria-labelledby="black-phoenix-title" aria-hidden="true"><div class="xp-layout"><div class="xp-copy"><p class="eyebrow">memora music</p><h2 id="black-phoenix-title" class="edition-logo-title"><img src="assets/Logotipo Black Phoenix Angular.png" alt="Black Phoenix"></h2><p>Black Phoenix é uma banda autoral de metal de Campina Grande. Esta edição reúne a identidade visual da banda e prepara um espaço para suas músicas, histórias e comunidade.</p><a class="primary-button edition-button" href="edicao-black-phoenix.html">Confira esta edição</a></div><div class="xp-media" aria-label="Peça Memora Black Phoenix"><img class="xp-logo" src="assets/Distintivo Black Phoenix.png" alt="Memora Black Phoenix"></div></div><div class="xp-objectives-wrap" id="edicao-black-phoenix"><h3>Nesta Edição:</h3><ul class="xp-objectives"><li>Token: acesso aos recursos digitais da edição.</li><li>Arte: capa e identidade visual da banda.</li><li>Cápsula do Tempo: espaço para registros e histórias.</li><li>Comunidade: conexão entre colecionadores e fãs.</li><li>Coaster: peça colecionável Memora Music.</li><li>Pagamentos: espaço para ações da banda.</li></ul></div></article>
             </div>
 
             <div class="edition-carousel-controls" aria-label="Navegar entre edições">
@@ -530,6 +531,7 @@
             <p>Acompanhamento de tokens, acesso em tempo real, mensagens, pagamentos e segurança do evento.</p>
             <p class="manager-entry-links">
               <a href="manager-toninho-borbo-biplano.html">Toninho Borbo</a>
+              <a href="manager-black-phoenix.html">Black Phoenix</a>
               <a href="manager-distance-and-belief.html">Arthur Miná</a>
               <a href="manager-fourkaos.html">Johnny</a>
               <a href="manager-aura.html">Guilherme</a>
@@ -564,6 +566,7 @@
 
         const routes = {
           toninho: "manager-toninho-borbo-biplano.html",
+          caio: "manager-black-phoenix.html",
           aura: "manager-aura.html",
           johnny: "manager-fourkaos.html",
           arthur: "manager-distance-and-belief.html",
@@ -748,6 +751,7 @@
         setActiveSlide(0);
       })();
     </script>
+    <script src="assets/resource-rotator.js"></script>
     <script src="assets/snap-scroll.js"></script>
     <script src="../memora-ecosystem.js"></script>
   </body>

@@ -5,7 +5,7 @@
     contact: ["Instagram @arthurmina", "WhatsApp: (83) 999139300"],
     role: "Colecionador de experiências",
     avatar: "assets/avatar.png",
-    stats: { Tokens: 5, XP: 1280, Memórias: 12, Eventos: 3 },
+    stats: { Tokens: 6, XP: 1280, Memórias: 12, Eventos: 3 },
   };
 
   const mockDifusora = [
@@ -39,8 +39,6 @@
     { title: "Cápsula do Tempo", text: "Nova Cápsula do Tempo disponivel em breve.", date: "18 jun" },
   ];
 
-  const state = { activeTokenIndex: 0 };
-  let hiveScrollFrame = 0;
 
   const escapeHtml = (value) =>
     String(value ?? "")
@@ -87,8 +85,6 @@
     return [...managerPosts, ...mockDifusora];
   };
 
-  const getHiveCells = () => Array.from(document.querySelectorAll("[data-token-index]"));
-
   const renderProfile = () => {
     const name = document.querySelector("[data-profile-name]");
     const handle = document.querySelector("[data-profile-handle]");
@@ -113,85 +109,6 @@
         .join("");
     }
   };
-
-  const syncHiveEdgePadding = () => {
-    const viewport = document.querySelector("[data-hive-viewport]");
-    const track = document.querySelector("[data-token-grid]");
-    const firstCell = getHiveCells()[0];
-    if (!viewport || !track || !firstCell) return;
-
-    const edgePadding = Math.max(0, (viewport.clientWidth - firstCell.offsetWidth) / 2);
-    track.style.paddingInline = `${edgePadding}px`;
-  };
-
-  const animateHiveScroll = (viewport, left, behavior) => {
-    window.cancelAnimationFrame(hiveScrollFrame);
-
-    if (behavior === "auto" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      viewport.scrollTo({ left, behavior: "auto" });
-      return;
-    }
-
-    const start = viewport.scrollLeft;
-    const distance = left - start;
-    const duration = 260;
-    const startedAt = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      viewport.scrollLeft = start + distance * eased;
-
-      if (progress < 1) {
-        hiveScrollFrame = window.requestAnimationFrame(tick);
-      }
-    };
-
-    hiveScrollFrame = window.requestAnimationFrame(tick);
-  };
-
-  const centerActiveCell = (behavior = "smooth") => {
-    const viewport = document.querySelector("[data-hive-viewport]");
-    const activeCell = document.querySelector("[data-token-index].is-active");
-    if (!viewport || !activeCell) return;
-
-    syncHiveEdgePadding();
-    const left = activeCell.offsetLeft - (viewport.clientWidth - activeCell.offsetWidth) / 2;
-    animateHiveScroll(viewport, left, behavior);
-  };
-
-  const syncTokenState = (options = {}) => {
-    const cells = getHiveCells();
-    const counter = document.querySelector("[data-token-counter]");
-    if (!cells.length) return;
-
-    if (counter) counter.textContent = `${state.activeTokenIndex + 1} / ${cells.length}`;
-
-    cells.forEach((cell, index) => {
-      const isActive = index === state.activeTokenIndex;
-      cell.classList.toggle("is-active", isActive);
-      if (isActive) {
-        cell.setAttribute("aria-current", "true");
-      } else {
-        cell.removeAttribute("aria-current");
-      }
-
-      if (isActive && options.flash) {
-        cell.classList.remove("is-flashing");
-        void cell.offsetWidth;
-        cell.classList.add("is-flashing");
-      }
-    });
-
-    if (options.scroll) centerActiveCell();
-  };
-
-  function setActiveToken(index) {
-    const cells = getHiveCells();
-    if (!cells.length) return;
-    state.activeTokenIndex = (index + cells.length) % cells.length;
-    syncTokenState({ scroll: true, flash: true });
-  }
 
   const getProfileMenuElements = () => ({
     button: document.querySelector("[data-profile-toggle]"),
@@ -287,15 +204,6 @@
     setProfileMenuOpen(false, options);
   };
 
-  const renderHive = () => {
-    getHiveCells().forEach((cell) => {
-      cell.addEventListener("click", () => setActiveToken(Number(cell.dataset.tokenIndex)));
-    });
-    window.addEventListener("resize", () => centerActiveCell("auto"));
-    syncTokenState();
-    requestAnimationFrame(() => centerActiveCell("auto"));
-  };
-
   const renderDifusora = () => {
     const feed = document.querySelector("[data-difusora-feed]");
     if (!feed) return;
@@ -359,8 +267,6 @@
   }
 
   const bindControls = () => {
-    document.querySelector("[data-token-prev]")?.addEventListener("click", () => setActiveToken(state.activeTokenIndex - 1));
-    document.querySelector("[data-token-next]")?.addEventListener("click", () => setActiveToken(state.activeTokenIndex + 1));
     document.querySelector("[data-profile-toggle]")?.addEventListener("click", toggleProfileMenu);
     if (document.querySelector("[data-difusora-feed]")) {
       document.querySelector("[data-difusora-clear]")?.addEventListener("click", clearDifusoraHistory);
@@ -383,7 +289,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderProfile();
-    renderHive();
     renderDifusora();
     renderUpdates();
     bindLocalActions();

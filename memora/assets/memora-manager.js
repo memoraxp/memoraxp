@@ -226,6 +226,17 @@
       memories: ["Entrevista de 2016 sobre Biplano", "Faixas favoritas do Toninho", "Registros da criação do album"],
     },
     {
+      id: "black-phoenix", name: "Edição Black Phoenix", module: "Music", status: "ativa",
+      image: "assets/Black Phoenix.jpg", tile: "assets/MC6.png",
+      wallpapers: [{ name: "Black Phoenix", src: "assets/Black Phoenix.jpg" }],
+      digitalCard: { front: "assets/MC6.png" },
+      managerPage: "manager-black-phoenix.html", publicPage: "edicao-black-phoenix.html",
+      titleLogo: "assets/Logotipo Black Phoenix Angular.png",
+      manager: { name: "Black Phoenix", type: "Manager da banda", contact: [], avatar: "assets/MC6.png", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
+      sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "BLPH", tokenTotal: 100, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 100, campaign: "A definir",
+      collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
+    },
+    {
       id: "playoffs-nbb",
       name: "Playoffs NBB ? Unifacisa x Corinthians",
       module: "Stage",
@@ -951,7 +962,7 @@
     document.querySelector('[data-section="arte"]').innerHTML = `
       <div class="manager-section-grid">
         ${renderEditionCoverCard(edition)}
-        <article class="manager-section-card manager-illustrator-card">
+        ${edition.id === "black-phoenix" ? "" : ` <article class="manager-section-card manager-illustrator-card">
           <strong class="manager-illustrator-title">Ilustrador</strong>
           <div class="manager-illustrator-avatar">
             <img src="assets/avatareldon.png" alt="Retrato do ilustrador Eldon Oliveira">
@@ -972,6 +983,7 @@
           </div>
         </article>
         ${renderWallpaperUploader(edition)}
+        `}
         ${renderDigitalCardUploads(edition)}
       </div>
       <div class="manager-section-actions">
@@ -1071,7 +1083,7 @@
     const capsuleSection = document.querySelector('[data-section="capsula"]');
     if (!capsuleSection) return;
     const dates = ["2026-03-14", "2026-06-12", "2026-08-15", "2026-09-06", "2026-09-22", "2026-10-03"];
-    const entries = [
+    const entries = edition.id === "black-phoenix" ? [] : [
       { text: `Início do arquivo da ${edition.name}.`, date: dates[0], image: edition.image, alt: `Capa da ${edition.name}` },
       ...edition.memories.map((text, index) => ({ text, date: dates[index + 1] })),
       { text: "Novas memórias da comunidade entram neste arquivo após curadoria.", date: dates[4] },

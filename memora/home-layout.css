@@ -1,0 +1,155 @@
+/* Proporções e ritmo visual exclusivos da página inicial. */
+.ecosystem-page--memora #top {
+  --home-space: clamp(64px, 7vw, 104px);
+}
+
+.ecosystem-page--memora #top > section:not(.login-screen) {
+  scroll-margin-top: 84px;
+}
+
+.ecosystem-page--memora .hero {
+  min-height: min(88svh, 860px);
+  padding-block: 130px 80px;
+}
+
+.ecosystem-page--memora #produto.intro-band {
+  min-height: clamp(500px, 52vw, 680px);
+  padding-block: var(--home-space);
+}
+
+.ecosystem-page--memora .showcase.section-inner {
+  width: 100%;
+  min-height: clamp(560px, 55vw, 760px);
+  margin: 0;
+  padding-inline: max(22px, calc((100% - 1180px) / 2));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ecosystem-page--memora .showcase .feature-stack {
+  align-self: center;
+  text-align: center;
+}
+
+.ecosystem-page--memora .hive-band,
+.ecosystem-page--memora .modules-band,
+.ecosystem-page--memora #xp,
+.ecosystem-page--memora .studio-home-band,
+.ecosystem-page--memora .apps,
+.ecosystem-page--memora .closing {
+  padding-block: var(--home-space);
+}
+
+.ecosystem-page--memora .hive-visual {
+  width: min(100%, 440px);
+  max-height: 440px;
+  justify-self: center;
+  padding: 0;
+  object-fit: contain;
+}
+
+.ecosystem-page--memora #recursos.resources {
+  align-content: center;
+  min-height: max(720px, 75.2vw);
+  padding-block: var(--home-space);
+  background-size: 100% 100%, 100% auto;
+  background-position: center, center bottom;
+  background-repeat: no-repeat;
+}
+
+.ecosystem-page--memora .section-heading {
+  max-width: 760px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.ecosystem-page--memora .module-grid article {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+.ecosystem-page--memora .module-grid span {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.ecosystem-page--memora #xp .xp-media {
+  width: min(100%, 520px);
+  justify-self: center;
+}
+
+.ecosystem-page--memora #xp .xp-logo {
+  width: min(100%, 380px);
+  justify-self: center;
+}
+
+.ecosystem-page--memora #xp .xp-objectives li {
+  min-height: 0;
+}
+
+.ecosystem-page--memora .studio-home-media {
+  min-height: clamp(360px, 39vw, 520px);
+}
+
+@media (max-width: 860px), (orientation: portrait) {
+  .ecosystem-page--memora #top {
+    --home-space: clamp(54px, 8vw, 76px);
+  }
+
+  .ecosystem-page--memora .hero {
+    min-height: 85svh;
+  }
+
+  .ecosystem-page--memora #produto.intro-band {
+    min-height: 600px;
+  }
+
+  .ecosystem-page--memora #recursos.resources {
+    min-height: 740px;
+    padding: var(--home-space) 24px;
+    background-size: 100% 100%, cover;
+    background-position: center, center;
+  }
+
+  .ecosystem-page--memora .showcase.section-inner {
+    min-height: 0;
+    padding: 0 0 var(--home-space);
+  }
+
+  .ecosystem-page--memora .module-grid article {
+    min-height: 0;
+  }
+
+  .ecosystem-page--memora .hive-visual {
+    width: min(100%, 360px);
+  }
+
+  .ecosystem-page--memora .studio-home-media {
+    min-height: clamp(320px, 64vw, 480px);
+  }
+}
+
+@media (max-width: 860px) {
+  .ecosystem-page--memora #recursos .resource-rotator__toggle {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ecosystem-page--memora .hero {
+    padding: 110px 18px 64px;
+  }
+
+  .ecosystem-page--memora #produto.intro-band {
+    min-height: 560px;
+  }
+
+  .ecosystem-page--memora #recursos.resources {
+    min-height: 680px;
+    padding: var(--home-space) 20px;
+  }
+
+  .ecosystem-page--memora .studio-home-media {
+    min-height: 300px;
+  }
+}

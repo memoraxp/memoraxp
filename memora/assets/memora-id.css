@@ -423,23 +423,7 @@ html.has-nav-scrolled .memora-id-profile-dock {
 
 .memora-id-hive-stage::before,
 .memora-id-hive-stage::after {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  bottom: 0;
-  width: clamp(34px, 8vw, 92px);
-  content: "";
-  pointer-events: none;
-}
-
-.memora-id-hive-stage::before {
-  left: 0;
-  background: linear-gradient(90deg, rgba(4, 8, 25, 0.92), transparent);
-}
-
-.memora-id-hive-stage::after {
-  right: 0;
-  background: linear-gradient(270deg, rgba(4, 8, 25, 0.92), transparent);
+  display: none;
 }
 
 .memora-id-hive-viewport {
@@ -454,22 +438,18 @@ html.has-nav-scrolled .memora-id-profile-dock {
 }
 
 .memora-id-hive-track {
-  --hive-cell-size: clamp(210px, 23vw, 286px);
+  --hive-cell-size: min(27vw, 230px);
   --hive-cell-height: calc(var(--hive-cell-size) * 0.8660254);
-  --hive-horizontal-lock: calc(var(--hive-cell-size) * -0.25);
-  --hive-vertical-lock: 25%;
-
-  display: flex;
-  width: max-content;
-  align-items: center;
-  min-height: calc(var(--hive-cell-size) * 1.36);
+  position: relative;
+  width: calc(var(--hive-cell-size) * 2.5);
+  height: calc(var(--hive-cell-height) * 2.5);
+  margin-inline: auto;
 }
 
 .memora-id-honeycomb-cell {
-  --cell-y: calc(var(--hive-vertical-lock) * -1);
   --cell-scale: 1;
 
-  position: relative;
+  position: absolute;
   z-index: 1;
   display: grid;
   width: var(--hive-cell-size);
@@ -479,18 +459,19 @@ html.has-nav-scrolled .memora-id-profile-dock {
   border: 0;
   padding: 0;
   background: transparent;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
   cursor: pointer;
   transition: filter 220ms ease, transform 220ms ease;
-  transform: translateY(var(--cell-y)) scale(var(--cell-scale));
+  transform: scale(var(--cell-scale));
 }
 
-.memora-id-honeycomb-cell + .memora-id-honeycomb-cell {
-  margin-left: var(--hive-horizontal-lock);
-}
-
-.memora-id-honeycomb-cell:nth-child(even) {
-  --cell-y: var(--hive-vertical-lock);
-}
+.memora-id-honeycomb-cell:nth-child(3n + 1) { left: 0; }
+.memora-id-honeycomb-cell:nth-child(3n + 2) { left: calc(var(--hive-cell-size) * 0.75); }
+.memora-id-honeycomb-cell:nth-child(3n) { left: calc(var(--hive-cell-size) * 1.5); }
+.memora-id-honeycomb-cell:nth-child(-n + 3) { top: 0; }
+.memora-id-honeycomb-cell:nth-child(n + 4) { top: var(--hive-cell-height); }
+.memora-id-honeycomb-cell:nth-child(2) { top: calc(var(--hive-cell-height) * 0.5); }
+.memora-id-honeycomb-cell:nth-child(5) { top: calc(var(--hive-cell-height) * 1.5); }
 
 .memora-id-honeycomb-cell img {
   position: absolute;
@@ -499,9 +480,16 @@ html.has-nav-scrolled .memora-id-profile-dock {
   display: block;
   width: 100%;
   height: 100%;
+  filter: brightness(0.35);
   pointer-events: none;
   transform: translate(-50%, -50%);
+  transition: filter 220ms ease;
   user-select: none;
+}
+
+.memora-id-honeycomb-cell:hover img,
+.memora-id-honeycomb-cell:focus-visible img {
+  filter: none;
 }
 
 .memora-id-honeycomb-cell--nbb img {
@@ -532,15 +520,13 @@ html.has-nav-scrolled .memora-id-profile-dock {
 }
 
 .memora-id-honeycomb-cell:hover,
-.memora-id-honeycomb-cell:focus-visible,
-.memora-id-honeycomb-cell.is-active {
+.memora-id-honeycomb-cell:focus-visible {
   z-index: 3;
   filter: drop-shadow(0 0 14px rgba(255, 177, 27, 0.42)) drop-shadow(0 20px 30px rgba(0, 0, 0, 0.28));
   outline: none;
   --cell-scale: 1.045;
 }
 
-.memora-id-honeycomb-cell.is-active::after,
 .memora-id-honeycomb-cell:focus-visible::after {
   opacity: 1;
 }
@@ -1024,12 +1010,11 @@ html.has-nav-scrolled .memora-id-profile-dock {
   }
 
   .memora-id-hive-viewport {
-    padding: 18px 42px;
+    padding: 24px 18px;
   }
 
   .memora-id-hive-track {
-    --hive-cell-size: clamp(176px, 58vw, 230px);
-    min-height: clamp(190px, 78vw, 280px);
+    --hive-cell-size: min(35vw, 230px);
   }
 
   .memora-id-resource-grid {
@@ -1256,13 +1241,8 @@ html.has-nav-scrolled .memora-id-profile-dock {
   }
 
   .memora-id-hive-viewport {
-    overflow-x: auto;
-    padding: 18px 34px;
-    scroll-snap-type: x proximity;
-  }
-
-  .memora-id-honeycomb-cell {
-    scroll-snap-align: center;
+    overflow: hidden;
+    padding: 24px 18px;
   }
 
   .memora-id-feed header,
@@ -1308,11 +1288,6 @@ html.has-nav-scrolled .memora-id-profile-dock {
     display: grid;
     justify-items: center;
     text-align: center;
-  }
-
-  .memora-id-hive-track {
-    --hive-cell-size: clamp(158px, 56vw, 210px);
-    min-height: clamp(176px, 74vw, 250px);
   }
 
   .memora-id-stats,
@@ -1445,5 +1420,223 @@ html.has-nav-scrolled .memora-id-profile-dock {
 @media (max-width: 430px) {
   .memora-id-contact-share {
     align-items: flex-start;
+  }
+}
+
+/* Memora ID: a quieter canvas for the collection and its updates. */
+.memora-id-page {
+  background: #080a13;
+  color: #f5f5fa;
+}
+
+.memora-id-header {
+  background: rgba(8, 10, 19, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+}
+
+.memora-id-hero {
+  background: transparent;
+  box-shadow: none;
+}
+
+.memora-id-hero::after {
+  display: none;
+}
+
+.memora-id-shell,
+.memora-id-shell:nth-of-type(3),
+.memora-id-band,
+.memora-id-feed-band {
+  background: transparent;
+}
+
+.memora-id-shell,
+.memora-id-band {
+  padding-block: clamp(72px, 9vw, 120px);
+}
+
+#colmeia {
+  padding-top: clamp(72px, 8vw, 112px);
+  background: radial-gradient(ellipse at 50% 48%, rgba(96, 51, 106, 0.2), transparent 52%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#colmeia::before,
+#updates::before {
+  position: absolute;
+  z-index: -1;
+  width: clamp(420px, 58vw, 800px);
+  aspect-ratio: 1;
+  content: "";
+  background: url("mlogo.png") center / contain no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+#colmeia::before {
+  top: 4%;
+  right: -22%;
+  transform: rotate(-16deg);
+}
+
+#updates {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#updates::before {
+  bottom: -46%;
+  left: -24%;
+  opacity: 0.045;
+  transform: rotate(18deg);
+}
+
+.memora-id-section-heading .eyebrow {
+  color: #df9fa9;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+.memora-id-section-heading h2 {
+  color: #f8f7fb;
+  font-size: clamp(2.8rem, 6vw, 5.25rem);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.memora-id-section-heading p:not(.eyebrow),
+.memora-id-band .memora-id-section-heading p:not(.eyebrow) {
+  color: #a8a9b8;
+  line-height: 1.7;
+}
+
+.memora-id-hive-stage {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.memora-id-hive-viewport {
+  padding-block: clamp(24px, 4vw, 42px);
+}
+
+.memora-id-feed-band {
+  border-block: 1px solid rgba(255, 255, 255, 0.07);
+  background: #0d0e19;
+}
+
+.memora-id-two-column {
+  grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1fr);
+  gap: clamp(48px, 8vw, 120px);
+  justify-items: stretch;
+  align-items: start;
+}
+
+.memora-id-two-column .memora-id-section-heading {
+  position: sticky;
+  top: 120px;
+  margin: 0;
+  text-align: left;
+}
+
+.memora-id-feed,
+.memora-id-timeline {
+  gap: 12px;
+}
+
+.memora-id-feed article,
+.memora-id-timeline li {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.memora-id-feed article {
+  padding: clamp(22px, 3vw, 30px);
+}
+
+.memora-id-feed p,
+.memora-id-timeline p {
+  color: #b8b8c5;
+  line-height: 1.7;
+}
+
+.memora-id-feed small,
+.memora-id-feed span,
+.memora-id-timeline time {
+  font-size: 0.8rem;
+  color: #a3a3b4;
+}
+
+.memora-id-timeline li {
+  padding: 24px 24px 24px 50px;
+}
+
+.memora-id-timeline li::before {
+  top: 29px;
+  left: 23px;
+  width: 8px;
+  background: #db8c9b;
+  box-shadow: 0 0 0 5px rgba(219, 140, 155, 0.12);
+}
+
+.memora-id-action-button {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #f5f5fa;
+  font-weight: 700;
+  padding-inline: 20px;
+}
+
+.memora-id-profile-trigger {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #171824;
+}
+
+.memora-id-profile-menu {
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(20, 20, 32, 0.97);
+  transition-duration: 300ms;
+}
+
+@media (max-width: 760px) {
+  .memora-id-shell,
+  .memora-id-band {
+    padding-block: 64px;
+  }
+
+  #colmeia {
+    padding-top: 72px;
+  }
+
+  #colmeia::before {
+    top: 12%;
+    right: -55%;
+    opacity: 0.055;
+  }
+
+  #updates::before {
+    bottom: -12%;
+    left: -65%;
+  }
+
+  .memora-id-two-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .memora-id-two-column .memora-id-section-heading {
+    position: static;
+  }
+
+  .memora-id-section-heading h2 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
   }
 }
