@@ -246,6 +246,15 @@
       collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
     },
     {
+      id: "vito-quintans", name: "Edição Vito Quintans", module: "Artist", status: "em preparação",
+      image: "assets/edicao-vito-quintans/imagens/obra.jpg", tile: "assets/edicao-vito-quintans/tokens/MC8.png",
+      wallpapers: [], digitalCard: { front: "assets/edicao-vito-quintans/tokens/MC8.png" },
+      managerPage: "manager-vito-quintans.html", publicPage: "edicao-vito-quintans.html",
+      manager: { name: "Vito Quintans", type: "Artista e realizador", contact: [], avatar: "assets/edicao-vito-quintans/imagens/retrato.jpg", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
+      sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "", tokenTotal: 0, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 0, campaign: "A definir",
+      collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
+    },
+    {
       id: "playoffs-nbb",
       name: "Playoffs NBB ? Unifacisa x Corinthians",
       module: "Stage",
@@ -971,7 +980,7 @@
     document.querySelector('[data-section="arte"]').innerHTML = `
       <div class="manager-section-grid">
         ${renderEditionCoverCard(edition)}
-        ${["black-phoenix", "alberto-mina"].includes(edition.id) ? "" : ` <article class="manager-section-card manager-illustrator-card">
+        ${["black-phoenix", "alberto-mina", "vito-quintans"].includes(edition.id) ? "" : ` <article class="manager-section-card manager-illustrator-card">
           <strong class="manager-illustrator-title">Ilustrador</strong>
           <div class="manager-illustrator-avatar">
             <img src="assets/home/avatareldon.png" alt="Retrato do ilustrador Eldon Oliveira">
@@ -1092,7 +1101,7 @@
     const capsuleSection = document.querySelector('[data-section="capsula"]');
     if (!capsuleSection) return;
     const dates = ["2026-03-14", "2026-06-12", "2026-08-15", "2026-09-06", "2026-09-22", "2026-10-03"];
-    const entries = ["black-phoenix", "alberto-mina"].includes(edition.id) ? [] : [
+    const entries = ["black-phoenix", "alberto-mina", "vito-quintans"].includes(edition.id) ? [] : [
       { text: `Início do arquivo da ${edition.name}.`, date: dates[0], image: edition.image, alt: `Capa da ${edition.name}` },
       ...edition.memories.map((text, index) => ({ text, date: dates[index + 1] })),
       { text: "Novas memórias da comunidade entram neste arquivo após curadoria.", date: dates[4] },

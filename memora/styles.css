@@ -1047,6 +1047,12 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
     #121318;
 }
 
+.editions-band[data-active-edition="vito-quintans"]::before {
+  background:
+    linear-gradient(90deg, rgba(19, 15, 17, 0.9), rgba(19, 15, 17, 0.6)),
+    url("assets/edicao-vito-quintans/imagens/atelie.jpg") center 58% / cover no-repeat;
+}
+
 .edition-carousel {
   position: relative;
   overflow: hidden;
@@ -6244,6 +6250,22 @@ html[data-manager-theme="light"] .biplano-page .digital-card-face::before {
   font-style: normal;
   font-weight: 400;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "RetroSignature";
+  src: url("assets/RetroSignature.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.ecosystem-page--memora #vito-title {
+  font-family: "RetroSignature", cursive;
+  font-size: clamp(3.1rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: none;
 }
 
 .editions-band.is-playoffs-nbb::before {

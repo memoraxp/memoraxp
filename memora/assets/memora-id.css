@@ -447,7 +447,7 @@ html.has-nav-scrolled .memora-id-profile-dock {
 }
 
 [data-token-grid] {
-  height: calc(var(--hive-cell-height) * 3);
+  height: calc(var(--hive-cell-height) * 3.5);
 }
 
 .memora-id-honeycomb-cell {
@@ -477,6 +477,7 @@ html.has-nav-scrolled .memora-id-profile-dock {
 .memora-id-honeycomb-cell:nth-child(2) { top: calc(var(--hive-cell-height) * 0.5); }
 .memora-id-honeycomb-cell:nth-child(5) { top: calc(var(--hive-cell-height) * 1.5); }
 [data-token-grid] .memora-id-honeycomb-cell:nth-child(7) { top: calc(var(--hive-cell-height) * 2); }
+[data-token-grid] .memora-id-honeycomb-cell:nth-child(8) { top: calc(var(--hive-cell-height) * 2.5); }
 
 .memora-id-honeycomb-cell--static { cursor: default; }
 
