@@ -1,0 +1,24 @@
+/* Tipografia compartilhada pelos quatro ambientes do ecossistema. */
+@font-face {
+  font-family: "Outfit";
+  src: url("memora/assets/Outfit-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit SemiBold";
+  src: url("memora/assets/Outfit-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+:is(.ecosystem-page--memora, .ecosystem-page--xp, .ecosystem-page--studio, .ecosystem-page--ticket, .soon-page) {
+  --ecosystem-font: "Outfit", Arial, sans-serif;
+  --font-main: "Outfit", Arial, sans-serif;
+  font-family: "Outfit", Arial, sans-serif;
+}
+:is(.ecosystem-page--memora, .ecosystem-page--xp, .ecosystem-page--studio, .ecosystem-page--ticket, .soon-page) :is(h1, h2, h3, h4, h5, h6, strong, b, blockquote, .hero-subtitle, .hero-title, .eyebrow, .section-kicker, .event-kicker, .panel-kicker, .small-label, .community-line, .universe-list span, .category-detail strong, .ticket-brand, .ticket-back span) {
+  font-family: "Outfit SemiBold", Arial, sans-serif;
+  font-weight: 600;
+}

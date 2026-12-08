@@ -406,3 +406,48 @@ h2 span { color: var(--memora-red); }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Colmeia de valores: seis favos conectados à marca central. */
+.values-hive-viewport { min-width: 0; overflow-x: auto; padding: 14px; scrollbar-width: thin; scrollbar-color: #aa1738 #191015; }
+.values-hive {
+  position: relative; display: block; width: 100%; min-width: 480px; max-width: 700px;
+  aspect-ratio: 2.5 / 2.5980762; height: auto; margin: 0 auto; padding: 0;
+}
+.value-card, .value-center {
+  position: absolute; display: flex; width: 40%; height: 33.333333%; min-height: 0;
+  padding: 12px 7%; border: 0; border-radius: 0;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.value-card { z-index: 1; isolation: isolate; background: #a81131; transition: background .2s ease, filter .2s ease, transform .2s ease; }
+.value-card::after { display: block; inset: 2px; background: #0b090a; transition: background .2s ease; }
+.value-card:hover, .value-card:focus-visible { z-index: 3; outline: none; background: #ff1745; filter: drop-shadow(0 0 12px rgba(255,23,69,.5)); transform: scale(1.045); }
+.value-card:hover::after, .value-card:focus-visible::after { background: #310812; }
+.value-card:hover p, .value-card:focus-visible p { color: #eee; }
+.value-card svg { flex: 0 0 auto; }
+.value-card h3 { max-width: none; font-size: clamp(.56rem, .7vw, .7rem); letter-spacing: .08em; }
+.value-card p { width: 140px; max-width: 100%; font-size: clamp(.55rem, .65vw, .66rem); }
+.value-center { z-index: 1; left: 30%; top: 33.333333%; background: #25050c; }
+.value-center img { width: min(58%, 104px); }
+.value-connection { left: 30%; top: 0; }
+.value-time { left: 0; top: 16.666667%; }
+.value-innovation { left: 60%; top: 16.666667%; }
+.value-access { left: 0; top: 50%; }
+.value-comfort { left: 60%; top: 50%; }
+.value-creativity { left: 30%; top: 66.666667%; }
+@media (max-width: 760px) {
+  .values-hive-viewport { margin-inline: -8px; }
+  .value-card h3 { font-size: .62rem; }
+  .value-card p { font-size: .59rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .value-card, .value-card::after { transition: none; }
+}
+/* Tipografia de títulos compartilhada pelo ecossistema Memora. */
+@font-face {
+  font-family: "Outfit SemiBold";
+  src: url("../../../memora/assets/Outfit-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+h1, h2, h3, h4, h5, h6 { font-family: "Outfit SemiBold", Arial, sans-serif; font-weight: 600; }

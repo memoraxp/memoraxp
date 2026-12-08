@@ -33,7 +33,7 @@
     name: "Guilherme",
     type: "Manager da banda Aura",
     contact: ["Instagram @aura.banda", "WhatsApp: (83) 98888-1200", "guilherme@memora.app"],
-    avatar: "assets/avatar.png",
+    avatar: "assets/home/avatar.png",
     stats: {
       Edições: 1,
       "Vendas totais": 42,
@@ -48,24 +48,24 @@
       name: "Edição Aura",
       module: "Artist",
       status: "ativa",
-      image: "assets/Capa.jpg",
+      image: "assets/edicao-distance-and-belief/imagens/Capa.jpg",
       digitalCard: {
-        front: "assets/WP04.png",
-        back: "assets/WP03.png",
+        front: "assets/edicao-aura/wallpapers/WP04.png",
+        back: "assets/edicao-aura/wallpapers/WP03.png",
       },
       wallpapers: [
-        { name: "WP03.png", src: "assets/WP03.png" },
-        { name: "WP04.png", src: "assets/WP04.png" },
+        { name: "WP03.png", src: "assets/edicao-aura/wallpapers/WP03.png" },
+        { name: "WP04.png", src: "assets/edicao-aura/wallpapers/WP04.png" },
       ],
-      tile: "assets/MC1.png",
+      tile: "assets/edicao-aura/tokens/MC1.png",
       managerPage: "manager-aura.html",
       publicPage: "edicao-aura.html",
-      titleLogo: "assets/Aura logo.png",
+      titleLogo: "assets/edicao-aura/logo/Aura logo.png",
       manager: {
         name: "Guilherme",
         type: "Manager da banda Aura",
         contact: ["Instagram @aura.banda", "WhatsApp: (83) 98888-1200", "guilherme@memora.app"],
-        avatar: "assets/avatar.png",
+        avatar: "assets/home/avatar.png",
         stats: { Edições: 1, "Vendas totais": 42,
       "Tokens ativos": 31, Comunidade: 537 },
       },
@@ -95,20 +95,20 @@
       name: "Edição Distance And Belief",
       module: "Music",
       status: "ativa",
-      image: "assets/Capa.jpg",
+      image: "assets/edicao-distance-and-belief/imagens/Capa.jpg",
       wallpapers: [
-        { name: "WP01.png", src: "assets/WP01.png" },
-        { name: "WP02.png", src: "assets/WP02.png" },
+        { name: "WP01.png", src: "assets/edicao-toninho-borbo-biplano/wallpapers/WP01.png" },
+        { name: "WP02.png", src: "assets/edicao-toninho-borbo-biplano/wallpapers/WP02.png" },
       ],
-      tile: "assets/MC2.png",
+      tile: "assets/edicao-distance-and-belief/tokens/MC2.png",
       managerPage: "manager-distance-and-belief.html",
       publicPage: "edicao-distance-and-belief.html",
-      titleLogo: "assets/distance.png",
+      titleLogo: "assets/edicao-distance-and-belief/logo/distance.png",
       manager: {
         name: "Arthur Miná",
         type: "Manager da edição Distance And Belief",
         contact: ["Instagram @arthurmina", "WhatsApp: (83) 99913-9300", "arthur@memora.app"],
-        avatar: "assets/avatar.png",
+        avatar: "assets/home/avatar.png",
         stats: { Edições: 1, "Vendas totais": 57,
       "Tokens ativos": 36, Comunidade: 3 },
       },
@@ -138,21 +138,21 @@
       name: "Edição Fourkaos",
       module: "Stage",
       status: "ativa",
-      image: "assets/fourkaos-background.jpg",
-      digitalCard: { front: "assets/WP07.png", back: "assets/WP08.png" },
+      image: "assets/edicao-fourkaos/imagens/fourkaos-background.jpg",
+      digitalCard: { front: "assets/edicao-fourkaos/wallpapers/WP07.png", back: "assets/edicao-fourkaos/wallpapers/WP08.png" },
       wallpapers: [
-        { name: "WP07.png", src: "assets/WP07.png" },
-        { name: "WP08.png", src: "assets/WP08.png" },
+        { name: "WP07.png", src: "assets/edicao-fourkaos/wallpapers/WP07.png" },
+        { name: "WP08.png", src: "assets/edicao-fourkaos/wallpapers/WP08.png" },
       ],
-      tile: "assets/MC3.png",
+      tile: "assets/edicao-fourkaos/tokens/MC3.png",
       managerPage: "manager-fourkaos.html",
       publicPage: "edicao-fourkaos.html",
-      titleLogo: "assets/LOGO FOURKAOS.png",
+      titleLogo: "assets/edicao-fourkaos/logo/LOGO FOURKAOS.png",
       manager: {
         name: "Johnny",
         type: "Manager da banda Fourkaos",
         contact: ["Instagram @fourkaos", "WhatsApp: (83) 98844-9000", "johnny@memora.app"],
-        avatar: "assets/avatar.png",
+        avatar: "assets/home/avatar.png",
         stats: { Edições: 1, "Vendas totais": 68,
       "Tokens ativos": 24, Comunidade: 3 },
       },
@@ -182,20 +182,20 @@
       name: "Edição Toninho Borbo | Biplano",
       module: "Music",
       status: "ativa",
-      image: "assets/Capatoninho.jpg",
+      image: "assets/edicao-toninho-borbo-biplano/imagens/Capatoninho.jpg",
       wallpapers: [
-        { name: "WP01.png", src: "assets/WP01.png" },
-        { name: "WP02.png", src: "assets/WP02.png" },
+        { name: "WP01.png", src: "assets/edicao-toninho-borbo-biplano/wallpapers/WP01.png" },
+        { name: "WP02.png", src: "assets/edicao-toninho-borbo-biplano/wallpapers/WP02.png" },
       ],
-      tile: "assets/MC4.png",
+      tile: "assets/edicao-toninho-borbo-biplano/tokens/MC4.png",
       managerPage: "manager-toninho-borbo-biplano.html",
       publicPage: "edicao-toninho-borbo-biplano.html",
-      titleLogo: "assets/toninho-biplano-logo.png",
+      titleLogo: "assets/edicao-toninho-borbo-biplano/logo/toninho-biplano-logo.png",
       manager: {
         name: "Toninho Borbo",
         type: "Manager da edição Biplano",
         contact: ["Instagram @toninhoborbo", "WhatsApp: (83) 98800-1978", "toninho@memora.app"],
-        avatar: "assets/avatar.png",
+        avatar: "assets/home/avatar.png",
         stats: { Edições: 1, "Vendas totais": 67,
       "Tokens ativos": 0, Comunidade: 3 },
       },
@@ -227,13 +227,22 @@
     },
     {
       id: "black-phoenix", name: "Edição Black Phoenix", module: "Music", status: "ativa",
-      image: "assets/Black Phoenix.jpg", tile: "assets/MC6.png",
-      wallpapers: [{ name: "Black Phoenix", src: "assets/Black Phoenix.jpg" }],
-      digitalCard: { front: "assets/MC6.png" },
+      image: "assets/edicao-black-phoenix/imagens/Black Phoenix.jpg", tile: "assets/edicao-black-phoenix/tokens/MC6.png",
+      wallpapers: [{ name: "Black Phoenix", src: "assets/edicao-black-phoenix/imagens/Black Phoenix.jpg" }],
+      digitalCard: { front: "assets/edicao-black-phoenix/tokens/MC6.png" },
       managerPage: "manager-black-phoenix.html", publicPage: "edicao-black-phoenix.html",
-      titleLogo: "assets/Logotipo Black Phoenix Angular.png",
-      manager: { name: "Black Phoenix", type: "Manager da banda", contact: [], avatar: "assets/MC6.png", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
+      titleLogo: "assets/edicao-black-phoenix/logo/Logotipo Black Phoenix Angular.png",
+      manager: { name: "Black Phoenix", type: "Manager da banda", contact: [], avatar: "assets/edicao-black-phoenix/tokens/MC6.png", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
       sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "BLPH", tokenTotal: 100, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 100, campaign: "A definir",
+      collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
+    },
+    {
+      id: "alberto-mina", name: "Edição Alberto Miná", module: "Artist", status: "em preparação",
+      image: "assets/edicao-alberto-mina/treino.jpg", tile: "assets/edicao-alberto-mina/tokens/MC7.png",
+      wallpapers: [], digitalCard: { front: "assets/edicao-alberto-mina/tokens/MC7.png" },
+      managerPage: "manager-alberto-mina.html", publicPage: "edicao-alberto-mina.html",
+      manager: { name: "Alberto Miná", type: "Realizador da edição Alberto Miná", contact: [], avatar: "assets/edicao-alberto-mina/tokens/MC7.png", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
+      sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "", tokenTotal: 0, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 0, campaign: "A definir",
       collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
     },
     {
@@ -241,15 +250,15 @@
       name: "Playoffs NBB ? Unifacisa x Corinthians",
       module: "Stage",
       status: "ativa",
-      image: "assets/CF.jpg",
-      digitalCard: { front: "assets/WPF1.png", back: "assets/MF2.png" },
-      wallpapers: [{ name: "WPF1", src: "assets/WPF1.png" }, { name: "MF2", src: "assets/MF2.png" }],
-      tile: "assets/MC5.png",
+      image: "assets/edicao-playoffs-nbb/imagens/CF.jpg",
+      digitalCard: { front: "assets/edicao-playoffs-nbb/wallpapers/WPF1.png", back: "assets/edicao-playoffs-nbb/wallpapers/MF2.png" },
+      wallpapers: [{ name: "WPF1", src: "assets/edicao-playoffs-nbb/wallpapers/WPF1.png" }, { name: "MF2", src: "assets/edicao-playoffs-nbb/wallpapers/MF2.png" }],
+      tile: "assets/edicao-playoffs-nbb/tokens/MC5.png",
       managerPage: "manager-playoffs-nbb.html",
       publicPage: "edicao-playoffs-nbb.html",
-      titleLogo: "assets/logounifacisa.png",
+      titleLogo: "assets/edicao-playoffs-nbb/logo/logounifacisa.png",
       titleLogoAlt: "Unifacisa",
-      manager: { name: "Unifacisa", type: "Realizador da edi??o Playoffs NBB", contact: ["Memora Stage", "Opera??o do evento", "facisa@memora.app"], avatar: "assets/playoffs-nbb-token.png", stats: { "Edi??es": 1, "Tokens totais": 300, "Tokens ativados": 225, Comunidade: 225 } },
+      manager: { name: "Unifacisa", type: "Realizador da edi??o Playoffs NBB", contact: ["Memora Stage", "Opera??o do evento", "facisa@memora.app"], avatar: "assets/edicao-playoffs-nbb/tokens/m5.png", stats: { "Edi??es": 1, "Tokens totais": 300, "Tokens ativados": 225, Comunidade: 225 } },
       sold: 225, activeTokens: 225, unitPrice: 40, tokenCode: "NBB", tokenTotal: 300,
       qrReads: 744, checkins: 318, revenue: "R$ 18.600,00", emergency: 19, stock: 75,
       campaign: "Cr?ditos do evento em modo de prot?tipo",
@@ -370,13 +379,13 @@
   const isScopedManagerPage = () => Boolean(scopedEditionId());
   const editionIndexById = (id) => editions.findIndex((edition) => edition.id === id);
   const hasTokenInventory = (edition) => Boolean(edition.tokenCode && edition.tokenTotal);
-  const tokenTotalForEdition = (edition) => Number(edition.tokenTotal || edition.sold + edition.stock || 100);
+  const tokenTotalForEdition = (edition) => Number(edition.tokenTotal ?? (edition.sold + edition.stock || 100));
   const digitalCardStorageKey = (side, edition = activeEdition()) => `memora:${edition.id}:card${side === "front" ? "Front" : "Back"}`;
   const editionCoverStorageKey = (edition = activeEdition()) => `memora:${edition.id}:editionCover`;
   const editionCoverConfiguredStorageKey = (edition = activeEdition()) => `memora:${edition.id}:editionCoverConfigured`;
   const fallbackWallpapers = [
-    { name: "WP01.png", src: "assets/WP01.png" },
-    { name: "WP02.png", src: "assets/WP02.png" },
+    { name: "WP01.png", src: "assets/edicao-toninho-borbo-biplano/wallpapers/WP01.png" },
+    { name: "WP02.png", src: "assets/edicao-toninho-borbo-biplano/wallpapers/WP02.png" },
   ];
   const wallpaperStorageKey = (edition = activeEdition()) => `memora:${edition.id}:wallpapers`;
   const wallpaperConfiguredStorageKey = (edition = activeEdition()) => `memora:${edition.id}:wallpapersConfigured`;
@@ -430,7 +439,7 @@
     if (heroCopy) heroCopy.textContent = `Painel de ${managerName} para operar ${edition.name}, acompanhar a comunidade e publicar comunicados na Difusora.`;
 
     const heroStatus = document.querySelector(".manager-hero-status span");
-    if (heroStatus) heroStatus.textContent = "edição ativa";
+    if (heroStatus) heroStatus.textContent = `edição ${edition.status}`;
 
     const heroHint = document.querySelector(".manager-hero-status small");
     if (heroHint) heroHint.textContent = isScopedManagerPage() ? "Esta Colmeia mostra apenas o favo desta edição." : "Selecione um favo para abrir o painel da edição.";
@@ -962,10 +971,10 @@
     document.querySelector('[data-section="arte"]').innerHTML = `
       <div class="manager-section-grid">
         ${renderEditionCoverCard(edition)}
-        ${edition.id === "black-phoenix" ? "" : ` <article class="manager-section-card manager-illustrator-card">
+        ${["black-phoenix", "alberto-mina"].includes(edition.id) ? "" : ` <article class="manager-section-card manager-illustrator-card">
           <strong class="manager-illustrator-title">Ilustrador</strong>
           <div class="manager-illustrator-avatar">
-            <img src="assets/avatareldon.png" alt="Retrato do ilustrador Eldon Oliveira">
+            <img src="assets/home/avatareldon.png" alt="Retrato do ilustrador Eldon Oliveira">
           </div>
           <div class="manager-illustrator-info">
             <div class="manager-illustrator-heading">
@@ -982,8 +991,8 @@
             <a class="manager-illustrator-instagram" href="https://www.instagram.com/eldon.art/" target="_blank" rel="noopener">Acessar perfil do Instagram</a>
           </div>
         </article>
-        ${renderWallpaperUploader(edition)}
         `}
+        ${edition.id === "black-phoenix" ? "" : renderWallpaperUploader(edition)}
         ${renderDigitalCardUploads(edition)}
       </div>
       <div class="manager-section-actions">
@@ -1083,7 +1092,7 @@
     const capsuleSection = document.querySelector('[data-section="capsula"]');
     if (!capsuleSection) return;
     const dates = ["2026-03-14", "2026-06-12", "2026-08-15", "2026-09-06", "2026-09-22", "2026-10-03"];
-    const entries = edition.id === "black-phoenix" ? [] : [
+    const entries = ["black-phoenix", "alberto-mina"].includes(edition.id) ? [] : [
       { text: `Início do arquivo da ${edition.name}.`, date: dates[0], image: edition.image, alt: `Capa da ${edition.name}` },
       ...edition.memories.map((text, index) => ({ text, date: dates[index + 1] })),
       { text: "Novas memórias da comunidade entram neste arquivo após curadoria.", date: dates[4] },
@@ -1113,7 +1122,7 @@
       if (isActive) cell.setAttribute("aria-current", "true");
       else cell.removeAttribute("aria-current");
     });
-    document.querySelector("[data-edition-counter]").textContent = `${state.activeIndex + 1} / ${editions.length}`;
+    document.querySelector("[data-edition-counter]").textContent = isScopedManagerPage() ? "1 / 1" : `${state.activeIndex + 1} / ${editions.length}`;
     document.querySelector("[data-edition-prev]").hidden = isScopedManagerPage();
     document.querySelector("[data-edition-next]").hidden = isScopedManagerPage();
     renderPanel();

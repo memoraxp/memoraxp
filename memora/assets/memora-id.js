@@ -4,7 +4,7 @@
     memoraId: "@arthur.memora",
     contact: ["Instagram @arthurmina", "WhatsApp: (83) 999139300"],
     role: "Colecionador de experiências",
-    avatar: "assets/avatar.png",
+    avatar: "assets/home/avatar.png",
     stats: { Tokens: 6, XP: 1280, Memórias: 12, Eventos: 3 },
   };
 

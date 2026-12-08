@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Typographica";
-  src: url("../../../assets/TypoGraphica.otf") format("opentype");
+  src: url("../../../memora/assets/TypoGraphica.otf") format("opentype");
   font-display: swap;
 }
 
@@ -226,7 +226,7 @@ button { cursor: pointer; }
 .phone-speaker { position: absolute; z-index: 3; top: 18px; left: 50%; width: 54px; height: 7px; border-radius: 99px; background: #333; transform: translateX(-50%); }
 .phone-screen > small { color: var(--text-light); font-size: 8px; }
 .phone-screen > h3 { margin: 5px 0 19px; font-size: 19px; }
-.mini-ticket { height: 225px; display: flex; flex-direction: column; justify-content: end; padding: 16px; border-radius: 18px; color: #fff; background: linear-gradient(160deg, rgba(255,37,56,.78), rgba(45,18,91,.94)), url("../../../assets/fourkaos-background.jpg") center/cover; }
+.mini-ticket { height: 225px; display: flex; flex-direction: column; justify-content: end; padding: 16px; border-radius: 18px; color: #fff; background: linear-gradient(160deg, rgba(255,37,56,.78), rgba(45,18,91,.94)), url("../../../memora/assets/edicao-fourkaos/imagens/fourkaos-background.jpg") center/cover; }
 .mini-ticket span { font-size: 7px; letter-spacing: .08em; }
 .mini-ticket strong { margin: 5px 0; font-size: 16px; }
 .mini-ticket small { color: #ddd4e7; }
@@ -561,3 +561,13 @@ button { cursor: pointer; }
 .soon-card > a:first-child img { width: 100%; height: 50px; object-fit: contain; }
 .soon-card h1 { margin: 19px 0; font-size: clamp(42px, 7vw, 67px); line-height: 1; letter-spacing: -.055em; }
 .soon-card p { max-width: 500px; margin: 0 auto 29px; color: var(--text-secondary); line-height: 1.7; }
+
+/* Tipografia de títulos compartilhada pelo ecossistema Memora. */
+@font-face {
+  font-family: "Outfit SemiBold";
+  src: url("../../../memora/assets/Outfit-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+h1, h2, h3, h4, h5, h6 { font-family: "Outfit SemiBold", Arial, sans-serif; font-weight: 600; }

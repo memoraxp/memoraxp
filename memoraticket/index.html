@@ -16,6 +16,7 @@
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="../memora-ecosystem.js" defer></script>
+  <link rel="stylesheet" href="../memora-typography.css">
 </head>
 <body class="ecosystem-page ecosystem-page--ticket">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -39,9 +40,10 @@
             <a href="../memora/index.html">Memora</a>
             <a href="../memorastudio/index.html">Memora Studio</a>
             <a href="index.html" aria-current="page">Memora Ticket</a>
+            <a href="../memora/memoraxp.html">Memora XP</a>
           </div>
         </div>
-        <a class="location-pill" href="#eventos" aria-label="Alterar localização">
+        <a class="location-pill" href="#eventos" aria-label="Ver eventos">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <span>São Paulo</span>
           <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
@@ -56,7 +58,7 @@
     </div>
 
     <nav class="mobile-nav ecosystem-mobile-menu" id="ticket-mobile-menu" aria-label="Navegação móvel" data-ecosystem-mobile-menu hidden>
-      <a href="#eventos" aria-label="Alterar localização">Localização: São Paulo</a>
+      <a href="#eventos" aria-label="Ver eventos">Eventos em destaque</a>
       <a href="#eventos">Eventos</a>
       <a href="#memorias">Como funciona</a>
       <a href="#organizadores">Para organizadores</a>
@@ -66,6 +68,7 @@
         <a href="../memora/index.html">Memora</a>
         <a href="../memorastudio/index.html">Memora Studio</a>
         <a href="index.html" aria-current="page">Memora Ticket</a>
+        <a href="../memora/memoraxp.html">Memora XP</a>
       </span>
     </nav>
   </header>
@@ -92,14 +95,14 @@
         </div>
 
         <div class="hero-visual" aria-label="Destaques Memora Ticket">
-          <div class="hero-orbit hero-orbit-one"></div>
-          <div class="hero-orbit hero-orbit-two"></div>
+          <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
           <div class="hero-hex-frame hex-frame">
             <article class="featured-card hex-primary">
-              <img src="../assets/fourkaos-background.jpg" alt="Show com luzes vermelhas e azuis">
+              <img src="../memora/assets/edicao-fourkaos/imagens/fourkaos-band.jpg" alt="Fourkaos — Live Experience">
               <div class="featured-overlay"></div>
               <div class="featured-top">
-                <button type="button" class="heart-button" aria-label="Favoritar evento">♡</button>
+                <button type="button" class="heart-button" aria-label="Favoritar Noites que ficam" aria-pressed="false" data-favorite="Noites que ficam">♡</button>
               </div>
               <div class="featured-content">
                 <span class="event-kicker">Música • São Paulo</span>
@@ -111,7 +114,8 @@
           </div>
           <div class="hero-node hero-highlight hex-icon"><span>★</span><strong>Em destaque</strong></div>
           <div class="hero-node floating-memory hex-icon"><span>♥</span><strong>Sua memória</strong><small>após o evento</small></div>
-          <div class="hero-node floating-ticket hex-icon"><small>a partir de</small><strong>R$ 120</strong></div>
+          <div class="hero-node floating-ticket hex-icon"><small>a partir de</small><strong>R$ 80,00</strong></div>
+          <div class="hero-carousel-controls" aria-label="Controles dos eventos em destaque"><button type="button" data-hero-previous aria-label="Evento anterior">←</button><span data-hero-counter>01 / 04</span><button type="button" data-hero-next aria-label="Próximo evento">→</button><button type="button" data-hero-pause aria-label="Pausar apresentação" aria-pressed="false">Ⅱ</button></div>
         </div>
       </div>
     </section>
@@ -120,12 +124,8 @@
       <div class="container">
         <div class="section-heading inline-heading">
           <div><span class="section-kicker">Explore</span><h2 id="categories-title">Encontre seu próximo momento</h2></div>
-          <div class="slider-controls" aria-label="Navegar pelas categorias">
-            <button type="button" data-category-scroll="previous" aria-label="Ver categorias anteriores">←</button>
-            <button type="button" data-category-scroll="next" aria-label="Ver próximas categorias">→</button>
-          </div>
         </div>
-        <div class="category-row" id="category-row"></div>
+        <div class="category-hive-layout"><div class="category-hive-navigation"><div class="category-viewport" id="category-viewport"><div class="category-row" id="category-row" aria-label="Categorias de eventos"></div></div><div class="category-navigation-controls" aria-label="Navegar pelas categorias"><button type="button" data-category-scroll="previous" aria-label="Ver categorias anteriores">←</button><span>Deslize para explorar</span><button type="button" data-category-scroll="next" aria-label="Ver próximas categorias">→</button></div></div><div class="category-detail" aria-hidden="true"><span>Explore por categoria</span><strong id="category-name">Todos</strong><small>Escolha um favo para descobrir eventos.</small></div></div>
       </div>
     </section>
 
@@ -158,7 +158,7 @@
           <div class="memory-phone">
             <div class="phone-top"><span></span><small>minha memória</small><span>•••</span></div>
             <div class="phone-cover">
-              <img src="../assets/Capa.jpg" alt="Capa de uma memória digital de evento">
+              <img src="../memora/assets/edicao-distance-and-belief/imagens/Capa.jpg" alt="Capa de uma memória digital de evento">
               <div><span>MEMÓRIA #0182</span><h3>Uma noite inesquecível</h3><p>São Paulo • 26.09.2026</p></div>
             </div>
             <div class="phone-stats"><span><strong>24</strong> fotos</span><span><strong>07</strong> vídeos</span><span><strong>12</strong> músicas</span></div>
@@ -173,7 +173,7 @@
     <section class="organizers" id="organizadores" aria-labelledby="organizers-title">
       <div class="container organizers-grid">
         <div class="organizers-art">
-          <div class="organizers-hex-frame hex-frame"><div class="organizers-photo hex-primary"><img src="../assets/pdf-img-008.jpg" alt="Identidade visual de uma experiência Memora"></div></div>
+          <div class="organizers-hex-frame hex-frame"><div class="organizers-photo hex-primary"><img src="../memora/assets/edicao-toninho-borbo-biplano/imagens/pdf-img-008.jpg" alt="Identidade visual de uma experiência Memora"></div></div>
           <div class="sales-card hex-icon"><span>Vendas hoje</span><strong>1.284</strong><small><b>↑ 18%</b></small></div>
           <div class="audience-card hex-icon"><span>Público alcançado</span><strong>12.450</strong><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         </div>

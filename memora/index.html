@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Memora | Conecte o momento, colecione a experiência</title>
-    <link rel="icon" type="image/png" href="assets/mlogo.png">
+    <link rel="icon" type="image/png" href="assets/home/mlogo.png">
     <meta
       name="description"
       content="Memora transforma arte, eventos e música em tokens físicos colecionáveis com acesso digital exclusivo."
@@ -15,20 +15,25 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="../memora-ecosystem.css">
     <link rel="stylesheet" href="home-layout.css">
-  </head>
+    <link rel="stylesheet" href="../memora-typography.css">
+</head>
   <body class="ecosystem-page ecosystem-page--memora">
     <header class="site-header ecosystem-header" data-ecosystem-header aria-label="Navegação principal">
       <div class="ecosystem-header__inner">
         <a class="brand ecosystem-brand" href="#top" aria-label="Memora — início">
-          <img src="assets/pdf-img-000.png" alt="Memora">
+          <img src="assets/home/pdf-img-000.png" alt="Memora">
         </a>
 
         <nav class="nav-links ecosystem-primary-nav" aria-label="Seções">
+          <a href="#top">Início</a>
           <a href="#produto">Produto</a>
           <a href="#recursos">Recursos</a>
           <a href="#modulos">Módulos</a>
           <a href="#edicoes">Edições</a>
           <a href="#xp">Memora XP</a>
+          <a href="#studio">Studio</a>
+          <a href="#aplicativos">Aplicativos</a>
+          <a href="#contato">Contato</a>
         </nav>
 
         <div class="header-actions ecosystem-actions">
@@ -38,6 +43,7 @@
               <a href="index.html" aria-current="page">Memora</a>
               <a href="../memorastudio/index.html">Memora Studio</a>
               <a href="../memoraticket/index.html">Memora Ticket</a>
+              <a href="memoraxp.html">Memora XP</a>
             </div>
           </div>
           <a class="header-cta login-cta" href="#login">Login</a>
@@ -52,19 +58,23 @@
 
       <div class="ecosystem-mobile-menu" id="memora-mobile-menu" data-ecosystem-mobile-menu hidden>
         <nav aria-label="Navegação móvel">
+          <a href="#top">Início</a>
           <a href="#produto">Produto</a>
           <a href="#recursos">Recursos</a>
           <a href="#modulos">Módulos</a>
           <a href="#edicoes">Edições</a>
           <a href="#xp">Memora XP</a>
-          <a href="#login">Login</a>
+          <a href="#studio">Studio</a>
+          <a href="#aplicativos">Aplicativos</a>
           <a href="#contato">Contato</a>
+          <a href="#login">Login</a>
           <a class="ecosystem-control ecosystem-control--primary" href="#contato">Criar edição</a>
         </nav>
         <div class="ecosystem-mobile-brands" aria-label="Ecossistema Memora">
           <a href="index.html" aria-current="page">Memora</a>
           <a href="../memorastudio/index.html">Memora Studio</a>
           <a href="../memoraticket/index.html">Memora Ticket</a>
+          <a href="memoraxp.html">Memora XP</a>
         </div>
       </div>
     </header>
@@ -73,7 +83,7 @@
       <section class="login-screen" id="login" aria-labelledby="login-title">
         <a class="login-close" href="#top" aria-label="Fechar login">x</a>
         <div class="login-panel">
-          <img class="login-logo" src="assets/pdf-img-000.png" alt="Memora">
+          <img class="login-logo" src="assets/home/pdf-img-000.png" alt="Memora">
           <div class="login-actions" aria-label="Opções de login">
             <a class="login-button" href="memora-id.html" data-google-login>
               <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -106,7 +116,7 @@
         <div class="hero-copy">
           <p class="eyebrow">token físico colecionável</p>
           <h1 id="hero-title" class="hero-logo-title">
-            <img src="assets/pdf-img-000.png" alt="Memora">
+            <img src="assets/home/pdf-img-000.png" alt="Memora">
           </h1>
           <p class="hero-subtitle">Conecte o momento, colecione a experiência.</p>
           <p class="hero-text">
@@ -118,7 +128,7 @@
             <a class="secondary-button" href="#modulos">Explorar usos</a>
           </div>
         </div>
-        <div class="hero-watermark" aria-hidden="true"><img src="assets/mlogo.png" alt=""></div>
+        <div class="hero-watermark" aria-hidden="true"><img src="assets/home/mlogo.png" alt=""></div>
         <div class="scroll-cue" aria-hidden="true">↓</div>
       </section>
 
@@ -136,7 +146,7 @@
         </div>
       </section>
 
-      <section class="showcase section-inner" aria-label="Demonstração visual do Memora">
+      <section class="showcase section-inner" id="demonstracao" aria-label="Demonstração visual do Memora">
         <div class="product-panel" role="img" aria-label="Mosaico de tokens Memora com símbolos de acesso digital"></div>
         <div class="feature-stack">
           <article>
@@ -157,7 +167,7 @@
         </div>
       </section>
 
-      <section class="hive-band" aria-labelledby="hive-title">
+      <section class="hive-band" id="colmeia" aria-labelledby="hive-title">
         <div class="section-inner hive-grid">
           <div>
             <p class="eyebrow">Adquira o Memora</p>
@@ -167,7 +177,7 @@
               e crie o seu painel de experiências: comunidade, conexão e memória.
             </p>
           </div>
-          <img class="hive-visual" src="assets/colmeia.png" alt="Composição em colmeia com tokens Memora">
+          <img class="hive-visual" src="assets/home/colmeia.png" alt="Composição em colmeia com tokens Memora">
         </div>
       </section>
 
@@ -258,6 +268,7 @@
                 Playoffs NBB
               </button>
               <button class="edition-mobile-option" type="button" aria-pressed="false" data-edition-jump><span>06</span> Black Phoenix</button>
+              <button class="edition-mobile-option" type="button" aria-pressed="false" data-edition-jump><span>07</span> Alberto Miná</button>
             </div>
             <div class="edition-track" data-edition-track>
               <article class="edition-slide is-active" data-edition-slide="toninho" aria-labelledby="toninho-title" aria-hidden="false">
@@ -265,7 +276,7 @@
                   <div class="xp-copy">
                     <p class="eyebrow">memora music</p>
                     <h2 id="toninho-title" class="edition-logo-title">
-                      <img src="assets/toninho-biplano-logo.png" alt="#1 Toninho Borbo">
+                      <img src="assets/edicao-toninho-borbo-biplano/logo/toninho-biplano-logo.png" alt="#1 Toninho Borbo">
                     </h2>
                     <p>
                       "Biplano" é o quinto álbum de Toninho Borbo, lançado em 2018. Com uma proposta autoral e reflexiva, o disco faz um percurso pelas influências do artista, unindo MPB, poesia, regionalidade nordestina e experimentação sonora, enquanto aborda temas como identidade, memória, afetos e a condição humana.
@@ -276,7 +287,7 @@
                     <a class="primary-button edition-button" href="edicao-toninho-borbo-biplano.html">Confira esta edição</a>
                   </div>
                   <div class="xp-media" aria-label="Identidade visual da edição Toninho Borbo">
-                    <img class="xp-logo" src="assets/Memora TB.png" alt="Identidade visual da edição Toninho Borbo">
+                    <img class="xp-logo" src="assets/edicao-toninho-borbo-biplano/tokens/m4.png" alt="Identidade visual da edição Toninho Borbo">
                   </div>
                 </div>
                 <div class="xp-objectives-wrap" id="edicao-toninho-borbo">
@@ -297,7 +308,7 @@
                   <div class="xp-copy">
                     <p class="eyebrow">memora music</p>
                     <h2 id="fourkaos-title" class="edition-logo-title edition-logo-title-fourkaos">
-                      <img src="assets/LOGO FOURKAOS.png" alt="#2 Fourkaos">
+                      <img src="assets/edicao-fourkaos/logo/LOGO FOURKAOS.png" alt="#2 Fourkaos">
                     </h2>
                     <p>
                       Uma nova edição do Memora Music dedicada à banda Fourkaos, com visual em preto e branco,
@@ -310,7 +321,7 @@
                     <a class="primary-button edition-button" href="edicao-fourkaos.html">Confira esta edição</a>
                   </div>
                   <div class="xp-media" aria-label="Identidade visual da edição Fourkaos">
-                    <img class="xp-logo" src="assets/memora fk.png" alt="Identidade visual da edição Fourkaos">
+                    <img class="xp-logo" src="assets/edicao-fourkaos/tokens/m3.png" alt="Identidade visual da edição Fourkaos">
                   </div>
                 </div>
                 <div class="xp-objectives-wrap" id="edicao-fourkaos">
@@ -331,7 +342,7 @@
                   <div class="xp-copy">
                     <p class="eyebrow">memora music</p>
                     <h2 id="aura-title" class="edition-logo-title edition-logo-title-aura">
-                      <img src="assets/Aura logo.png" alt="Aura">
+                      <img src="assets/edicao-aura/logo/Aura logo.png" alt="Aura">
                     </h2>
                     <p>
                       Aura é uma banda de Campina Grande que cria folk rock em inglês, unindo melodias orgânicas,
@@ -344,7 +355,7 @@
                     <a class="primary-button edition-button" href="edicao-aura.html">Confira esta edição</a>
                   </div>
                   <div class="xp-media" aria-label="Peça visual da edição Aura">
-                    <img class="xp-logo" src="assets/aura-memora.png" alt="Peça Memora da edição Aura">
+                    <img class="xp-logo" src="assets/edicao-aura/tokens/m1.png" alt="Peça Memora da edição Aura">
                   </div>
                 </div>
                 <div class="xp-objectives-wrap" id="edicao-aura">
@@ -364,7 +375,7 @@
                   <div class="xp-copy">
                     <p class="eyebrow">memora music</p>
                     <h2 id="distance-title" class="edition-logo-title edition-logo-title-distance">
-                      <img src="assets/distance.png" alt="#4 Distance And Belief, Arthur Miná">
+                      <img src="assets/edicao-distance-and-belief/logo/distance.png" alt="#4 Distance And Belief, Arthur Miná">
                     </h2>
                     <p>
                       O lançamento do clipe de <strong>Distance And Belief</strong> apresenta uma música instrumental
@@ -377,7 +388,7 @@
                     <a class="primary-button edition-button" href="edicao-distance-and-belief.html">Confira esta edição</a>
                   </div>
                   <div class="xp-media" aria-label="Token visual da edição Distance And Belief">
-                    <img class="xp-logo" src="assets/m2.png" alt="Token visual da edição Distance And Belief">
+                    <img class="xp-logo" src="assets/edicao-distance-and-belief/tokens/m2.png" alt="Token visual da edição Distance And Belief">
                   </div>
                 </div>
                 <div class="xp-objectives-wrap" id="edicao-distance-and-belief">
@@ -409,7 +420,7 @@
                     <a class="primary-button edition-button" href="edicao-playoffs-nbb.html">Confira esta edi&ccedil;&atilde;o</a>
                   </div>
                   <div class="xp-media" aria-label="Token hexagonal da edi&ccedil;&atilde;o Playoffs NBB">
-                    <img class="xp-logo" src="assets/playoffs-nbb-token.png" alt="Token hexagonal Memora do jogo Unifacisa x Corinthians">
+                    <img class="xp-logo" src="assets/edicao-playoffs-nbb/tokens/m5.png" alt="Token hexagonal Memora do jogo Unifacisa x Corinthians">
                   </div>
                 </div>
                 <div class="xp-objectives-wrap" id="edicao-playoffs-nbb">
@@ -424,7 +435,11 @@
                   </ul>
                 </div>
               </article>
-              <article class="edition-slide" data-edition-slide="black-phoenix" aria-labelledby="black-phoenix-title" aria-hidden="true"><div class="xp-layout"><div class="xp-copy"><p class="eyebrow">memora music</p><h2 id="black-phoenix-title" class="edition-logo-title"><img src="assets/Logotipo Black Phoenix Angular.png" alt="Black Phoenix"></h2><p>Black Phoenix é uma banda autoral de metal de Campina Grande. Esta edição reúne a identidade visual da banda e prepara um espaço para suas músicas, histórias e comunidade.</p><a class="primary-button edition-button" href="edicao-black-phoenix.html">Confira esta edição</a></div><div class="xp-media" aria-label="Peça Memora Black Phoenix"><img class="xp-logo" src="assets/Distintivo Black Phoenix.png" alt="Memora Black Phoenix"></div></div><div class="xp-objectives-wrap" id="edicao-black-phoenix"><h3>Nesta Edição:</h3><ul class="xp-objectives"><li>Token: acesso aos recursos digitais da edição.</li><li>Arte: capa e identidade visual da banda.</li><li>Cápsula do Tempo: espaço para registros e histórias.</li><li>Comunidade: conexão entre colecionadores e fãs.</li><li>Coaster: peça colecionável Memora Music.</li><li>Pagamentos: espaço para ações da banda.</li></ul></div></article>
+              <article class="edition-slide" data-edition-slide="black-phoenix" aria-labelledby="black-phoenix-title" aria-hidden="true"><div class="xp-layout"><div class="xp-copy"><p class="eyebrow">memora music</p><h2 id="black-phoenix-title" class="edition-logo-title"><img src="assets/edicao-black-phoenix/logo/Logotipo Black Phoenix Angular.png" alt="Black Phoenix"></h2><p>Black Phoenix é uma banda autoral de metal de Campina Grande. Esta edição reúne a identidade visual da banda e prepara um espaço para suas músicas, histórias e comunidade.</p><a class="primary-button edition-button" href="edicao-black-phoenix.html">Confira esta edição</a></div><div class="xp-media" aria-label="Peça Memora Black Phoenix"><img class="xp-logo" src="assets/edicao-black-phoenix/tokens/m6.png" alt="Memora Black Phoenix"></div></div><div class="xp-objectives-wrap" id="edicao-black-phoenix"><h3>Nesta Edição:</h3><ul class="xp-objectives"><li>Token: acesso aos recursos digitais da edição.</li><li>Arte: capa e identidade visual da banda.</li><li>Cápsula do Tempo: espaço para registros e histórias.</li><li>Comunidade: conexão entre colecionadores e fãs.</li><li>Coaster: peça colecionável Memora Music.</li><li>Pagamentos: espaço para ações da banda.</li></ul></div></article>
+              <article class="edition-slide" data-edition-slide="alberto-mina" aria-labelledby="alberto-mina-title" aria-hidden="true">
+                <div class="xp-layout"><div class="xp-copy"><p class="eyebrow">memora · edição especial</p><h2 id="alberto-mina-title" class="edition-logo-title edition-logo-title-alberto">Alberto Miná</h2><p>Uma edição dedicada à trajetória de Alberto Miná e ao universo das artes marciais. Uma celebração de histórias, disciplina e conexões que permanecem.</p><a class="primary-button edition-button" href="edicao-alberto-mina.html">Confira esta edição</a></div><div class="xp-media" aria-label="Colecionável da edição Alberto Miná"><img class="xp-logo" src="assets/edicao-alberto-mina/tokens/m7.png" alt="Colecionável Alberto Miná"></div></div>
+                <div class="xp-objectives-wrap" id="edicao-alberto-mina"><h3>Nesta Edição:</h3><ul class="xp-objectives"><li>Token: um colecionável para guardar a experiência.</li><li>História: uma homenagem à trajetória nas artes marciais.</li><li>Comunidade: conexão entre pessoas e suas memórias.</li></ul></div>
+              </article>
             </div>
 
             <div class="edition-carousel-controls" aria-label="Navegar entre edições">
@@ -447,24 +462,16 @@
         <div class="section-inner xp-layout">
           <div class="xp-copy">
             <p class="eyebrow">memora xp</p>
-            <h2 id="xp-title">Experiência interativa de colecionismo, música e inovação.</h2>
-            <p class="xp-lead">
-              O Memora XP é o primeiro grande encontro oficial da comunidade Memora: um
-              evento presencial, com formato híbrido e interativo, voltado para
-              colecionadores, entusiastas de música, geeks, produtores culturais, artistas
-              endorsers e o público curioso por novas tecnologias.
-            </p>
-            <p>
-              Unindo porta-copos colecionáveis high-tech com realidade aumentada,
-              universo digital, Cápsula do Tempo e forte presença artística, o Memora XP é
-              mais que um evento: é uma celebração da memória afetiva como experiência.
-            </p>
+            <h2 id="xp-title">Onde universos se encontram e experiências viram memórias.</h2>
+            <p class="xp-lead">O Memora XP é um evento em desenvolvimento para conectar cultura geek, música, games, arte, colecionismo e tecnologia.</p>
+            <p>Um encontro para explorar novas experiências, descobrir comunidades e celebrar as paixões que nos conectam.</p>
+            <a class="primary-button" href="memoraxp.html">Conheça o Memora XP</a>
           </div>
           <div class="xp-media" aria-label="Identidade visual e aplicações do Memora XP">
-            <img class="xp-logo" src="assets/pdf-img-012.png" alt="Identidade visual Memora XP">
+            <img class="xp-logo" src="assets/home/pdf-img-012.png" alt="Identidade visual Memora XP">
             <div class="xp-image-grid">
-              <img src="assets/memora-xp-coasters.png" alt="Colecionadores segurando tokens musicais Memora">
-              <img src="assets/memora-xp-crew.png" alt="Pessoa usando camiseta e credencial Memora XP">
+              <img src="assets/home/memora-xp-coasters.png" alt="Colecionadores segurando tokens musicais Memora">
+              <img src="assets/home/memora-xp-crew.png" alt="Pessoa usando camiseta e credencial Memora XP">
             </div>
           </div>
         </div>
@@ -520,30 +527,41 @@
         </div>
       </section>
 
-      <section class="apps section-inner" aria-labelledby="apps-title">
-        <div>
+      <section class="apps section-inner" id="aplicativos" aria-labelledby="apps-title">
+        <div class="apps-intro">
           <p class="eyebrow">aplicativos oficiais</p>
-          <h2 id="apps-title">Gestão para idealizadores. Memória para colecionadores.</h2>
+          <h2 id="apps-title">Gestão para idealizadores. <span>Memória para colecionadores.</span></h2>
+          <p class="apps-intro-text">Duas formas de viver o ecossistema Memora, conectadas pela mesma experiência.</p>
+          <div class="apps-hive-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="app-list">
-          <article>
-            <h3>Memora Manager</h3>
+          <article class="app-card app-card-manager">
+            <div class="app-card-heading">
+              <span class="app-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V10m6 8V5m6 13v-6m4 6H3"/></svg></span>
+              <div><span class="app-card-label">Para idealizadores</span><h3>Memora Manager</h3></div>
+              <span class="app-card-number" aria-hidden="true">01</span>
+            </div>
             <p>Acompanhamento de tokens, acesso em tempo real, mensagens, pagamentos e segurança do evento.</p>
-            <p class="manager-entry-links">
-              <a href="manager-toninho-borbo-biplano.html">Toninho Borbo</a>
-              <a href="manager-black-phoenix.html">Black Phoenix</a>
-              <a href="manager-distance-and-belief.html">Arthur Miná</a>
-              <a href="manager-fourkaos.html">Johnny</a>
-              <a href="manager-aura.html">Guilherme</a>
-            </p>
+            <div class="manager-entry"><span class="app-entry-label">Acesse seu espaço</span><div class="manager-entry-links">
+              <a href="manager-toninho-borbo-biplano.html">Toninho Borbo <span aria-hidden="true">↗</span></a>
+              <a href="manager-black-phoenix.html">Black Phoenix <span aria-hidden="true">↗</span></a>
+              <a href="manager-alberto-mina.html">Alberto Miná <span aria-hidden="true">↗</span></a>
+              <a href="manager-distance-and-belief.html">Arthur Miná <span aria-hidden="true">↗</span></a>
+              <a href="manager-fourkaos.html">Johnny <span aria-hidden="true">↗</span></a>
+              <a href="manager-aura.html">Guilherme <span aria-hidden="true">↗</span></a>
+            </div></div>
           </article>
-          <article>
-            <h3>Memora ID</h3>
+          <article class="app-card app-card-id">
+            <div class="app-card-heading">
+              <span class="app-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 8 5v10l-8 5-8-5V7z"/><circle cx="12" cy="10" r="2.4"/><path d="M8 17a4 4 0 0 1 8 0"/></svg></span>
+              <div><span class="app-card-label">Para colecionadores</span><h3>Memora ID</h3></div>
+              <span class="app-card-number" aria-hidden="true">02</span>
+            </div>
             <p>Coleção pessoal, conteúdos desbloqueados, contatos de emergência, comunidade e #TBT automático.</p>
+            <a class="app-card-link" href="memora-id.html">Conhecer o Memora ID <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </section>
-
       <section class="closing" id="contato" aria-labelledby="closing-title">
         <div class="closing-inner">
           <p class="eyebrow">edições limitadas</p>
@@ -570,6 +588,7 @@
           aura: "manager-aura.html",
           johnny: "manager-fourkaos.html",
           arthur: "manager-distance-and-belief.html",
+          alberto: "manager-alberto-mina.html",
           facisa: "manager-playoffs-nbb.html",
         };
 
@@ -751,7 +770,7 @@
         setActiveSlide(0);
       })();
     </script>
-    <script src="assets/resource-rotator.js"></script>
+    <script src="assets/home/resource-rotator.js"></script>
     <script src="assets/snap-scroll.js"></script>
     <script src="../memora-ecosystem.js"></script>
   </body>

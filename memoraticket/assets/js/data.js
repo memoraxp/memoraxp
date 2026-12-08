@@ -1,5 +1,6 @@
 window.MEMORA_TICKET_DATA = {
   categories: [
+    { name: "Todos", icon: "✦" },
     { name: "Música", icon: "♫" },
     { name: "Festivais", icon: "✦" },
     { name: "Teatro", icon: "◒" },
@@ -16,7 +17,7 @@ window.MEMORA_TICKET_DATA = {
       date: "26 SET • SÁBADO • 20:00",
       location: "Casa Natura Musical • São Paulo",
       price: "R$ 80,00",
-      image: "../assets/fourkaos-band.jpg",
+      image: "../memora/assets/edicao-fourkaos/imagens/fourkaos-band.jpg",
       objectPosition: "center 42%",
       tag: "Últimos ingressos"
     },
@@ -26,7 +27,7 @@ window.MEMORA_TICKET_DATA = {
       date: "03 OUT • SÁBADO • 19:30",
       location: "Audio • São Paulo",
       price: "R$ 65,00",
-      image: "../assets/Capatoninho.jpg",
+      image: "../memora/assets/edicao-toninho-borbo-biplano/imagens/Capatoninho.jpg",
       objectPosition: "center 38%",
       tag: "Novidade"
     },
@@ -36,7 +37,7 @@ window.MEMORA_TICKET_DATA = {
       date: "18 OUT • DOMINGO • 18:00",
       location: "Teatro B32 • São Paulo",
       price: "R$ 95,00",
-      image: "../assets/Capa.jpg",
+      image: "../memora/assets/edicao-distance-and-belief/imagens/Capa.jpg",
       objectPosition: "center 48%",
       tag: "Experiência Memora"
     },
@@ -46,7 +47,7 @@ window.MEMORA_TICKET_DATA = {
       date: "24 OUT • SÁBADO • 16:00",
       location: "Arena Unifacisa • Campina Grande",
       price: "R$ 45,00",
-      image: "../assets/capafacisa.png",
+      image: "../memora/assets/edicao-playoffs-nbb/imagens/capafacisa.png",
       objectPosition: "center 26%",
       tag: "Mais vendido"
     }

@@ -10,6 +10,7 @@
   const searchForm = document.querySelector("#search-form");
   const toast = document.querySelector("#toast");
   let activeCategory = "Todos";
+  const favorites = new Set();
 
   const locationIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
@@ -17,24 +18,35 @@
     return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   }
 
+  const categoryName = document.querySelector("#category-name");
+
   function renderCategories() {
     if (!categoryRow) return;
+    if (categoryRow.children.length) {
+      categoryRow.querySelectorAll("[data-category]").forEach((button) => {
+        const selected = button.dataset.category === activeCategory;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      if (categoryName) categoryName.textContent = activeCategory;
+      return;
+    }
     categoryRow.innerHTML = data.categories.map((category) => `
-      <button class="category-card${activeCategory === category.name ? " active" : ""}" type="button" data-category="${category.name}">
+      <button class="category-card${activeCategory === category.name ? " active" : ""}" type="button" data-category="${category.name}" aria-pressed="${activeCategory === category.name}">
         <span class="category-icon" aria-hidden="true">${category.icon}</span>
         <strong>${category.name}</strong>
       </button>
     `).join("");
   }
 
-  function eventMarkup(event, index) {
+  function eventMarkup(event) {
     return `
       <article class="event-card">
         <div class="event-hex-frame hex-frame">
           <div class="event-image hex-primary">
             <img src="${event.image}" alt="${event.title}" loading="lazy" style="object-position: ${event.objectPosition || "center"}">
             <span class="event-tag hex-icon">${event.tag}</span>
-            <button class="event-favorite" type="button" aria-label="Favoritar ${event.title}" data-favorite="${index}">♡</button>
+            <button class="event-favorite${favorites.has(event.title) ? " active" : ""}" type="button" aria-label="${favorites.has(event.title) ? "Remover dos favoritos" : "Favoritar"} ${event.title}" aria-pressed="${favorites.has(event.title)}" data-favorite="${event.title}">${favorites.has(event.title) ? "♥" : "♡"}</button>
           </div>
         </div>
         <div class="event-body">
@@ -84,11 +96,82 @@
     showToast.timer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
   }
 
+  const hero = document.querySelector(".hero-visual");
+  const heroPause = hero?.querySelector("[data-hero-pause]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let heroIndex = 0;
+  let heroPaused = reducedMotion.matches;
+  let heroTimer;
+
+  function renderHero() {
+    if (!hero || !data.events.length) return;
+    const item = data.events[heroIndex];
+    const image = hero.querySelector(".featured-card > img");
+    const favorite = hero.querySelector(".heart-button");
+    const parts = item.date.split(" • ");
+    image.src = item.image;
+    image.alt = item.title;
+    image.style.objectPosition = item.objectPosition || "center";
+    hero.querySelector(".event-kicker").textContent = `${item.category} • ${item.location.split(" • ").pop()}`;
+    hero.querySelector(".featured-content h2").textContent = item.title;
+    hero.querySelector(".featured-content p").textContent = item.location;
+    const meta = hero.querySelectorAll(".featured-meta span");
+    meta[0].textContent = parts[0];
+    meta[1].textContent = parts[parts.length - 1];
+    hero.querySelector(".floating-ticket strong").textContent = item.price;
+    hero.querySelector("[data-hero-counter]").textContent = `${String(heroIndex + 1).padStart(2, "0")} / ${String(data.events.length).padStart(2, "0")}`;
+    favorite.dataset.favorite = item.title;
+    const saved = favorites.has(item.title);
+    favorite.classList.toggle("active", saved);
+    favorite.setAttribute("aria-pressed", String(saved));
+    favorite.setAttribute("aria-label", `${saved ? "Remover dos favoritos" : "Favoritar"} ${item.title}`);
+    favorite.textContent = saved ? "♥" : "♡";
+    hero.classList.remove("hero-slide-change");
+    void hero.offsetWidth;
+    hero.classList.add("hero-slide-change");
+  }
+
+  function updateHeroTimer() {
+    window.clearInterval(heroTimer);
+    if (heroPause) {
+      heroPause.textContent = heroPaused ? "▶" : "Ⅱ";
+      heroPause.setAttribute("aria-label", heroPaused ? "Reproduzir apresentação" : "Pausar apresentação");
+      heroPause.setAttribute("aria-pressed", String(heroPaused));
+    }
+    if (!heroPaused && data.events.length > 1) {
+      heroTimer = window.setInterval(() => {
+        if (!document.hidden && !hero.matches(":hover") && !hero.contains(document.activeElement)) { heroIndex = (heroIndex + 1) % data.events.length; renderHero(); }
+      }, 5500);
+    }
+  }
+
+  hero?.querySelectorAll("[data-hero-previous], [data-hero-next]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const direction = button.hasAttribute("data-hero-next") ? 1 : -1;
+      heroIndex = (heroIndex + direction + data.events.length) % data.events.length;
+      renderHero();
+      updateHeroTimer();
+    });
+  });
+  heroPause?.addEventListener("click", () => { heroPaused = !heroPaused; updateHeroTimer(); });
+  renderHero();
+  updateHeroTimer();
+  categoryRow?.addEventListener("pointerover", (event) => {
+    const button = event.target.closest("[data-category]");
+    if (button && categoryName) categoryName.textContent = button.dataset.category;
+  });
+  categoryRow?.addEventListener("pointerleave", () => { if (categoryName) categoryName.textContent = activeCategory; });
+  categoryRow?.addEventListener("focusin", (event) => {
+    const button = event.target.closest("[data-category]");
+    if (button && categoryName) categoryName.textContent = button.dataset.category;
+  });
+  categoryRow?.addEventListener("focusout", () => { if (categoryName) categoryName.textContent = activeCategory; });
+
   document.addEventListener("click", (event) => {
     const categoryButton = event.target.closest("[data-category]");
     if (categoryButton) {
       const chosen = categoryButton.dataset.category;
-      activeCategory = activeCategory === chosen ? "Todos" : chosen;
+      activeCategory = chosen;
       renderCategories();
       renderEvents();
       document.querySelector("#eventos")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -97,9 +180,16 @@
 
     const favoriteButton = event.target.closest("[data-favorite], .heart-button");
     if (favoriteButton) {
-      favoriteButton.classList.toggle("active");
-      favoriteButton.textContent = favoriteButton.classList.contains("active") ? "♥" : "♡";
-      showToast(favoriteButton.classList.contains("active") ? "Evento salvo nos favoritos." : "Evento removido dos favoritos.");
+      const title = favoriteButton.dataset.favorite;
+      const isFavorite = !favorites.has(title);
+      if (isFavorite) favorites.add(title); else favorites.delete(title);
+      favoriteButton.classList.toggle("active", isFavorite);
+      favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+      favoriteButton.setAttribute("aria-label", `${isFavorite ? "Remover dos favoritos" : "Favoritar"} ${title}`);
+      favoriteButton.textContent = isFavorite ? "♥" : "♡";
+      showToast(isFavorite ? "Adicionado aos favoritos nesta visita." : "Evento removido dos favoritos.");
+      if (favoriteButton.classList.contains("heart-button")) renderEvents();
+      else if (data.events[heroIndex]?.title === title) renderHero();
     }
   });
 
@@ -118,7 +208,8 @@
   document.querySelectorAll("[data-category-scroll]").forEach((button) => {
     button.addEventListener("click", () => {
       const direction = button.dataset.categoryScroll === "previous" ? -1 : 1;
-      categoryRow?.scrollBy({ left: direction * Math.max(280, categoryRow.clientWidth * .72), behavior: "smooth" });
+      const viewport = document.querySelector("#category-viewport");
+      viewport?.scrollBy({ left: direction * Math.max(200, viewport.clientWidth * .72), behavior: "smooth" });
     });
   });
 
@@ -126,8 +217,8 @@
   newsletterForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     const message = document.querySelector("#newsletter-message");
-    message.textContent = "Pronto! Avisaremos quando houver novidades.";
-    newsletterForm.reset();
+    message.textContent = "O cadastro de novidades estará disponível em breve.";
+
   });
 
   renderCategories();

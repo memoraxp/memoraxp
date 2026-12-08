@@ -96,10 +96,23 @@
     return heading?.getAttribute("aria-label") || heading?.textContent?.trim() || `Secao ${index + 1}`;
   };
 
-  const navLinks = () => Array.from(document.querySelectorAll(".nav-links a[href], .header-actions a[href]"));
+  const isMemoraHome = body.classList.contains("ecosystem-page--memora") && main.id === "top";
+  const navLinks = () => Array.from(document.querySelectorAll(
+    ".nav-links a[href], .header-actions a[href]" +
+      (isMemoraHome ? ", [data-ecosystem-mobile-menu] nav a[href]" : "")
+  ));
 
-  const localAnchorTargets = () =>
-    navLinks()
+  const localAnchorTargets = () => {
+    if (isMemoraHome) {
+      return sections.map((target, index) => {
+        const hash = hashForSection(target, index);
+        const link = document.querySelector(`.ecosystem-primary-nav a[href="${hash}"]`);
+        const label = link?.textContent.trim() || target.getAttribute("aria-label") || labelForSection(target, index);
+        return { hash, target, label };
+      }).filter(({ hash }) => hash);
+    }
+
+    return navLinks()
       .map((link) => {
         const url = new URL(link.href, window.location.href);
         if (!samePageUrl(url) || !url.hash || url.hash === "#login") return null;
@@ -107,7 +120,7 @@
         return target ? { hash: url.hash, target, label: link.textContent.trim() || url.hash.slice(1) } : null;
       })
       .filter(Boolean);
-
+  };
   const setActiveNavigation = (hash) => {
     navLinks().forEach((link) => {
       const url = new URL(link.href, window.location.href);
@@ -251,7 +264,7 @@
   const createSectionRail = () => {
     sectionRail = document.createElement("nav");
     sectionRail.className = "snap-section-rail";
-    sectionRail.setAttribute("aria-label", "Seções da pagina");
+    sectionRail.setAttribute("aria-label", "Seções da página");
 
     sections.forEach((section, index) => {
       const button = document.createElement("button");
@@ -276,7 +289,7 @@
 
     sectionRail = document.createElement("nav");
     sectionRail.className = "snap-section-rail snap-section-rail-local";
-    sectionRail.setAttribute("aria-label", "Seções da pagina");
+    sectionRail.setAttribute("aria-label", "Seções da página");
 
     targets.forEach(({ hash, target, label }) => {
       const button = document.createElement("button");
@@ -325,6 +338,10 @@
         activeHash = hash;
       }
     });
+
+    if (isMemoraHome && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      activeHash = targets[targets.length - 1].hash;
+    }
 
     setActiveNavigation(activeHash);
     syncRailState(activeHash);

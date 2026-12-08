@@ -73,14 +73,14 @@
 .ecosystem-page--studio {
   --ecosystem-accent: var(--memora-red);
   --ecosystem-accent-soft: rgba(250, 1, 43, 0.14);
-  --header-bg: linear-gradient(115deg, rgba(38, 9, 29, 0.94) 0%, rgba(55, 12, 43, 0.92) 100%);
-  --header-bg-scrolled: linear-gradient(115deg, rgba(38, 9, 29, 0.98) 0%, rgba(55, 12, 43, 0.97) 100%);
+  --header-bg: #000;
+  --header-bg-scrolled: #000;
   --header-border: rgba(255, 255, 255, 0.14);
   --header-control-border: rgba(255, 255, 255, 0.22);
   --header-control-bg: rgba(255, 255, 255, 0.06);
   --header-hover-bg: rgba(255, 255, 255, 0.13);
-  --header-dropdown-bg: rgba(48, 10, 37, 0.985);
-  --header-mobile-bg: linear-gradient(145deg, rgba(38, 9, 29, 0.99), rgba(55, 12, 43, 0.99));
+  --header-dropdown-bg: #000;
+  --header-mobile-bg: #000;
   --header-shadow: 0 14px 34px rgba(25, 4, 18, 0.38);
   --header-mobile-shadow: 0 28px 60px rgba(25, 4, 18, 0.52);
 }

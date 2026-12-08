@@ -217,7 +217,7 @@ html.has-nav-scrolled .site-header {
   color: var(--white);
   background:
     linear-gradient(90deg, rgba(23, 20, 25, 0.94) 0%, rgba(23, 20, 25, 0.66) 42%, rgba(23, 20, 25, 0.28) 100%),
-    url("assets/pdf-img-013.png") center / cover no-repeat;
+    url("assets/home/pdf-img-013.png") center / cover no-repeat;
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
@@ -474,7 +474,7 @@ html.has-nav-scrolled .site-header {
   color: var(--white);
   background:
     linear-gradient(90deg, rgba(23, 20, 25, 0.88) 0%, rgba(23, 20, 25, 0.64) 40%, rgba(23, 20, 25, 0.18) 100%),
-    image-set(url("assets/Memora TB.png") 1x) right 6% center / min(58vw, 760px) auto no-repeat,
+    image-set(url("assets/edicao-toninho-borbo-biplano/tokens/m4.png") 1x) right 6% center / min(58vw, 760px) auto no-repeat,
     radial-gradient(circle at 80% 38%, rgba(42, 167, 165, 0.5), transparent 28%),
     linear-gradient(135deg, #281218 0%, #171419 46%, #233f99 100%);
 }
@@ -484,7 +484,7 @@ html.has-nav-scrolled .site-header {
   position: absolute;
   inset: auto -8vw -18vw 42vw;
   height: 50vw;
-  background-image: url("assets/plane.png");
+  background-image: url("assets/edicao-toninho-borbo-biplano/imagens/plane.png");
   background-size: cover;
   background-position: top;
   opacity: 0.17;
@@ -858,7 +858,7 @@ h3 {
   padding: clamp(64px, 10vw, 132px) 0;
   background:
     linear-gradient(90deg, rgba(23, 20, 25, 0.86), rgba(108, 13, 203, 0.5)),
-    url("assets/fundo.png") center / cover;
+    url("assets/home/fundo.png") center / cover;
   color: var(--white);
 }
 
@@ -975,7 +975,7 @@ h3 {
 .xp-band-fourkaos {
   background:
     linear-gradient(135deg, rgba(0, 0, 0, 0.94), rgba(12, 12, 13, 0.84)),
-    url("assets/fourkaos-background.jpg") center / cover no-repeat;
+    url("assets/edicao-fourkaos/imagens/fourkaos-background.jpg") center / cover no-repeat;
 }
 
 .xp-band-fourkaos .xp-logo {
@@ -1006,40 +1006,44 @@ h3 {
 .editions-band::before {
   background:
     linear-gradient(135deg, rgba(42, 23, 54, 0.9) 0%, rgba(23, 20, 25, 0.7) 48%, rgba(142, 15, 40, 0.84) 100%),
-    url("assets/toninho-biplano-background.png") center top / cover no-repeat;
+    url("assets/edicao-toninho-borbo-biplano/imagens/toninho-biplano-background.png") center top / cover no-repeat;
   opacity: 1;
 }
 
 .editions-band[data-active-edition="black-phoenix"]::before {
-  background: linear-gradient(135deg, rgba(0, 0, 0, .9), rgba(31, 14, 5, .78)), url("assets/Black Phoenix.jpg") center / cover no-repeat;
+  background: linear-gradient(135deg, rgba(0, 0, 0, .9), rgba(31, 14, 5, .78)), url("assets/edicao-black-phoenix/imagens/Black Phoenix.jpg") center / cover no-repeat;
+}
+
+.editions-band[data-active-edition="alberto-mina"]::before {
+  background: linear-gradient(90deg, rgba(8, 8, 9, .88), rgba(8, 8, 9, .62)), url("assets/edicao-alberto-mina/arena.jpg") center 35% / cover no-repeat;
 }
 
 .biplano-page.black-phoenix-page {
-  background: linear-gradient(180deg, rgba(0, 0, 0, .7), rgba(8, 5, 4, .97) 58%), url("assets/Black Phoenix.jpg") center top / cover fixed no-repeat;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .7), rgba(8, 5, 4, .97) 58%), url("assets/edicao-black-phoenix/imagens/Black Phoenix.jpg") center top / cover fixed no-repeat;
 }
 
 html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
-  background: linear-gradient(180deg, rgba(255, 248, 240, .88), rgba(255, 248, 240, .96)), url("assets/Black Phoenix.jpg") center top / cover fixed no-repeat;
+  background: linear-gradient(180deg, rgba(255, 248, 240, .88), rgba(255, 248, 240, .96)), url("assets/edicao-black-phoenix/imagens/Black Phoenix.jpg") center top / cover fixed no-repeat;
 }
 
 .editions-band.is-aura::before {
   background:
     linear-gradient(135deg, rgba(3, 9, 27, 0.94) 0%, rgba(7, 31, 58, 0.84) 48%, rgba(95, 54, 19, 0.78) 100%),
-    url("assets/aura-memora.png") center right / contain no-repeat,
+    url("assets/edicao-aura/tokens/m1.png") center right / contain no-repeat,
     #06101d;
 }
 
 .editions-band.is-fourkaos::before {
   background:
     linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(10, 9, 15, 0.78) 48%, rgba(52, 8, 16, 0.84) 100%),
-    url("assets/fourkaos-background.jpg") center / cover no-repeat;
+    url("assets/edicao-fourkaos/imagens/fourkaos-background.jpg") center / cover no-repeat;
 }
 
 .editions-band.is-distance::before {
   background:
     radial-gradient(circle at 78% 24%, rgba(255, 177, 27, 0.2), transparent 28%),
     linear-gradient(135deg, rgba(5, 6, 13, 0.92) 0%, rgba(26, 27, 31, 0.82) 48%, rgba(88, 68, 31, 0.76) 100%),
-    url("assets/Capa.jpg") center / cover no-repeat,
+    url("assets/edicao-distance-and-belief/imagens/Capa.jpg") center / cover no-repeat,
     #121318;
 }
 
@@ -1469,7 +1473,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   color: var(--white);
   background:
     linear-gradient(90deg, rgba(142, 15, 40, 0.88), rgba(23, 20, 25, 0.72)),
-    url("assets/pdf-img-007.png") center / cover;
+    url("assets/home/pdf-img-007.png") center / cover;
 }
 
 .closing-inner {
@@ -1507,7 +1511,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
     align-items: end;
     background:
       linear-gradient(180deg, rgba(23, 20, 25, 0.1) 0%, rgba(23, 20, 25, 0.72) 48%, rgba(23, 20, 25, 0.94) 100%),
-      image-set(url("assets/Memora TB.png") 1x) center 16% / min(92vw, 520px) auto no-repeat,
+      image-set(url("assets/edicao-toninho-borbo-biplano/tokens/m4.png") 1x) center 16% / min(92vw, 520px) auto no-repeat,
       linear-gradient(135deg, #281218 0%, #171419 48%, #233f99 100%);
   }
 
@@ -1516,7 +1520,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
     padding: 104px 22px 34px;
     background:
       linear-gradient(180deg, rgba(23, 20, 25, 0.3) 0%, rgba(23, 20, 25, 0.82) 54%, rgba(23, 20, 25, 0.94) 100%),
-      url("assets/pdf-img-013.png") center / cover no-repeat;
+      url("assets/home/pdf-img-013.png") center / cover no-repeat;
   }
 
   .login-panel {
@@ -1899,7 +1903,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   color: var(--white);
   background:
     linear-gradient(90deg, rgba(23, 20, 25, 0.94), rgba(23, 20, 25, 0.68) 48%, rgba(23, 20, 25, 0.2)),
-    url("assets/plane.png") right -12vw center / min(70vw, 980px) auto no-repeat,
+    url("assets/edicao-toninho-borbo-biplano/imagens/plane.png") right -12vw center / min(70vw, 980px) auto no-repeat,
     linear-gradient(135deg, #2a1736 0%, #171419 50%, #8e0f28 100%);
 }
 
@@ -2005,7 +2009,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   color: var(--white);
   background:
     linear-gradient(90deg, rgba(23, 20, 25, 0.9), rgba(142, 15, 40, 0.72)),
-    url("assets/fundo.png") center / cover no-repeat;
+    url("assets/home/fundo.png") center / cover no-repeat;
 }
 
 .edition-flight-band .eyebrow {
@@ -2146,7 +2150,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
     padding-top: 112px;
     background:
       linear-gradient(180deg, rgba(23, 20, 25, 0.52), rgba(23, 20, 25, 0.92)),
-      url("assets/plane.png") center 90px / min(116vw, 760px) auto no-repeat,
+      url("assets/edicao-toninho-borbo-biplano/imagens/plane.png") center 90px / min(116vw, 760px) auto no-repeat,
       linear-gradient(135deg, #2a1736 0%, #171419 52%, #8e0f28 100%);
   }
 
@@ -2213,7 +2217,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   min-height: 100svh;
   background:
     linear-gradient(180deg, rgba(10, 9, 15, 0.5), rgba(10, 9, 15, 0.94) 58%, rgba(10, 9, 15, 0.98)),
-    url("assets/toninho-biplano-background.png") center top / cover fixed no-repeat;
+    url("assets/edicao-toninho-borbo-biplano/imagens/toninho-biplano-background.png") center top / cover fixed no-repeat;
   color: var(--white);
 }
 
@@ -2221,8 +2225,8 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.88) 58%, rgba(0, 0, 0, 0.97)),
     radial-gradient(circle at 20% 44%, rgba(255, 255, 255, 0.12), transparent 28%),
-    url("assets/fourkaos-band.jpg") left 58% / min(46vw, 520px) auto fixed no-repeat,
-    url("assets/fourkaos-background.jpg") center top / cover fixed no-repeat;
+    url("assets/edicao-fourkaos/imagens/fourkaos-band.jpg") left 58% / min(46vw, 520px) auto fixed no-repeat,
+    url("assets/edicao-fourkaos/imagens/fourkaos-background.jpg") center top / cover fixed no-repeat;
 }
 
 .biplano-page .site-header {
@@ -3685,7 +3689,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   .fourkaos-page {
     background:
       linear-gradient(180deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.9) 58%, rgba(0, 0, 0, 0.98)),
-      url("assets/fourkaos-background.jpg") center top / cover scroll no-repeat;
+      url("assets/edicao-fourkaos/imagens/fourkaos-background.jpg") center top / cover scroll no-repeat;
   }
 
   .biplano-hero {
@@ -3713,8 +3717,8 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   background:
     linear-gradient(180deg, rgba(2, 8, 20, 0.42), rgba(2, 8, 20, 0.9) 54%, rgba(2, 8, 20, 0.98)),
     radial-gradient(circle at 68% 26%, rgba(205, 121, 38, 0.28), transparent 26%),
-    url("assets/aura-memora.png") right 44% / min(46vw, 560px) auto fixed no-repeat,
-    url("assets/fundo.png") center top / cover fixed no-repeat,
+    url("assets/edicao-aura/tokens/m1.png") right 44% / min(46vw, 560px) auto fixed no-repeat,
+    url("assets/home/fundo.png") center top / cover fixed no-repeat,
     #06101d;
 }
 
@@ -3759,7 +3763,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   .aura-page {
     background:
       linear-gradient(180deg, rgba(2, 8, 20, 0.56), rgba(2, 8, 20, 0.92) 58%, rgba(2, 8, 20, 0.98)),
-      url("assets/fundo.png") center top / cover scroll no-repeat;
+      url("assets/home/fundo.png") center top / cover scroll no-repeat;
   }
 
   .aura-logo {
@@ -3772,7 +3776,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   background:
     linear-gradient(180deg, rgba(5, 6, 13, 0.36), rgba(5, 6, 13, 0.9) 55%, rgba(5, 6, 13, 0.98)),
     radial-gradient(circle at 74% 22%, rgba(255, 177, 27, 0.2), transparent 26%),
-    url("assets/Capa.jpg") center top / cover fixed no-repeat,
+    url("assets/edicao-distance-and-belief/imagens/Capa.jpg") center top / cover fixed no-repeat,
     #090a10;
 }
 
@@ -3818,7 +3822,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   .distance-page {
     background:
       linear-gradient(180deg, rgba(5, 6, 13, 0.52), rgba(5, 6, 13, 0.92) 58%, rgba(5, 6, 13, 0.98)),
-      url("assets/Capa.jpg") center top / cover scroll no-repeat;
+      url("assets/edicao-distance-and-belief/imagens/Capa.jpg") center top / cover scroll no-repeat;
   }
 
   .distance-logo {
@@ -3841,7 +3845,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   color: var(--white);
   background:
     linear-gradient(90deg, rgba(23, 20, 25, 0.94) 0%, rgba(23, 20, 25, 0.66) 42%, rgba(23, 20, 25, 0.28) 100%),
-    url("assets/pdf-img-013.png") center / cover no-repeat;
+    url("assets/home/pdf-img-013.png") center / cover no-repeat;
 }
 
 .manager-login-screen {
@@ -3950,7 +3954,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   .manager-login-page {
     background:
       linear-gradient(180deg, rgba(23, 20, 25, 0.3) 0%, rgba(23, 20, 25, 0.82) 54%, rgba(23, 20, 25, 0.94) 100%),
-      url("assets/pdf-img-013.png") center / cover no-repeat;
+      url("assets/home/pdf-img-013.png") center / cover no-repeat;
   }
 }
 
@@ -4073,7 +4077,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
     padding: 124px 18px 48px;
     background:
       linear-gradient(180deg, rgba(23, 20, 25, 0.08) 0%, rgba(23, 20, 25, 0.64) 44%, rgba(23, 20, 25, 0.96) 100%),
-      image-set(url("assets/Memora TB.png") 1x) center 18% / min(92vw, 480px) auto no-repeat,
+      image-set(url("assets/edicao-toninho-borbo-biplano/tokens/m4.png") 1x) center 18% / min(92vw, 480px) auto no-repeat,
       linear-gradient(135deg, #281218 0%, #171419 48%, #233f99 100%);
   }
 
@@ -4227,7 +4231,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
     padding: 108px 16px 38px;
     background:
       linear-gradient(180deg, rgba(23, 20, 25, 0.04) 0%, rgba(23, 20, 25, 0.68) 42%, rgba(23, 20, 25, 0.98) 100%),
-      image-set(url("assets/Memora TB.png") 1x) center 16% / min(96vw, 390px) auto no-repeat,
+      image-set(url("assets/edicao-toninho-borbo-biplano/tokens/m4.png") 1x) center 16% / min(96vw, 390px) auto no-repeat,
       linear-gradient(135deg, #281218 0%, #171419 48%, #233f99 100%);
   }
 
@@ -4895,7 +4899,7 @@ html[data-manager-theme="light"] .biplano-page {
   background:
     linear-gradient(180deg, rgba(255, 252, 244, 0.42), rgba(255, 252, 244, 0.72) 58%, rgba(245, 247, 255, 0.8)),
     linear-gradient(90deg, rgba(62, 31, 41, 0.56), rgba(68, 42, 48, 0.28) 52%, rgba(255, 255, 255, 0.22)),
-    url("assets/toninho-biplano-background.png") center top / cover fixed no-repeat;
+    url("assets/edicao-toninho-borbo-biplano/imagens/toninho-biplano-background.png") center top / cover fixed no-repeat;
   color: var(--edition-text);
 }
 
@@ -4903,16 +4907,16 @@ html[data-manager-theme="light"] .fourkaos-page {
   background:
     linear-gradient(180deg, rgba(255, 252, 244, 0.34), rgba(245, 247, 255, 0.72) 58%, rgba(239, 245, 248, 0.84)),
     radial-gradient(circle at 20% 44%, rgba(255, 255, 255, 0.34), transparent 28%),
-    url("assets/fourkaos-band.jpg") left 58% / min(46vw, 520px) auto fixed no-repeat,
-    url("assets/fourkaos-background.jpg") center top / cover fixed no-repeat;
+    url("assets/edicao-fourkaos/imagens/fourkaos-band.jpg") left 58% / min(46vw, 520px) auto fixed no-repeat,
+    url("assets/edicao-fourkaos/imagens/fourkaos-background.jpg") center top / cover fixed no-repeat;
 }
 
 html[data-manager-theme="light"] .aura-page {
   background:
     linear-gradient(180deg, rgba(255, 252, 244, 0.36), rgba(238, 248, 247, 0.7) 56%, rgba(245, 247, 255, 0.84)),
     radial-gradient(circle at 68% 26%, rgba(255, 177, 27, 0.22), transparent 26%),
-    url("assets/aura-memora.png") right 44% / min(46vw, 560px) auto fixed no-repeat,
-    url("assets/fundo.png") center top / cover fixed no-repeat,
+    url("assets/edicao-aura/tokens/m1.png") right 44% / min(46vw, 560px) auto fixed no-repeat,
+    url("assets/home/fundo.png") center top / cover fixed no-repeat,
     #eef6f7;
 }
 
@@ -4920,7 +4924,7 @@ html[data-manager-theme="light"] .distance-page {
   background:
     linear-gradient(180deg, rgba(255, 252, 244, 0.34), rgba(244, 248, 255, 0.68) 55%, rgba(239, 245, 248, 0.84)),
     radial-gradient(circle at 74% 22%, rgba(255, 177, 27, 0.18), transparent 26%),
-    url("assets/Capa.jpg") center top / cover fixed no-repeat,
+    url("assets/edicao-distance-and-belief/imagens/Capa.jpg") center top / cover fixed no-repeat,
     #edf3f7;
 }
 
@@ -6245,7 +6249,7 @@ html[data-manager-theme="light"] .biplano-page .digital-card-face::before {
 .editions-band.is-playoffs-nbb::before {
   background-image:
     linear-gradient(100deg, rgba(4, 11, 23, 0.95) 0%, rgba(4, 12, 28, 0.82) 44%, rgba(4, 11, 23, 0.34) 72%, rgba(4, 11, 23, 0.74) 100%),
-    url("assets/capafacisa.png");
+    url("assets/edicao-playoffs-nbb/imagens/capafacisa.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center 42%;
@@ -6315,12 +6319,12 @@ html[data-manager-theme="light"] .biplano-page .digital-card-face::before {
   --stage-gold: #f3bb24;
   background:
     linear-gradient(180deg, rgba(3, 10, 24, 0.58), rgba(3, 10, 24, 0.92) 58%, rgba(3, 10, 24, 0.97)),
-    url("assets/capafacisa.png") center top / cover fixed no-repeat;
+    url("assets/edicao-playoffs-nbb/imagens/capafacisa.png") center top / cover fixed no-repeat;
 }
 
 .playoffs-nbb-hero {
   min-height: min(900px, 92vh);
-  background-image: linear-gradient(90deg, rgba(3, 10, 24, 0.96) 0%, rgba(4, 15, 37, 0.83) 44%, rgba(3, 10, 24, 0.22) 72%, rgba(3, 10, 24, 0.68) 100%), url("assets/capafacisa.png");
+  background-image: linear-gradient(90deg, rgba(3, 10, 24, 0.96) 0%, rgba(4, 15, 37, 0.83) 44%, rgba(3, 10, 24, 0.22) 72%, rgba(3, 10, 24, 0.68) 100%), url("assets/edicao-playoffs-nbb/imagens/capafacisa.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center 40%;
@@ -6330,7 +6334,7 @@ html[data-manager-theme="light"] .biplano-page .digital-card-face::before {
 html[data-manager-theme="light"] .playoffs-nbb-page {
   background:
     linear-gradient(180deg, rgba(255, 252, 244, 0.34), rgba(239, 245, 248, 0.72) 58%, rgba(231, 241, 246, 0.86)),
-    url("assets/capafacisa.png") center top / cover fixed no-repeat;
+    url("assets/edicao-playoffs-nbb/imagens/capafacisa.png") center top / cover fixed no-repeat;
 }
 
 .playoffs-nbb-hero-inner {
@@ -6459,7 +6463,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .biplano-difusora-compact-na
 .playoffs-nbb-page .playoffs-nbb-difusora .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 /* Tema claro no topo da edi??o Playoffs NBB. */
-html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-hero { background-image: linear-gradient(90deg, rgba(255, 253, 247, 0.96) 0%, rgba(247, 250, 252, 0.88) 44%, rgba(255, 253, 247, 0.4) 72%, rgba(255, 253, 247, 0.72) 100%), url("assets/capafacisa.png"); color: var(--edition-text-strong); }
+html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-hero { background-image: linear-gradient(90deg, rgba(255, 253, 247, 0.96) 0%, rgba(247, 250, 252, 0.88) 44%, rgba(255, 253, 247, 0.4) 72%, rgba(255, 253, 247, 0.72) 100%), url("assets/edicao-playoffs-nbb/imagens/capafacisa.png"); color: var(--edition-text-strong); }
 html[data-manager-theme="light"] .playoffs-nbb-page .memora-id-header { border-bottom: 1px solid rgba(42, 55, 89, 0.12); background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.68)); backdrop-filter: blur(10px); }
 html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-hero h1 { color: var(--edition-text-strong); }
 html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-hero .biplano-hero-copy > p:not(.eyebrow) { color: var(--edition-text-muted); }
@@ -6931,7 +6935,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
   align-items: center;
   min-height: clamp(620px, 68vw, 800px);
   padding: clamp(90px, 11vw, 160px) 0;
-  background: #211a17 url("assets/memora-arte-na-parede.png") center center / cover no-repeat;
+  background: #211a17 url("assets/home/memora-arte-na-parede.png") center center / cover no-repeat;
 }
 
 #produto.intro-band::before {
@@ -7003,7 +7007,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
   padding: clamp(36px, 5vw, 68px);
   overflow: hidden;
   border-radius: 28px;
-  background: #eee2dc url("assets/mosaico-memora-digital.png") center / cover no-repeat;
+  background: #eee2dc url("assets/home/mosaico-memora-digital.png") center / cover no-repeat;
   box-shadow: 0 24px 70px rgba(38, 25, 28, .12);
 }
 
@@ -7058,7 +7062,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
     gap: 0;
     min-height: 0;
     padding: 0 0 20px;
-    background: #eee2dc url("assets/mosaico-memora-digital.png") left center / cover no-repeat;
+    background: #eee2dc url("assets/home/mosaico-memora-digital.png") left center / cover no-repeat;
   }
 
   .showcase .product-panel {
@@ -7092,7 +7096,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
   border-radius: 0;
   background:
     linear-gradient(180deg, rgba(15, 11, 11, .08) 0%, rgba(15, 11, 11, .38) 37%, rgba(15, 11, 11, .92) 100%),
-    url("assets/memora-rock-bar.png") center center / cover no-repeat,
+    url("assets/home/memora-rock-bar.png") center center / cover no-repeat,
     #171414;
   color: #fff;
   box-shadow: none;
@@ -7173,7 +7177,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
   padding: clamp(85px, 12vh, 140px) max(32px, calc((100% - 1180px) / 2)) clamp(300px, 38vh, 400px);
   background-image:
     linear-gradient(90deg, rgba(15, 11, 11, .78), rgba(15, 11, 11, .46) 58%, rgba(15, 11, 11, .2)),
-    url("assets/memora-rock-bar.png");
+    url("assets/home/memora-rock-bar.png");
 }
 
 #recursos .resource-rotator { min-width: 0; }
@@ -7250,4 +7254,20 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
     transform: none;
   }
   #recursos .resource-rotator__toggle { display: none; }
+}
+
+/* Todas as peças do carrossel usam a mesma área, também em telas pequenas. */
+.editions-band .edition-slide[data-edition-slide] .xp-logo {
+  justify-self: center;
+  width: min(100%, 560px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+@media (max-width: 767px), screen and (orientation: portrait) {
+  .editions-band .edition-slide[data-edition-slide] .xp-logo {
+    width: min(76vw, 230px);
+  }
 }
