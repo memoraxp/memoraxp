@@ -107,7 +107,7 @@
       manager: {
         name: "Arthur Miná",
         type: "Manager da edição Distance And Belief",
-        contact: ["Instagram @arthurmina", "WhatsApp: (83) 99913-9300", "arthur@memora.app"],
+        contact: ["Instagram @arthurmina", "arthur@memora.app"],
         avatar: "assets/home/avatar.png",
         stats: { Edições: 1, "Vendas totais": 57,
       "Tokens ativos": 36, Comunidade: 3 },
@@ -241,9 +241,9 @@
       image: "assets/edicao-alberto-mina/treino.jpg", tile: "assets/edicao-alberto-mina/tokens/MC7.png",
       wallpapers: [], digitalCard: { front: "assets/edicao-alberto-mina/tokens/MC7.png" },
       managerPage: "manager-alberto-mina.html", publicPage: "edicao-alberto-mina.html",
-      manager: { name: "Alberto Miná", type: "Realizador da edição Alberto Miná", contact: [], avatar: "assets/edicao-alberto-mina/tokens/MC7.png", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
-      sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "", tokenTotal: 0, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 0, campaign: "A definir",
-      collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
+      manager: { name: "Alberto Miná", type: "Realizador da edição Alberto Miná", contact: [], avatar: "assets/edicao-alberto-mina/tokens/MC7.png", stats: { Edições: 1, "Vendas totais": 18, "Tokens ativos": 14, Comunidade: 0 } },
+      sold: 18, activeTokens: window.albertoComunidade?.activeTokens ?? 14, unitPrice: 50, tokenCode: "", tokenTotal: 50, qrReads: 0, checkins: 0, revenue: "R$ 900,00", emergency: 0, stock: 32, campaign: "A definir",
+      collectors: [], links: ["Página da edição"], logs: [], points: [{ name: "Alberto Miná", allocated: 10, sold: 6 }, { name: "Blackbelt", allocated: 20, sold: 6 }, { name: "Academia Fialho", allocated: 20, sold: 6 }], memories: []
     },
     {
       id: "vito-quintans", name: "Edição Vito Quintans", module: "Artist", status: "em preparação",
@@ -313,11 +313,12 @@
 
   const clearDifusoraHistory = () => {
     try {
-      window.localStorage.removeItem(difusoraStorageKey);
+      const editionId = activeEdition().id;
+      window.localStorage.setItem(difusoraStorageKey, JSON.stringify(readDifusoraRecords().filter((item) => item.editionId !== editionId)));
       const messageField = document.querySelector("[data-push-message]");
       if (messageField) messageField.value = "";
       updatePushPreview();
-      openModal("Histórico limpo", "O histórico local da Difusora foi apagado neste navegador.");
+      openModal("Histórico limpo", "Os comunicados desta edição foram apagados neste navegador.");
     } catch (error) {
       openModal("Falha ao limpar", "Não foi possível limpar o histórico local da Difusora.");
     }
@@ -349,7 +350,7 @@
       writeDifusoraRecord(record);
       messageField.value = "";
       updatePushPreview();
-      openModal("Push publicado", `Mensagem registrada na Difusora e pronta para aparecer no feed do Memora ID: ${edition.name}.`);
+      openModal("Push publicado", `Comunicado publicado na página de ${edition.name} neste navegador.`);
     } catch (error) {
       openModal("Falha ao publicar", "Não foi possível registrar esta mensagem no feed local do Memora ID.");
     }
@@ -366,6 +367,7 @@
   const editionSold = (edition) => salePoints(edition).reduce((total, point) => total + Number(point.sold || 0), 0) || Number(edition.sold || 0);
   const editionAvailable = (edition) => {
     const points = salePoints(edition);
+    if (edition.id === "alberto-mina") return Math.max(0, tokenTotalForEdition(edition) - editionSold(edition));
     return points.length
       ? points.reduce((total, point) => total + Math.max(0, Number(point.allocated || 0) - Number(point.sold || 0)), 0)
       : Math.max(0, tokenTotalForEdition(edition) - Number(edition.activeTokens || 0) - editionSold(edition));
@@ -407,7 +409,7 @@
       const tokenNumber = index + 1;
       const tokenLabel = `${edition.tokenCode || "MEMO"}-${String(tokenNumber).padStart(3, "0")}`;
       const isActive = tokenNumber <= edition.activeTokens;
-      const isSold = tokenNumber > edition.activeTokens && tokenNumber <= edition.activeTokens + editionSold(edition);
+      const isSold = tokenNumber > edition.activeTokens && tokenNumber <= editionSold(edition);
       const tokenStatus = isActive ? "ativado" : isSold ? "vendido" : "disponivel para venda";
       const statusClass = isActive ? "is-active" : isSold ? "is-sold" : "is-available";
       return `
@@ -436,7 +438,7 @@
 
     const managerTitle = document.querySelector("#manager-title");
     if (managerTitle) {
-      managerTitle.innerHTML = edition.titleLogo
+      managerTitle.innerHTML = !isScopedManagerPage() && edition.titleLogo
         ? `<img class="manager-title-logo" src="${escapeHtml(edition.titleLogo)}" alt="${escapeHtml(edition.name)}">`
         : escapeHtml(managerName);
     }
@@ -451,7 +453,7 @@
     if (heroStatus) heroStatus.textContent = `edição ${edition.status}`;
 
     const heroHint = document.querySelector(".manager-hero-status small");
-    if (heroHint) heroHint.textContent = isScopedManagerPage() ? "Esta Colmeia mostra apenas o favo desta edição." : "Selecione um favo para abrir o painel da edição.";
+    if (heroHint) heroHint.textContent = isScopedManagerPage() ? "Edição selecionada" : "Selecione um favo para abrir o painel da edição.";
 
     const accountLink = document.querySelector(".login-cta");
     if (accountLink) accountLink.textContent = managerName;
@@ -815,7 +817,7 @@
         <button class="memora-id-action-button manager-wallpaper-clear" type="button" data-wallpaper-clear>Remover arquivos anexados</button>
         <div class="manager-card-save-row">
           <button class="memora-id-action-button manager-card-save" type="button" data-wallpaper-save>Salvar</button>
-          <span class="manager-card-save-status" data-wallpaper-save-status>${escapeHtml(defaultWallpapers(edition).map((wallpaper) => wallpaper.name).join(" e "))} estao carregados como exemplo.</span>
+          <span class="manager-card-save-status" data-wallpaper-save-status>${defaultWallpapers(edition).length ? `${escapeHtml(defaultWallpapers(edition).map((wallpaper) => wallpaper.name).join(" e "))} estão carregados como exemplo.` : "Nenhum wallpaper adicionado."}</span>
         </div>
       </article>
     `;
@@ -980,7 +982,10 @@
     document.querySelector('[data-section="arte"]').innerHTML = `
       <div class="manager-section-grid">
         ${renderEditionCoverCard(edition)}
-        ${["black-phoenix", "alberto-mina", "vito-quintans"].includes(edition.id) ? "" : ` <article class="manager-section-card manager-illustrator-card">
+        ${renderWallpaperUploader(edition)}
+        ${renderDigitalCardUploads(edition)}
+      </div>
+        ${isScopedManagerPage() ? "" : `<details class="manager-illustrator-extra"><summary>Créditos do ilustrador</summary><article class="manager-section-card manager-illustrator-card">
           <strong class="manager-illustrator-title">Ilustrador</strong>
           <div class="manager-illustrator-avatar">
             <img src="assets/home/avatareldon.png" alt="Retrato do ilustrador Eldon Oliveira">
@@ -999,11 +1004,8 @@
             <p class="manager-illustrator-bio">Desenho com a pena da galhofa e a tinta da melancolia.</p>
             <a class="manager-illustrator-instagram" href="https://www.instagram.com/eldon.art/" target="_blank" rel="noopener">Acessar perfil do Instagram</a>
           </div>
-        </article>
+        </article></details>
         `}
-        ${edition.id === "black-phoenix" ? "" : renderWallpaperUploader(edition)}
-        ${renderDigitalCardUploads(edition)}
-      </div>
       <div class="manager-section-actions">
         <button class="memora-id-action-button" type="button" data-modal-open="Upload de arquivos">Upload mockado de arquivos</button>
       </div>
@@ -1034,45 +1036,205 @@
     ` : "";
     document.querySelector('[data-section="coaster"]').innerHTML = `
       <div class="manager-section-grid">
-        ${edition.logs.map((log) => `<article class="manager-log-card"><strong>Leitura QR</strong><span>${escapeHtml(log)}</span><p>Registro mockado de local, data e hora.</p></article>`).join("")}
-        <article class="manager-log-card"><strong>Check-in / check-out</strong><span>${edition.module === "Stage" ? `${edition.checkins} entradas confirmadas` : "Sem check-in neste modulo"}</span><p>Histórico de presenca acompanha a jornada fisica do token.</p></article>
-        <article class="manager-log-card"><strong>Alerta de uso suspeito</strong><span>Nenhum alerta critico</span><p>Padroes fora do comum apareceriam aqui antes de qualquer bloqueio.</p></article>
+        ${edition.id === "vito-quintans" ? `<div class="manager-activity-log" aria-label="Exemplos de atividades da comunidade"><p class="manager-activity-note">Atividades demonstrativas</p><details><summary>Um colecionador ativou o token.</summary><p>Exemplo de ativação do token.</p></details><details><summary>Um colecionador cadastrou contatos de emergência.</summary><p>Exemplo de atualização de contatos.</p></details><details><summary>Um colecionador visitou a lojinha.</summary><p>Exemplo de atividade na lojinha.</p></details></div>` : edition.id === "alberto-mina" ? `<div class="manager-activity-log" aria-label="Exemplos de atividades do colecionador">
+          <p class="manager-activity-note">Atividades demonstrativas</p>
+          <details><summary>Colecionador <strong>@arthurmina</strong> ativou o token.</summary><p>O token foi ativado pelo colecionador.</p></details>
+          <details><summary>Colecionador <strong>@arthurmina</strong> cadastrou contatos de emergência.</summary><p>Contatos de emergência cadastrados pelo colecionador.</p></details>
+          <details><summary>Colecionador <strong>@arthurmina</strong> comprou um item da lojinha.</summary><p>Comprou uma caneca Alberto Miná por R$ 35,00.</p></details>
+        </div>` : `<div class="manager-activity-log" aria-label="Atividades demonstrativas"><p class="manager-activity-note">Atividades demonstrativas</p>${edition.logs.map((log) => `<details><summary>Leitura QR registrada</summary><p>${escapeHtml(log)} · Registro demonstrativo de local, data e hora.</p></details>`).join("") || "<p>Nenhuma atividade cadastrada.</p>"}</div>`}
+        ${isScopedManagerPage() ? "" : `<details class="manager-activity-extra"><summary>Informações adicionais</summary><article class="manager-log-card"><strong>Check-in / check-out</strong><span>${edition.module === "Stage" ? `${edition.checkins} entradas confirmadas` : "Sem check-in neste modulo"}</span><p>Histórico de presenca acompanha a jornada fisica do token.</p></article>
+        <article class="manager-log-card"><strong>Alerta de uso suspeito</strong><span>Nenhum alerta critico</span><p>Padroes fora do comum apareceriam aqui antes de qualquer bloqueio.</p></article></details>`}
       </div>
-      ${tokenPanel}
+      ${edition.id !== "alberto-mina" ? `<section class="manager-shop" aria-labelledby="manager-shop-title"><h4 id="manager-shop-title">Lojinha</h4><div class="manager-shop-grid"></div></section>` : edition.id === "alberto-mina" ? `<section class="manager-shop" aria-labelledby="manager-shop-title">
+        <h4 id="manager-shop-title">Lojinha</h4>
+        <div class="manager-shop-grid"><article class="manager-shop-product" data-shop-id="1">
+          <img src="assets/edicao-alberto-mina/produtos/Caneca%2001.png" alt="Caneca Memora Alberto Miná 01">
+          <div class="manager-shop-product-info"><strong data-shop-product-name>Caneca Memora Alberto Miná 01</strong><div class="manager-product-prices"><span data-shop-product-price>R$ 30,00</span><span class="manager-points-price">200 pts</span></div>
+            <details class="manager-shop-edit"><summary>Editar produto</summary>
+              <form data-shop-edit-form>
+                <label>Nome do produto<input name="productName" type="text" maxlength="120" required value="Caneca Memora Alberto Miná 01"></label>
+                <label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required value="30"></label>
+                <button class="memora-id-action-button" type="submit">Salvar</button>
+                <p data-shop-edit-status aria-live="polite"></p>
+              </form>
+            </details>
+          </div>
+        </article>
+        <article class="manager-shop-product" data-shop-id="2">
+          <img src="assets/edicao-alberto-mina/produtos/Caneca%2002.png" alt="Caneca Memora Alberto Miná 02">
+          <div class="manager-shop-product-info"><strong data-shop-product-name>Caneca Memora Alberto Miná 02</strong><div class="manager-product-prices"><span data-shop-product-price>R$ 30,00</span><span class="manager-points-price">200 pts</span></div>
+            <details class="manager-shop-edit"><summary>Editar produto</summary>
+              <form data-shop-edit-form>
+                <label>Nome do produto<input name="productName" type="text" maxlength="120" required value="Caneca Memora Alberto Miná 02"></label>
+                <label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required value="30"></label>
+                <button class="memora-id-action-button" type="submit">Salvar</button>
+                <p data-shop-edit-status aria-live="polite"></p>
+              </form>
+            </details>
+          </div>
+        </article></div>
+      </section>` : ""}
       <button class="memora-id-action-button" type="button" data-modal-open="Logs completos">Ver logs completos</button>
     `;
+    document.querySelectorAll(".manager-shop-product").forEach((card) => {
+      const shopForm = card.querySelector("[data-shop-edit-form]");
+      const key = `memora:${edition.id}:shop-product${card.dataset.shopId === "1" ? "" : `:${card.dataset.shopId}`}`;
+      const nameNode = card.querySelector("[data-shop-product-name]");
+      const priceNode = card.querySelector("[data-shop-product-price]");
+      const status = card.querySelector("[data-shop-edit-status]");
+      const showProduct = (product) => {
+        nameNode.textContent = product.name;
+        priceNode.textContent = formatCurrency(product.price);
+        shopForm.elements.productName.value = product.name;
+        shopForm.elements.price.value = product.price;
+      };
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(key) || "null");
+        if (saved && typeof saved.name === "string" && Number.isFinite(saved.price) && saved.price >= 0) showProduct(saved);
+      } catch (error) { /* Keep the default product. */ }
+      shopForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = shopForm.elements.productName.value.trim();
+        const price = Number(shopForm.elements.price.value);
+        if (!name || !Number.isFinite(price) || price < 0) {
+          status.textContent = "Informe um nome e um preço válido.";
+          return;
+        }
+        try {
+          window.localStorage.setItem(key, JSON.stringify({ name, price }));
+          showProduct({ name, price });
+          status.textContent = "Produto salvo neste navegador.";
+        } catch (error) {
+          status.textContent = "Não foi possível salvar o produto neste navegador.";
+        }
+      });
+    });
     bindModalButtons(document.querySelector('[data-section="coaster"]'));
   };
   const renderCommunity = (edition) => {
-    document.querySelector('[data-section="comunidade"]').innerHTML = `
-      <p class="manager-sensitive-note">Informacoes de saude e contato de emergencia so aparecem quando fornecidas voluntariamente pelo colecionador.</p>
-      <div class="manager-panel-meta" aria-label="Filtros mockados">
-        <span>Participantes</span><span>Compradores</span><span>Check-in realizado</span><span>Emergencia disponivel</span>
-      </div>
-      <div class="manager-community-grid">
-        ${edition.collectors.map((person) => `
-          <article class="manager-community-card">
-            <strong>${escapeHtml(person.name)}</strong>
-            <span>${escapeHtml(person.instagram)} - ${escapeHtml(person.phone)}</span>
-            <span class="manager-status-pill">Token ${escapeHtml(person.status)}</span>
-            <span class="manager-consent">${person.consent ? "Consentimento concedido" : "Sem consentimento sensivel"}</span>
-            <p>${person.consent ? `Saude: ${escapeHtml(person.health)}<br>Emergencia: ${escapeHtml(person.emergency)}` : "Dados de saude e emergencia ocultos."}</p>
-          </article>
-        `).join("")}
-      </div>
-    `;
+    document.querySelector('[data-section="comunidade"]').innerHTML = window.MemoraCollectors.renderGrid(edition.id);
   };
-
   const renderToken = (edition) => {
     document.querySelector('[data-section="token"]').innerHTML = `
+      ${true ? `<details class="manager-token-panel" open>
+        <summary><span>Mapa de tokens</span><small>${Number(edition.tokenTotal) > 0 ? `${edition.activeTokens} ativados · ${edition.sold} vendidos · ${Math.max(0, edition.tokenTotal - edition.sold)} disponíveis` : "Quantidade ainda não cadastrada"}</small></summary>
+        <div class="manager-token-legend" aria-label="Legenda dos tokens">
+          <span><i class="manager-token-swatch is-active"></i>Ativado</span>
+          <span><i class="manager-token-swatch is-sold"></i>Vendido</span>
+          <span><i class="manager-token-swatch is-available"></i>Disponível</span>
+        </div>
+        ${Number(edition.tokenTotal) > 0 ? `<p class="manager-token-map-empty">Visualização ilustrativa dos totais; a situação individual de cada token ainda não foi informada.</p><div class="manager-token-grid" aria-label="Visualização ilustrativa de ${Number(edition.tokenTotal)} tokens da edição">${renderTokenIcons(edition)}</div>` : `<p class="manager-token-map-empty">O mapa aparecerá quando a quantidade de tokens da edição for cadastrada.</p>`}
+      </details>` : ""}
       <div class="manager-section-grid">
-        <article class="manager-section-card"><strong>Status geral</strong><span class="manager-status-pill">${escapeHtml(edition.status)}</span><p>${edition.activeTokens} tokens ativos nesta edição.</p></article>
-        <article class="manager-section-card"><strong>Ativar/desativar token</strong><p>Ações criticas pedem confirmação antes de alterar o estado mockado.</p><button class="memora-id-action-button" type="button" data-critical-token>Desativar token</button></article>
+        ${true ? `<article class="manager-section-card manager-token-search-card">
+          <strong>Pesquisar Token</strong>
+          <div class="manager-token-search-hex" aria-hidden="true">#</div>
+          <form data-token-lookup-form>
+            <label for="manager-token-number">Número do token</label>
+            <div class="manager-token-search-row"><input id="manager-token-number" data-token-lookup-input type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 19" required><button class="memora-id-action-button" type="submit">Pesquisar</button></div>
+          </form>
+          <div class="manager-token-search-result" data-token-lookup-result aria-live="polite"></div>
+        </article>` : `<article class="manager-section-card"><strong>Status geral</strong><span class="manager-status-pill">${escapeHtml(edition.status)}</span><p>${edition.activeTokens} tokens ativos nesta edição.</p></article>`}
+        ${true ? `<article class="manager-section-card manager-token-points-card">
+          <strong>Adicionar pontos</strong>
+          <form data-token-points-form>
+            <fieldset class="manager-points-scope"><legend>Aplicar pontos</legend><label><input type="radio" name="scope" value="one" checked> Por token</label><label><input type="radio" name="scope" value="all"> Para todos</label></fieldset><label data-points-token-field>Número do token<input name="token" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 19" required></label>
+            <label>Quantidade de pontos<input name="points" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 100" required></label>
+            <button class="memora-id-action-button" type="submit">Adicionar</button>
+          </form>
+          <p data-token-points-result aria-live="polite"></p>
+        </article>` : `<article class="manager-section-card"><strong>Ativar/desativar token</strong><p>Ações criticas pedem confirmação antes de alterar o estado mockado.</p><button class="memora-id-action-button" type="button" data-critical-token>Desativar token</button></article>`}
         <article class="manager-section-card"><strong>Historico de alteracoes</strong><p>Ultima configuracao salva hoje as 14:28 por ${escapeHtml(profile.name)}.</p></article>
       </div>
       <div class="manager-panel-meta">${edition.links.map((link) => `<span>${escapeHtml(link)}</span>`).join("")}</div>
       <button class="memora-id-action-button" type="button" data-modal-open="Salvar configuração">Salvar configuração</button>
     `;
+    document.querySelector("[data-token-lookup-form]")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.querySelector("[data-token-lookup-input]");
+      const result = document.querySelector("[data-token-lookup-result]");
+      const number = Number(input.value);
+      const total = Number(edition.tokenTotal || 0);
+      if (!Number.isSafeInteger(number) || number < 1) {
+        result.textContent = "Informe um número de token válido.";
+        return;
+      }
+      const demoCount = window.MemoraCollectors.count(edition.id);
+      const limit = total || demoCount;
+      if (!limit) {
+        result.textContent = "Esta edição ainda não possui tokens cadastrados.";
+        return;
+      }
+      if (number > limit) {
+        result.textContent = `Informe um número entre 1 e ${limit}.`;
+        return;
+      }
+      const buyer = window.MemoraCollectors.getProfile(edition.id, number);
+      if (!buyer) {
+        result.textContent = `O token ${number} não possui um perfil ativo nesta demonstração.`;
+        return;
+      }
+      result.innerHTML = `<div class="manager-token-buyer">
+        ${window.MemoraCollectors.portrait(buyer, "collector-demo-portrait collector-demo-portrait--small")}
+        <div><strong>${escapeHtml(buyer.username)}</strong><span>Token #${String(number).padStart(3, "0")} · perfil fictício</span></div>
+        <dl><div><dt>Telefone fictício</dt><dd>${escapeHtml(buyer.phone)}</dd></div><div><dt>Contato de emergência fictício</dt><dd>${escapeHtml(buyer.emergency)}</dd></div></dl>
+        <button class="memora-id-action-button" type="button" data-collector-token="${number}">Ver perfil</button>
+      </div>`;
+    });
+    const pointsForm = document.querySelector("[data-token-points-form]");
+    pointsForm?.addEventListener("change", () => {
+      const all = pointsForm.elements.scope.value === "all";
+      const tokenField = pointsForm.querySelector("[data-points-token-field]");
+      tokenField.hidden = all;
+      pointsForm.elements.token.required = !all;
+      document.querySelector("[data-token-points-result]").textContent = "";
+    });
+    pointsForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const result = document.querySelector("[data-token-points-result]");
+      const all = form.elements.scope.value === "all";
+      const number = Number(form.elements.token.value);
+      const amount = Number(form.elements.points.value);
+      const total = Number(edition.tokenTotal || 0);
+      if (!Number.isSafeInteger(amount) || amount < 1 || (!all && (!Number.isSafeInteger(number) || number < 1))) {
+        result.textContent = "Informe números inteiros positivos para os pontos e o token selecionado.";
+        return;
+      }
+      if (!Number.isSafeInteger(total) || total < 1) {
+        result.textContent = "A quantidade de tokens da edição ainda não foi cadastrada.";
+        return;
+      }
+      if (!all && number > total) {
+        result.textContent = `Informe um token entre 1 e ${total}.`;
+        return;
+      }
+      const changes = [];
+      try {
+        const first = all ? 1 : number;
+        const last = all ? total : number;
+        for (let token = first; token <= last; token += 1) {
+          const key = `memora:${edition.id}:token-points:${token}`;
+          const oldValue = window.localStorage.getItem(key);
+          const updated = Number(oldValue || 0) + amount;
+          if (!Number.isSafeInteger(updated)) throw new Error("Invalid total");
+          changes.push({ key, oldValue, updated });
+        }
+        changes.forEach(({ key, updated }) => window.localStorage.setItem(key, String(updated)));
+        result.textContent = all
+          ? `${amount} pontos adicionados a cada um dos ${total} tokens (neste navegador).`
+          : `${amount} pontos adicionados ao token ${number}. Total: ${changes[0].updated} pontos (neste navegador).`;
+        form.elements.points.value = "";
+      } catch (error) {
+        try {
+          changes.forEach(({ key, oldValue }) => oldValue === null ? window.localStorage.removeItem(key) : window.localStorage.setItem(key, oldValue));
+        } catch (rollbackError) {
+          result.textContent = "Não foi possível concluir ou reverter totalmente a atualização neste navegador.";
+          return;
+        }
+        result.textContent = "Não foi possível salvar os pontos neste navegador.";
+      }
+    });
     bindModalButtons(document.querySelector('[data-section="token"]'));
     document.querySelector("[data-critical-token]")?.addEventListener("click", () => openModal("Confirmar desativacao", "Desativar tokens e uma acao critica. Neste protótipo, a confirmação aparece em modal e nada e salvo ou enviado a um backend."));
   };
@@ -1084,29 +1246,45 @@
         <article class="manager-payment-card"><strong>Unidades vendidas</strong><span>${editionSold(edition)}</span><p>Consolidado da edicao selecionada.</p></article>
         <article class="manager-payment-card"><strong>Receita total</strong><span>${escapeHtml(edition.unitPrice ? editionRevenue(edition) : edition.revenue)}</span><p>Calculada pelas unidades vendidas.</p></article>
         <article class="manager-payment-card"><strong>Estoque disponivel</strong><span>${editionAvailable(edition)} unidades</span><p>Entrada e baixa por ponto de distribuicao.</p></article>
-        ${points.length ? `<section class="manager-sales-by-point" aria-labelledby="sales-by-point-title">
-          <div class="manager-sales-by-point-heading"><div><p class="eyebrow">distribuicao da edicao</p><h4 id="sales-by-point-title">Pontos de venda</h4></div><span>${tokenTotalForEdition(edition)} tokens distribuidos</span></div>
-          <div class="manager-sales-by-point-list">${points.map((point) => {
-            const available = Math.max(0, Number(point.allocated || 0) - Number(point.sold || 0));
-            const pointRevenue = formatCurrency(Number(point.sold || 0) * Number(edition.unitPrice || 0));
-            return `<article class="manager-sales-point-card"><strong>${escapeHtml(point.name)}</strong><dl><div><dt>Disponibilizados</dt><dd>${point.allocated} tokens</dd></div><div><dt>Vendidos</dt><dd>${point.sold} tokens</dd></div><div><dt>Disponiveis</dt><dd>${available} tokens</dd></div><div><dt>Receita gerada</dt><dd>${pointRevenue}</dd></div></dl></article>`;
-          }).join("")}</div>
+        ${true ? `<section class="manager-sales-by-point" aria-labelledby="sales-by-point-title">
+          <div class="manager-sales-by-point-heading"><div><p class="eyebrow">distribuicao da edicao</p><h4 id="sales-by-point-title">Pontos de venda</h4></div><span>${edition.id === "alberto-mina" ? points.reduce((total, point) => total + Number(point.allocated || 0), 0) : tokenTotalForEdition(edition)} tokens distribuídos</span></div>
+          <div class="manager-sales-by-point-list">${points.length ? points.map((point) => {
+            const available = point.sold == null ? null : Math.max(0, Number(point.allocated || 0) - Number(point.sold || 0));
+            const pointRevenue = point.sold == null ? "Não informado" : formatCurrency(Number(point.sold || 0) * Number(edition.unitPrice || 0));
+            return `<article class="manager-sales-point-card"><strong>${escapeHtml(point.name)}</strong><dl><div><dt>Disponibilizados</dt><dd>${point.allocated} tokens</dd></div><div><dt>Vendidos</dt><dd>${point.sold == null ? "Não informado" : `${point.sold} tokens`}</dd></div><div><dt>Disponiveis</dt><dd>${available == null ? "Não informado" : `${available} tokens`}</dd></div><div><dt>Receita gerada</dt><dd>${pointRevenue}</dd></div></dl></article>`;
+          }).join("") : `<p class="manager-sales-empty">Nenhum ponto de venda cadastrado para esta edição.</p>`}</div>
         </section>` : edition.points.map((point) => `<article class="manager-payment-card"><strong>${escapeHtml(point)}</strong><span>Ponto de venda</span><p>Contato e endereco mockados para controle logistico.</p></article>`).join("")}
-        <article class="manager-payment-card"><strong>Vaquinha / campanha online</strong><span>${escapeHtml(edition.campaign)}</span><p>Area exibida para modulos Stage e Artist quando houver campanha.</p></article>
+        ${true ? `<article class="manager-payment-card manager-campaign-card"><div><strong>Vaquinha online</strong><p data-campaign-status>Campanha não iniciada.</p></div><button class="memora-id-action-button" type="button" data-campaign-activate>Ativar vaquinha online</button></article>` : `<article class="manager-payment-card"><strong>Vaquinha / campanha online</strong><span>${escapeHtml(edition.campaign)}</span><p>Area exibida para modulos Stage e Artist quando houver campanha.</p></article>`}
       </div>
     `;
+    const campaignButton = document.querySelector("[data-campaign-activate]");
+    if (campaignButton) {
+      const status = document.querySelector("[data-campaign-status]");
+      const key = `memora:${edition.id}:campaign-active`;
+      try {
+        if (window.localStorage.getItem(key) === "true") {
+          status.textContent = "Campanha ativa neste navegador.";
+          campaignButton.disabled = true;
+          campaignButton.textContent = "Vaquinha ativada";
+        }
+      } catch (error) { /* The campaign remains available for this session. */ }
+      campaignButton.addEventListener("click", () => {
+        try {
+          window.localStorage.setItem(key, "true");
+          status.textContent = "Campanha ativa neste navegador.";
+          campaignButton.disabled = true;
+          campaignButton.textContent = "Vaquinha ativada";
+        } catch (error) {
+          status.textContent = "Não foi possível salvar a ativação neste navegador.";
+        }
+      });
+    }
   };
 
   const renderCapsule = (edition) => {
     const capsuleSection = document.querySelector('[data-section="capsula"]');
     if (!capsuleSection) return;
-    const dates = ["2026-03-14", "2026-06-12", "2026-08-15", "2026-09-06", "2026-09-22", "2026-10-03"];
-    const entries = ["black-phoenix", "alberto-mina", "vito-quintans"].includes(edition.id) ? [] : [
-      { text: `Início do arquivo da ${edition.name}.`, date: dates[0], image: edition.image, alt: `Capa da ${edition.name}` },
-      ...edition.memories.map((text, index) => ({ text, date: dates[index + 1] })),
-      { text: "Novas memórias da comunidade entram neste arquivo após curadoria.", date: dates[4] },
-      { text: "Linha do tempo da edição atualizada.", date: dates[5] },
-    ];
+    const entries = [];
     const formatDate = (value) => {
       const [year, month, day] = value.split("-").map(Number);
       return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(year, month - 1, day));
@@ -1132,8 +1310,12 @@
       else cell.removeAttribute("aria-current");
     });
     document.querySelector("[data-edition-counter]").textContent = isScopedManagerPage() ? "1 / 1" : `${state.activeIndex + 1} / ${editions.length}`;
-    document.querySelector("[data-edition-prev]").hidden = isScopedManagerPage();
-    document.querySelector("[data-edition-next]").hidden = isScopedManagerPage();
+    document.querySelector("[data-edition-prev]").hidden = false;
+    document.querySelector("[data-edition-next]").hidden = false;
+    if (isScopedManagerPage()) {
+      document.querySelector("[data-edition-prev]").disabled = true;
+      document.querySelector("[data-edition-next]").disabled = true;
+    }
     renderPanel();
     if (options.scroll !== false) centerActiveCell();
   };

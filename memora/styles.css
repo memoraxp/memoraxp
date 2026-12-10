@@ -6246,7 +6246,7 @@ html[data-manager-theme="light"] .biplano-page .digital-card-face::before {
 /* Playoffs NBB - Memora Stage */
 @font-face {
   font-family: "Brush King";
-  src: url("assets/Brush King.otf") format("opentype");
+  src: url("../fontes/Brush King.otf") format("opentype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -6254,7 +6254,7 @@ html[data-manager-theme="light"] .biplano-page .digital-card-face::before {
 
 @font-face {
   font-family: "RetroSignature";
-  src: url("assets/RetroSignature.otf") format("opentype");
+  src: url("../fontes/RetroSignature.otf") format("opentype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;

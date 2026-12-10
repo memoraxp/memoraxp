@@ -1,0 +1,15 @@
+﻿.biplano-page[data-edition-id] .biplano-difusora--compact { padding-block: clamp(18px, 2.5vw, 30px); }
+.biplano-page[data-edition-id] .biplano-difusora-compact-layout { grid-template-columns: minmax(130px, 210px) minmax(0, 1fr); gap: clamp(14px, 3vw, 36px); }
+.biplano-page[data-edition-id] .biplano-difusora-compact-feed { grid-column: 2; }
+.biplano-page[data-edition-id] :is(.biplano-difusora-compact-feed, .playoffs-nbb-difusora-feed) .biplano-difusora-empty { display: block; min-height: 0; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.biplano-page[data-edition-id] .biplano-difusora-empty :is(p, small) { display: none; }
+.biplano-page[data-edition-id] .biplano-difusora-empty strong { color: rgba(245,247,255,.72); font-size: .88rem; font-weight: 600; }
+.biplano-page[data-edition-id] [data-difusora-clear][hidden] { display: none; }
+html[data-manager-theme="light"] .biplano-page[data-edition-id] .biplano-difusora-empty strong { color: #505b70; }
+.playoffs-nbb-page .playoffs-nbb-difusora { margin-top: 8px; }
+.playoffs-nbb-page .playoffs-nbb-difusora-layout { grid-template-columns: minmax(130px, 210px) minmax(0, 1fr); gap: clamp(14px, 3vw, 36px); }
+.playoffs-nbb-page .playoffs-nbb-difusora-feed { grid-column: 2; }
+@media (max-width: 760px) {
+  .biplano-page[data-edition-id] :is(.biplano-difusora-compact-layout, .playoffs-nbb-difusora-layout) { grid-template-columns: 1fr; gap: 10px; }
+  .biplano-page[data-edition-id] :is(.biplano-difusora-compact-feed, .playoffs-nbb-difusora-feed) { grid-column: 1; }
+}

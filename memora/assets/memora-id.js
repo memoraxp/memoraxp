@@ -2,7 +2,7 @@
   const mockUser = {
     name: "Arthur",
     memoraId: "@arthur.memora",
-    contact: ["Instagram @arthurmina", "WhatsApp: (83) 999139300"],
+    contact: ["Instagram @arthurmina"],
     role: "Colecionador de experiências",
     avatar: "assets/home/avatar.png",
     stats: { Tokens: 6, XP: 1280, Memórias: 12, Eventos: 3 },

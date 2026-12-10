@@ -445,7 +445,7 @@ h2 span { color: var(--memora-red); }
 /* Tipografia de títulos compartilhada pelo ecossistema Memora. */
 @font-face {
   font-family: "Outfit SemiBold";
-  src: url("../../../memora/assets/Outfit-SemiBold.ttf") format("truetype");
+  src: url("../../../fontes/Outfit-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;

@@ -105,6 +105,25 @@
     document.querySelector("[data-panel-status]").textContent = "Status Ativa";
     const publicLink = document.querySelector("[data-panel-public-link]"); if (publicLink) publicLink.href = "edicao-playoffs-nbb.html";
     const counter = document.querySelector("[data-edition-counter]"); if (counter) counter.textContent = "1 / 1";
-    renderMetrics(); renderCoaster(); renderCommunity(); renderToken(); renderPayments(); renderTimeline(); bindForms();
+    const addStageDetails = (id, title, render) => {
+      const panel = document.querySelector(`[data-section="${id}"]`);
+      if (!panel) return;
+      const standard = Array.from(panel.childNodes);
+      standard.forEach((node) => node.remove());
+      render();
+      const advanced = Array.from(panel.childNodes);
+      const details = document.createElement("details");
+      details.className = "stage-extra-tools";
+      const summary = document.createElement("summary");
+      summary.textContent = title;
+      details.append(summary, ...advanced);
+      panel.append(...standard, details);
+    };
+    renderMetrics();
+    addStageDetails("coaster", "Ferramentas do evento", renderCoaster);
+    addStageDetails("comunidade", "Participantes do evento", renderCommunity);
+    addStageDetails("token", "Configurações do evento", renderToken);
+    addStageDetails("pagamentos", "Distribuição do evento", renderPayments);
+    renderTimeline(); bindForms();
   });
 })();

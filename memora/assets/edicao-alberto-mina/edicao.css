@@ -3,3 +3,5 @@ html[data-manager-theme="light"] .biplano-page.alberto-page { background: linear
 .alberto-page .alberto-hero-photo { width: min(90%, 460px); max-height: 430px; object-fit: cover; border-radius: 8px; }
 .alberto-page .alberto-title-wrap h1 { margin: 0 0 16px; font-family: "Brush King", Manrope, sans-serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 400; letter-spacing: 0; line-height: 1; text-transform: uppercase; }
 .alberto-page .biplano-menu-content > img { max-width: 100%; border-radius: 8px; margin-top: 18px; }
+.alberto-page .alberto-collector-avatars { display: grid; grid-template-columns: repeat(5, minmax(0, 68px)); width: min(100%, 380px); gap: 10px; }
+.alberto-page .alberto-collector-avatar { display: block; width: 100%; aspect-ratio: 1; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); background: url("colecionadores-demo.png") var(--avatar-x) var(--avatar-y) / 400% 400% no-repeat; }

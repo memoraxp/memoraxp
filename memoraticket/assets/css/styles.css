@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Typographica";
-  src: url("../../../memora/assets/TypoGraphica.otf") format("opentype");
+  src: url("../../../fontes/TypoGraphica.otf") format("opentype");
   font-display: swap;
 }
 
@@ -565,7 +565,7 @@ button { cursor: pointer; }
 /* Tipografia de títulos compartilhada pelo ecossistema Memora. */
 @font-face {
   font-family: "Outfit SemiBold";
-  src: url("../../../memora/assets/Outfit-SemiBold.ttf") format("truetype");
+  src: url("../../../fontes/Outfit-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;

@@ -12,8 +12,10 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="assets/memora-id.css">
     <link rel="stylesheet" href="assets/memora-manager.css">
+      <link rel="stylesheet" href="assets/memora-collectors.css">
+      <link rel="stylesheet" href="assets/memora-capsule-shared.css">
   </head>
-  <body class="memora-id-page memora-manager-page" data-manager-edition="distance">
+  <body class="memora-id-page memora-manager-page" data-manager-edition="distance" data-capsule-unified>
     <header class="site-header memora-id-header" aria-label="Navegação do Memora Manager">
       <a class="brand" href="index.html#top" aria-label="Memora"><img src="assets/home/pdf-img-000.png" alt="Memora"></a>
       <label class="manager-theme-switch">
@@ -69,73 +71,45 @@
     </div>
 
     <main>
-      <section class="memora-id-hero manager-hero" aria-labelledby="manager-title">
+      <section class="memora-id-shell manager-shell manager-main-section" id="painel-edicao" aria-labelledby="manager-title">
+        <div class="memora-id-hero manager-hero" id="colmeia">
         <div class="section-inner manager-hero-inner">
           <div class="manager-hero-copy">
             <p class="eyebrow">realizador</p>
             <h1 id="manager-title">Memora Manager</h1>
-            <p>Controle suas edições, acompanhe sua comunidade e gerencie a jornada dos tokens em tempo real.</p>
+            <div class="manager-panel-meta manager-hero-module"><span data-panel-module>Módulo comercial Artist</span></div>
+            <div class="manager-hero-status" aria-live="polite"><strong data-active-edition-label>Edição Distance And Belief</strong><span>Em preparação</span><small>Edição selecionada</small></div>
           </div>
-          <div class="manager-hero-status" aria-label="Resumo do sistema">
-            <span>4 edições ativas</span>
-            <strong data-active-edition-label>Edição Aura</strong>
-            <small>Selecione um favo para abrir o painel da edição.</small>
-          </div>
-        </div>
-      </section>
-
-      <section class="memora-id-shell manager-shell" id="colmeia" aria-labelledby="hive-manager-title">
-        <div class="section-inner">
-          <div class="memora-id-section-heading">
-            <p class="eyebrow">minhas edições</p>
-            <h2 id="hive-manager-title">Colmeia</h2>
-            <p>Cada favo representa uma edição sob sua responsabilidade. A selecao atual alimenta todo o painel abaixo.</p>
-          </div>
-
           <div class="memora-id-hive-layout manager-hive-layout">
+          <div class="memora-id-section-heading manager-hive-heading">
+            <p class="eyebrow">minhas edições · dados provisórios</p>
+            <h2 id="hive-manager-title">Colmeia</h2>
+            <p>Cada favo representa uma edição sob sua responsabilidade. A seleção atual alimenta todo o painel abaixo.</p>
+          </div>
             <div class="memora-id-hive-stage" aria-label="Favos das edições gerenciadas">
               <div class="memora-id-hive-viewport" data-hive-viewport>
                 <div class="memora-id-hive-track" data-edition-grid>
-                  <button class="memora-id-honeycomb-cell is-active" type="button" data-edition-index="0" aria-label="Selecionar Edição Aura" aria-pressed="true">
-                    <img src="assets/edicao-aura/tokens/MC1.png" alt="Miniatura da Edição Aura">
-                  </button>
-                  <button class="memora-id-honeycomb-cell" type="button" data-edition-index="1" aria-label="Selecionar Edição Distance And Belief" aria-pressed="false">
+                  <button class="memora-id-honeycomb-cell is-active" type="button" data-edition-index="0" aria-label="Selecionar Edição Distance And Belief" aria-pressed="true">
                     <img src="assets/edicao-distance-and-belief/tokens/MC2.png" alt="Miniatura da Edição Distance And Belief">
-                  </button>
-                  <button class="memora-id-honeycomb-cell" type="button" data-edition-index="2" aria-label="Selecionar Edição Fourkaos" aria-pressed="false">
-                    <img src="assets/edicao-fourkaos/tokens/MC3.png" alt="Miniatura da Edição Fourkaos">
                   </button>
                 </div>
               </div>
             </div>
             <div class="memora-id-hive-controls">
               <button class="memora-id-icon-button" type="button" data-edition-prev aria-label="Edição anterior"><span aria-hidden="true">&lsaquo;</span></button>
-              <span data-edition-counter>1 / 4</span>
+              <span data-edition-counter>1 / 1</span>
               <button class="memora-id-icon-button" type="button" data-edition-next aria-label="Próxima edição"><span aria-hidden="true">&rsaquo;</span></button>
             </div>
           </div>
-
+        </div>
+        </div>
+        <div class="section-inner manager-main-panel">
           <article class="manager-control-panel" aria-live="polite" data-edition-panel>
-            <section class="manager-token-config" aria-labelledby="token-config-title" data-token-config hidden>
-              <div>
-                <p class="eyebrow">configura&ccedil;&atilde;o de tokens</p>
-                <h3 id="token-config-title">Tokens da edi&ccedil;&atilde;o ativa</h3>
-              </div>
-              <div class="manager-token-config-fields">
-                <label>C&oacute;digo de 4 d&iacute;gitos
-                  <input type="text" value="" readonly data-token-edition-code aria-label="C&oacute;digo de 4 d&iacute;gitos da edi&ccedil;&atilde;o">
-                </label>
-                <label>Quantidade de tokens
-                  <input type="number" value="" readonly data-token-total aria-label="Quantidade de tokens da edi&ccedil;&atilde;o">
-                </label>
-              </div>
-            </section>
             <div class="manager-panel-top">
               <div>
                 <p class="eyebrow">painel da edição</p>
-                <h2 data-panel-title>Edição Aura</h2>
+                <h2 data-panel-title>Edição Distance And Belief</h2>
                 <div class="manager-panel-meta">
-                  <span data-panel-module>Modulo Artist</span>
                   <span data-panel-status>Status ativa</span>
                 </div>
               </div>
@@ -156,12 +130,12 @@
                 <div class="manager-accordion-panel is-open" id="panel-arte" data-section="arte"></div>
               </section>
               <section class="manager-accordion">
-                <h3><button type="button" data-accordion-toggle aria-expanded="false" aria-controls="panel-coaster">Coaster <span aria-hidden="true"></span></button></h3>
-                <div class="manager-accordion-panel" id="panel-coaster" data-section="coaster" hidden></div>
-              </section>
-              <section class="manager-accordion">
                 <h3><button type="button" data-accordion-toggle aria-expanded="false" aria-controls="panel-comunidade">Comunidade <span aria-hidden="true"></span></button></h3>
                 <div class="manager-accordion-panel" id="panel-comunidade" data-section="comunidade" hidden></div>
+              </section>
+              <section class="manager-accordion">
+                <h3><button type="button" data-accordion-toggle aria-expanded="false" aria-controls="panel-coaster">Coaster <span aria-hidden="true"></span></button></h3>
+                <div class="manager-accordion-panel" id="panel-coaster" data-section="coaster" hidden></div>
               </section>
               <section class="manager-accordion">
                 <h3><button type="button" data-accordion-toggle aria-expanded="false" aria-controls="panel-token">Token <span aria-hidden="true"></span></button></h3>
@@ -185,43 +159,50 @@
           <div class="memora-id-section-heading">
             <p class="eyebrow">sinal ativo</p>
             <h2 id="difusora-manager-title">Difusora</h2>
-            <p>Uma central de comunicação para falar com a comunidade da edição ativa sem disparo real neste protótipo.</p>
+            <p>Publique comunicados na Difusora da edi&ccedil;&atilde;o. Neste prot&oacute;tipo, eles ficam dispon&iacute;veis neste navegador.</p>
           </div>
-
           <div class="manager-accordion-list manager-comm-list">
             <section class="manager-accordion manager-comm-card">
               <h3><button type="button" data-accordion-toggle aria-expanded="true" aria-controls="push-panel">Push <span aria-hidden="true"></span></button></h3>
               <div class="manager-accordion-panel is-open" id="push-panel">
-                <div class="manager-form-grid">
-                  <label>Edição ativa
-                    <select data-push-edition aria-label="Selecionar edição para push"></select>
+                <div class="manager-form-grid manager-push-layout">
+                  <label>Edi&ccedil;&atilde;o ativa
+                    <select data-push-edition aria-label="Selecionar edi&ccedil;&atilde;o para push"></select>
                   </label>
                   <label>Mensagem
-                    <textarea data-push-message maxlength="180" rows="5" aria-describedby="push-counter">Nova memória liberada para quem carrega este token. Entre na sua capsula e revisite a experiência.</textarea>
+                    <textarea data-push-message maxlength="180" rows="5" aria-describedby="push-counter">Nova mem&oacute;ria liberada para quem carrega este token. Entre na sua capsula e revisite a experi&ecirc;ncia.</textarea>
                   </label>
                   <div class="manager-form-row">
                     <span id="push-counter" data-push-counter>0 / 180</span>
-                    <button class="memora-id-action-button" type="button" data-push-send>Enviar push</button>
+                    <button class="memora-id-action-button" type="button" data-push-send>Publicar comunicado</button>
                     <button class="memora-id-action-button" type="button" data-difusora-clear>Limpar hist&oacute;rico</button>
                   </div>
-                  <div class="manager-preview-card" aria-label="Preview da notificação push">
-                    <small>Preview</small>
-                    <strong data-push-preview-title>Edição Aura</strong>
-                    <p data-push-preview-text></p>
-                    <span>emoji, link curto e imagem mockada ficam apenas em preview.</span>
-                  </div>
+                  <aside class="manager-phone-preview" aria-label="Prévia da notificação no celular">
+                    <p class="manager-phone-label">Prévia no celular</p>
+                    <div class="manager-phone">
+                      <div class="manager-phone-screen">
+                        <div class="manager-phone-island" aria-hidden="true"></div>
+                        <div class="manager-phone-clock" aria-hidden="true"><strong>09:41</strong><span>Notificação</span></div>
+                        <div class="manager-phone-notification">
+                          <div class="manager-phone-app"><img src="assets/home/mlogo.png" alt=""><strong>MEMORA</strong><span>agora</span></div>
+                          <strong data-push-preview-title>Edi&ccedil;&atilde;o Distance And Belief</strong>
+                          <p data-push-preview-text></p>
+                        </div>
+                        <div class="manager-phone-home" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                  </aside>
                 </div>
               </div>
             </section>
-
             <section class="manager-accordion manager-comm-card">
               <h3><button type="button" data-accordion-toggle aria-expanded="false" aria-controls="whatsapp-panel">WhatsApp <span aria-hidden="true"></span></button></h3>
               <div class="manager-accordion-panel" id="whatsapp-panel" hidden>
                 <div class="manager-form-grid">
-                  <label>Edição
-                    <select data-whatsapp-edition aria-label="Selecionar edição para WhatsApp"></select>
+                  <label>Edi&ccedil;&atilde;o
+                    <select data-whatsapp-edition aria-label="Selecionar edi&ccedil;&atilde;o para WhatsApp"></select>
                   </label>
-                  <div class="manager-contact-picker" data-whatsapp-contacts aria-label="Colecionadores da edição"></div>
+                  <div class="manager-contact-picker" data-whatsapp-contacts aria-label="Colecionadores da edi&ccedil;&atilde;o"></div>
                   <button class="memora-id-action-button" type="button" data-whatsapp-open>Abrir conversa no WhatsApp</button>
                   <p class="manager-sensitive-note">Prototipo: nenhum envio real sera executado. O link wa.me e apenas demonstrativo.</p>
                 </div>
@@ -230,23 +211,32 @@
           </div>
         </div>
       </section>
-
       <section class="memora-id-shell manager-shell manager-settings" id="configuracoes" aria-labelledby="settings-title">
-        <div class="section-inner">
-          <div class="memora-id-section-heading">
+        <div class="section-inner manager-settings-layout">
+          <div class="manager-settings-intro">
             <p class="eyebrow">sistema</p>
             <h2 id="settings-title">Configurações</h2>
             <p>Preferências de conta, segurança e suporte para a operação das edições Memora.</p>
           </div>
-          <div class="manager-card-grid">
-            <article><strong>Idioma</strong><span>Portugues do Brasil</span></article>
-            <article><strong>Notificações</strong><span>Vendas, check-ins e alertas de token</span></article>
-            <article><strong>Permissões</strong><span>Equipe editorial, financeiro e atendimento</span></article>
-            <article><strong>Dados da conta</strong><span>Marina Costa Produções</span></article>
-            <article><strong>Suporte técnico</strong><span>Canal prioritario para realizadores</span></article>
-            <article><strong>Termos de uso</strong><span>Privacidade, consentimento e dados sensíveis</span></article>
-            <article><strong>Versao do app</strong><span>Manager prototype 0.9.0</span></article>
-            <article><strong>Logs básicos</strong><span>Última sincronização: hoje, 14:28</span></article>
+          <div class="manager-settings-groups">
+            <section class="manager-settings-group" aria-labelledby="settings-account-title">
+              <h3 id="settings-account-title">Conta e preferências</h3>
+              <div class="manager-settings-list">
+                <article><strong>Dados da conta</strong><span>Arthur Miná</span></article>
+                <article><strong>Idioma</strong><span>Português do Brasil</span></article>
+                <article><strong>Notificações</strong><span>Vendas, check-ins e alertas de token</span></article>
+                <article><strong>Permissões</strong><span>Equipe editorial, financeiro e atendimento</span></article>
+              </div>
+            </section>
+            <section class="manager-settings-group" aria-labelledby="settings-support-title">
+              <h3 id="settings-support-title">Suporte e sistema</h3>
+              <div class="manager-settings-list">
+                <article><strong>Suporte técnico</strong><span>Canal prioritário para realizadores</span></article>
+                <article><strong>Termos de uso</strong><span>Privacidade, consentimento e dados sensíveis</span></article>
+                <article><strong>Versão do app</strong><span>Manager prototype 0.9.0</span></article>
+                <article><strong>Logs básicos</strong><span>Última sincronização: hoje, 14:28</span></article>
+              </div>
+            </section>
           </div>
         </div>
       </section>
@@ -262,8 +252,12 @@
       </div>
     </div>
 
+    <script src="assets/memora-capsule-seed.js"></script>
     <script src="assets/memora-manager.js"></script>
+    <script src="assets/memora-product-catalog.js"></script>
+    <script src="assets/manager-shop-sync.js"></script>
     <script src="assets/memora-capsule-manager.js"></script>
     <script src="assets/snap-scroll.js"></script>
+      <script src="assets/memora-collectors.js"></script>
   </body>
 </html>

@@ -1,0 +1,15 @@
+﻿.biplano-coaster .edition-coaster-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; margin: 16px 0; }
+.biplano-coaster .edition-coaster-info > div { display: grid; gap: 6px; padding: 14px; border: 1px solid rgba(137, 153, 190, .22); border-radius: 12px; background: rgba(255, 255, 255, .04); text-align: center; }
+.biplano-coaster .edition-coaster-info span { color: var(--nbb-muted, rgba(225, 231, 245, .68)); font-size: .7rem; font-weight: 750; text-transform: uppercase; }
+.biplano-coaster .edition-coaster-info strong { color: var(--nbb-text, #fff); font-size: .95rem; line-height: 1.4; }
+.biplano-coaster .edition-token-journey { width: 100%; margin-bottom: 20px; }
+html[data-manager-theme="light"] .biplano-coaster .edition-coaster-info > div { border-color: rgba(42, 55, 89, .16); background: rgba(255,255,255,.6); }
+html[data-manager-theme="light"] .biplano-coaster .edition-coaster-info span { color: #5c687e; }
+html[data-manager-theme="light"] .biplano-coaster .edition-coaster-info strong { color: #111a2d; }
+@media (max-width: 420px) { .biplano-coaster .edition-coaster-info > div { padding: 10px 6px; } .biplano-coaster .edition-coaster-info strong { font-size: .85rem; } }
+.biplano-page .playoffs-shop-product .coaster-product-prices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; }
+.biplano-page .playoffs-shop-product .coaster-product-prices .coaster-points-price { color: var(--nbb-text, #f5f7ff); padding-left: 8px; border-left: 1px solid var(--nbb-line, rgba(255,255,255,.2)); }
+.biplano-page .coaster-redeem-button { width: 100%; padding: 9px 10px; border: 1px solid rgba(37, 151, 123, .55); border-radius: 8px; background: #14775f; color: #fff; font: inherit; font-size: .75rem; font-weight: 800; cursor: pointer; }
+.biplano-page .coaster-redeem-button:disabled { opacity: .55; cursor: not-allowed; }
+.biplano-page .coaster-redeem-hint { color: var(--nbb-muted, #9eaac0); font-size: .7rem; }
+.biplano-page .playoffs-coaster-menu-content > .coaster-redeem-status { margin: 12px 0 0; color: var(--nbb-text, #f5f7ff); font-size: .8rem; line-height: 1.5; text-transform: none; }

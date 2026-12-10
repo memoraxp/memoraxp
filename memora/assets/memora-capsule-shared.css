@@ -1,0 +1,24 @@
+﻿/* Keep the alternating timeline and improve contrast in both themes. */
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content { color: #f5f7ff; }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content p { color: #f5f7ff; font-weight: 700; line-height: 1.5; }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content time { color: #ffc07d; font-weight: 750; }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content img { object-fit: contain; background: #fff; }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-item::before { background: rgba(224, 231, 245, .35); }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-marker { box-shadow: 0 0 0 5px rgba(255, 173, 67, .14); }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock:has(> .toninho-timeline-mock-item:only-child)::before { display: block; top: 8%; bottom: 8%; opacity: .8; }
+html[data-manager-theme="light"] body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content { color: #162038; }
+html[data-manager-theme="light"] body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content p { color: #162038; }
+html[data-manager-theme="light"] body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content time { color: #94430e; }
+html[data-manager-theme="light"] body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-item::before { background: rgba(35,48,73,.3); }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content { border: 0; background: transparent; box-shadow: none; }
+@media (max-width: 620px) {
+  body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock:has(> .toninho-timeline-mock-item:only-child)::before { left: 12px; transform: none; }
+}
+body.memora-manager-page[data-capsule-unified] .manager-capsule-form label { color: var(--manager-text-muted); }
+body.memora-manager-page[data-capsule-unified] .manager-capsule-form :is(input, textarea) { color: var(--manager-text-strong); background: var(--manager-field-bg); color-scheme: dark; }
+body.memora-manager-page[data-capsule-unified] .manager-capsule-form :is(input, textarea)::placeholder { color: var(--manager-text-soft); opacity: 1; }
+body.memora-manager-page[data-capsule-unified] .manager-capsule-status { color: var(--manager-text-muted); }
+html[data-manager-theme="light"] body.memora-manager-page[data-capsule-unified] .manager-capsule-form :is(input, textarea) { color-scheme: light; }
+body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content img[src$="/mlogo.png"] {
+  clip-path: polygon(50% 12%, 88% 31%, 88% 69%, 50% 88%, 12% 69%, 12% 31%);
+}

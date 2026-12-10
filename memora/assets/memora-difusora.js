@@ -96,6 +96,8 @@
     const editionId = getEditionId(feed);
     const editionName = feed.dataset.editionName || document.body?.dataset.editionName || "";
     const posts = getEditionPosts(editionId);
+    const clear = feed.closest("#difusora")?.querySelector("[data-difusora-clear]");
+    if (clear) clear.hidden = posts.length === 0;
 
     if (feed.hasAttribute("data-difusora-compact")) {
       renderCompactFeed(feed, posts);
@@ -159,8 +161,12 @@
     });
 
     window.addEventListener("focus", renderFeeds);
+    window.addEventListener("pageshow", renderFeeds);
     window.addEventListener("storage", (event) => {
-      if (event.key === storageKey) renderFeeds();
+      if (!event.key || event.key === storageKey) {
+        document.querySelectorAll("[data-difusora-compact]").forEach((feed) => { feed.dataset.difusoraIndex = "0"; });
+        renderFeeds();
+      }
     });
   };
 

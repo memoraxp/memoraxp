@@ -11,8 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="assets/memora-id.css">
+      <link rel="stylesheet" href="assets/memora-collectors.css">
+    <link rel="stylesheet" href="assets/edicao-playoffs-nbb/estatisticas.css">
+      <link rel="stylesheet" href="assets/edition-coaster-info.css">
+      <link rel="stylesheet" href="assets/coaster-products.css">
+      <link rel="stylesheet" href="assets/memora-capsule-shared.css">
+      <link rel="stylesheet" href="assets/memora-difusora-compact.css">
   </head>
-  <body class="biplano-page stage-page playoffs-nbb-page edition-modern-page" data-edition-id="playoffs-nbb" data-edition-name="Playoffs NBB - Unifacisa x Corinthians">
+  <body class="biplano-page stage-page playoffs-nbb-page edition-modern-page" data-edition-id="playoffs-nbb" data-edition-name="Playoffs NBB - Unifacisa x Corinthians" data-capsule-unified>
     <header class="site-header memora-id-header" aria-label="Navega&ccedil;&atilde;o da edi&ccedil;&atilde;o">
       <a class="brand" href="index.html#top" aria-label="Memora"><img src="assets/home/pdf-img-000.png" alt="Memora"></a>
       <label class="manager-theme-switch">
@@ -56,7 +62,7 @@
               <button class="biplano-difusora-clear playoffs-nbb-difusora-clear" type="button" data-difusora-clear aria-label="Limpar comunicados desta edi&ccedil;&atilde;o">Limpar hist&oacute;rico</button>
             </section>
           </div>
-          <figure class="playoffs-nbb-token"><span class="toninho-hero-kicker">NBB001</span><img src="assets/edicao-playoffs-nbb/tokens/m5.png" alt="Token hexagonal Memora do confronto Unifacisa x Corinthians"></figure>
+          <figure class="playoffs-nbb-token"><span class="toninho-hero-kicker">#1</span><img src="assets/edicao-playoffs-nbb/tokens/m5.png" alt="Token hexagonal Memora do confronto Unifacisa x Corinthians"></figure>
         </div>
       </section>
 
@@ -75,7 +81,7 @@
 
           <article class="biplano-resource" id="capsula">
             <span class="resource-number">02</span><h3>C&aacute;psula do Tempo</h3>
-            <div class="toninho-timeline-mock" data-timeline-scroll data-nbb-timeline aria-label="Linha do tempo de acontecimentos"></div>
+            <div class="toninho-timeline-mock" data-timeline-scroll aria-label="Linha do tempo de acontecimentos"></div>
             <div class="biplano-actions">
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="gallery-toggle" aria-expanded="false" aria-controls="gallery-panel"><span>Galeria do evento</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="gallery-panel" role="region" aria-labelledby="gallery-toggle" hidden><div class="biplano-menu-content"><p>Fotos oficiais ser&atilde;o liberadas ap&oacute;s a curadoria.</p></div></div></div>
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="capsule-highlights-toggle" aria-expanded="false" aria-controls="capsule-highlights-panel"><span>Melhores momentos</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="capsule-highlights-panel" role="region" aria-labelledby="capsule-highlights-toggle" hidden><div class="biplano-menu-content"><p>Links de v&iacute;deo, lances decisivos e resultado final aparecer&atilde;o aqui.</p></div></div></div>
@@ -114,7 +120,25 @@
 
           <article class="biplano-resource biplano-coaster" id="coaster">
             <span class="resource-number">06</span><h3>Coaster</h3>
-            <div class="stage-coaster-card"><p>N&uacute;mero da pe&ccedil;a</p><strong>NBB001</strong><dl><div><dt>M&oacute;dulo</dt><dd>Memora Stage</dd></div><div><dt>Status</dt><dd>Token ativo</dd></div></dl><p>Pe&ccedil;a f&iacute;sica numerada para guardar a mem&oacute;ria do jogo. Use como porta-copos em superf&iacute;cie plana ou com cord&atilde;o e suporte compat&iacute;veis, sem dobrar a pe&ccedil;a.</p><button class="digital-card-button" type="button" data-token-journey>Consultar jornada do token</button></div>
+            <div class="stage-coaster-card playoffs-coaster-panel" data-edition-coaster data-token-number="1">
+              <div class="playoffs-coaster-number"><span>Número da peça</span><strong>#1</strong></div>
+              <dl class="playoffs-coaster-details">
+                <div><dt>Módulo comercial</dt><dd>Memora Stage</dd></div>
+                <div><dt>Status</dt><dd>Token ativo</dd></div>
+                <div><dt>Ativação do token</dt><dd>Não informada</dd></div>
+              </dl>
+              <button class="digital-card-button playoffs-coaster-journey" type="button">Consultar jornada do token</button>
+              <div class="playoffs-coaster-extras">
+                <details class="playoffs-coaster-menu" open>
+                  <summary>Lojinha</summary>
+                  <div class="playoffs-coaster-menu-content" data-playoffs-shop data-edition-shop aria-live="polite"><p>Ainda não há nenhum produto cadastrado para este token.</p></div>
+                </details>
+                <details class="playoffs-coaster-menu" open>
+                  <summary>Pontos</summary>
+                  <div class="playoffs-coaster-menu-content playoffs-points"><span>Seus pontos</span><strong><span data-playoffs-points data-edition-points>55</span> pontos</strong></div>
+                </details>
+              </div>
+            </div>
           </article>
         </div></div>
       </section>
@@ -137,7 +161,12 @@
     <script src="assets/memora-access.js"></script>
     <script src="assets/memora-difusora.js"></script>
     <script src="assets/memora-theme.js"></script>
+    <script src="assets/memora-capsule-seed.js"></script>
+    <script src="assets/memora-capsule.js"></script>
     <script src="assets/edicao-playoffs-nbb/scripts/playoffs-nbb.js"></script>
+    <script src="assets/memora-product-catalog.js"></script>
+    <script src="assets/edition-coaster-sync.js"></script>
     <script src="assets/snap-scroll.js"></script>
+      <script src="assets/memora-collectors.js"></script>
   </body>
 </html>

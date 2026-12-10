@@ -1,0 +1,95 @@
+﻿/* Playoffs statistics: all figures remain visible without an internal scrollbar. */
+.playoffs-nbb-page #token-statistics-panel.is-open { max-height: none !important; overflow: visible; }
+.playoffs-nbb-page .nbb-statistics { gap: 28px; min-width: 0; }
+.playoffs-nbb-page .nbb-statistics section { min-width: 0; gap: 12px; }
+.playoffs-nbb-page .nbb-statistics h4 { color: var(--nbb-text); font-size: .86rem; letter-spacing: .04em; }
+.playoffs-nbb-page .nbb-statistics__score { gap: 8px; padding: clamp(18px, 4vw, 28px); border: 1px solid var(--nbb-line); border-radius: 14px; background: var(--nbb-surface); }
+.playoffs-nbb-page .nbb-statistics__score > span { color: var(--stage-gold); letter-spacing: .08em; }
+.playoffs-nbb-page .nbb-statistics__score > div { gap: 8px 18px; }
+.playoffs-nbb-page .nbb-statistics__score strong { display: inline-flex; align-items: baseline; gap: 8px; font-size: clamp(.8rem, 1.8vw, 1rem); }
+.playoffs-nbb-page .nbb-statistics__score strong b { margin: 0; font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+.playoffs-nbb-page .nbb-table-wrap { overflow: visible; border: 1px solid var(--nbb-line); border-radius: 12px; background: var(--nbb-surface); }
+.playoffs-nbb-page .nbb-table-wrap table { width: 100%; min-width: 0; table-layout: fixed; font-size: .82rem; }
+.playoffs-nbb-page .nbb-table-wrap th, .playoffs-nbb-page .nbb-table-wrap td { padding: 11px 12px; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.playoffs-nbb-page .nbb-table-wrap thead th { color: var(--nbb-muted); font-size: .68rem; letter-spacing: .03em; }
+.playoffs-nbb-page .nbb-table-wrap tbody th { font-weight: 650; }
+.playoffs-nbb-page .nbb-table-wrap tbody td { font-weight: 750; }
+.playoffs-nbb-page .nbb-table-wrap tbody tr:first-child th, .playoffs-nbb-page .nbb-table-wrap tbody tr:first-child td:last-child { color: var(--nbb-text); }
+.playoffs-nbb-page .nbb-statistics section[aria-labelledby="nbb-team-stats-title"] th:first-child { width: 48%; }
+.playoffs-nbb-page .nbb-statistics section[aria-labelledby="nbb-period-title"] th:first-child { width: 32%; }
+.playoffs-nbb-page .nbb-player-grid article { padding: 16px; border-radius: 12px; }
+.playoffs-nbb-page .nbb-player-grid article > strong { color: var(--nbb-text); }
+@media (max-width: 500px) {
+  .playoffs-nbb-page .nbb-table-wrap table { min-width: 0; font-size: .72rem; }
+  .playoffs-nbb-page .nbb-table-wrap th, .playoffs-nbb-page .nbb-table-wrap td { padding: 9px 5px; }
+  .playoffs-nbb-page .nbb-table-wrap thead th { font-size: .61rem; }
+  .playoffs-nbb-page .nbb-statistics section[aria-labelledby="nbb-team-stats-title"] th:first-child { width: 44%; }
+  .playoffs-nbb-page .nbb-statistics section[aria-labelledby="nbb-period-title"] th:first-child { width: 30%; }
+  .playoffs-nbb-page .nbb-statistics__score > div { gap: 8px; }
+}
+/* Open statistics panel with subtle dividers instead of boxed tables. */
+.playoffs-nbb-page .nbb-statistics { gap: clamp(24px, 4vw, 38px); }
+.playoffs-nbb-page .nbb-statistics section { gap: 14px; }
+.playoffs-nbb-page .nbb-statistics h4 { padding-bottom: 10px; border-bottom: 1px solid var(--nbb-line); font-size: .78rem; letter-spacing: .1em; }
+.playoffs-nbb-page .nbb-statistics__score { padding: 12px 0 24px; border: 0; border-bottom: 1px solid var(--nbb-line); border-radius: 0; background: transparent; }
+.playoffs-nbb-page .nbb-table-wrap { border: 0; border-radius: 0; background: transparent; }
+.playoffs-nbb-page .nbb-table-wrap table { background: transparent; }
+.playoffs-nbb-page .nbb-table-wrap th, .playoffs-nbb-page .nbb-table-wrap td { padding: 11px 4px; border-color: var(--nbb-line); }
+.playoffs-nbb-page .nbb-table-wrap thead th { padding-top: 0; padding-bottom: 12px; color: var(--nbb-muted); font-weight: 700; }
+.playoffs-nbb-page .nbb-table-wrap tbody th { color: var(--nbb-muted); font-weight: 550; }
+.playoffs-nbb-page .nbb-table-wrap tbody td { color: var(--nbb-text); font-weight: 800; }
+.playoffs-nbb-page .nbb-table-wrap tbody tr:first-child th { color: var(--nbb-muted); }
+.playoffs-nbb-page .nbb-player-grid { gap: 18px; }
+.playoffs-nbb-page .nbb-player-grid article { padding: 4px 0 0; border: 0; border-radius: 0; background: transparent; }
+.playoffs-nbb-page .nbb-player-grid article > strong { color: var(--stage-gold); }
+.playoffs-nbb-page .nbb-player-grid ul { gap: 9px; }
+html[data-manager-theme="light"] .playoffs-nbb-page .nbb-statistics__score { background: transparent; }
+@media (max-width: 500px) {
+  .playoffs-nbb-page .nbb-table-wrap th, .playoffs-nbb-page .nbb-table-wrap td { padding: 10px 3px; }
+}
+.playoffs-nbb-page .playoffs-coaster-panel { display: grid; gap: 22px; width: min(100%, 720px); margin: 0 auto; }
+.playoffs-nbb-page .playoffs-coaster-number { display: grid; justify-items: center; gap: 5px; padding: 8px 0 20px; border-bottom: 1px solid var(--nbb-line); }
+.playoffs-nbb-page .playoffs-coaster-number span { color: var(--nbb-muted); font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.playoffs-nbb-page .playoffs-coaster-number strong { color: #e98628; font-size: clamp(3.8rem, 9vw, 6rem); font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+.playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details div { display: grid; gap: 6px; padding: 15px 12px; border: 1px solid var(--nbb-line); border-radius: 12px; background: var(--nbb-surface); text-align: center; }
+.playoffs-nbb-page .playoffs-coaster-details dt { color: var(--nbb-muted); font-size: .68rem; line-height: 1.3; }
+.playoffs-nbb-page .playoffs-coaster-details dd { margin: 0; color: var(--nbb-text); font-size: .9rem; line-height: 1.35; }
+.playoffs-nbb-page .playoffs-coaster-journey { justify-self: center; width: min(100%, 320px); }
+html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-coaster-number strong { color: #b9570e; }
+@media (max-width: 500px) {
+  .playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details { grid-template-columns: 1fr; }
+  .playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details div { grid-template-columns: 1fr auto; align-items: center; text-align: left; }
+  .playoffs-nbb-page .playoffs-coaster-details dd { text-align: right; }
+}
+.playoffs-nbb-page .playoffs-coaster-panel { grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr); align-items: center; gap: 20px clamp(24px, 5vw, 56px); }
+.playoffs-nbb-page .playoffs-coaster-number { justify-items: start; align-content: center; gap: 8px; padding: 0; border: 0; }
+.playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details { grid-template-columns: 1fr; gap: 0; margin: 0; }
+.playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 11px 0; border: 0; border-bottom: 1px solid var(--nbb-line); border-radius: 0; background: transparent; text-align: left; }
+.playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details div:last-child { border-bottom: 0; }
+.playoffs-nbb-page .playoffs-coaster-details dd { text-align: right; }
+.playoffs-nbb-page .playoffs-coaster-journey { grid-column: 1 / -1; }
+@media (max-width: 500px) {
+  .playoffs-nbb-page .playoffs-coaster-panel { grid-template-columns: minmax(85px, .6fr) minmax(0, 1.4fr); gap: 14px; }
+  .playoffs-nbb-page .playoffs-coaster-number strong { font-size: clamp(3.2rem, 14vw, 4.5rem); }
+  .playoffs-nbb-page .stage-coaster-card .playoffs-coaster-details div { display: grid; gap: 3px; padding: 9px 0; }
+  .playoffs-nbb-page .playoffs-coaster-details dd { text-align: left; }
+}
+.playoffs-nbb-page .playoffs-coaster-extras { grid-column: 1 / -1; display: grid; gap: 12px; width: 100%; margin-top: 6px; text-align: left; }
+.playoffs-nbb-page .playoffs-coaster-menu { border-top: 1px solid var(--nbb-line); }
+.playoffs-nbb-page .playoffs-coaster-menu summary { position: relative; padding: 16px 32px 16px 0; color: var(--nbb-text); font-weight: 800; cursor: pointer; list-style: none; }
+.playoffs-nbb-page .playoffs-coaster-menu summary::-webkit-details-marker { display: none; }
+.playoffs-nbb-page .playoffs-coaster-menu summary::after { content: "+"; position: absolute; right: 4px; font-size: 1.2rem; font-weight: 400; }
+.playoffs-nbb-page .playoffs-coaster-menu[open] summary::after { content: "−"; }
+.playoffs-nbb-page .playoffs-coaster-menu-content { padding: 0 0 18px; color: var(--nbb-muted); }
+.playoffs-nbb-page .playoffs-coaster-menu-content > p { margin: 0; font-size: .85rem; line-height: 1.5; text-transform: none; }
+.playoffs-nbb-page .playoffs-points { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.playoffs-nbb-page .playoffs-points > span { color: var(--nbb-muted); font-size: .85rem; }
+.playoffs-nbb-page .playoffs-points > strong { color: #e98628; font-size: 1.35rem; }
+.playoffs-nbb-page .playoffs-shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 220px)); gap: 12px; }
+.playoffs-nbb-page .playoffs-shop-product { overflow: hidden; border: 1px solid var(--nbb-line); border-radius: 10px; background: var(--nbb-surface); }
+.playoffs-nbb-page .playoffs-shop-product img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.playoffs-nbb-page .playoffs-shop-product div { display: grid; gap: 6px; padding: 12px; }
+.playoffs-nbb-page .playoffs-shop-product strong { color: var(--nbb-text); font-size: .85rem; }
+.playoffs-nbb-page .playoffs-shop-product span { color: var(--stage-gold); font-size: .85rem; font-weight: 800; }
+html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-points > strong { color: #b9570e; }

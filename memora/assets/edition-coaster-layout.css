@@ -1,0 +1,50 @@
+.biplano-page:not(.playoffs-nbb-page) #coaster { --nbb-text: #f5f7ff; --nbb-muted: rgba(225,231,245,.7); --nbb-line: rgba(137,153,190,.24); --nbb-surface: rgba(255,255,255,.05); --stage-gold: #e98628; }
+html[data-manager-theme="light"] .biplano-page:not(.playoffs-nbb-page) #coaster { --nbb-text: #10192b; --nbb-muted: #5c687e; --nbb-line: rgba(42,55,89,.18); --nbb-surface: rgba(255,255,255,.7); }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-panel { display: grid; gap: 22px; width: min(100%, 720px); margin: 0 auto; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number { display: grid; justify-items: center; gap: 5px; padding: 8px 0 20px; border-bottom: 1px solid var(--nbb-line); }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number span { color: var(--nbb-muted); font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number strong { color: #e98628; font-size: clamp(3.8rem, 9vw, 6rem); font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+.biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details div { display: grid; gap: 6px; padding: 15px 12px; border: 1px solid var(--nbb-line); border-radius: 12px; background: var(--nbb-surface); text-align: center; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-details dt { color: var(--nbb-muted); font-size: .68rem; line-height: 1.3; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-details dd { margin: 0; color: var(--nbb-text); font-size: .9rem; line-height: 1.35; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-journey { justify-self: center; width: min(100%, 320px); }
+html[data-manager-theme="light"] .biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number strong { color: #b9570e; }
+@media (max-width: 500px) {
+  .biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details { grid-template-columns: 1fr; }
+  .biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details div { grid-template-columns: 1fr auto; align-items: center; text-align: left; }
+  .biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-details dd { text-align: right; }
+}
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-panel { grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr); align-items: center; gap: 20px clamp(24px, 5vw, 56px); }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number { justify-items: start; align-content: center; gap: 8px; padding: 0; border: 0; }
+.biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details { grid-template-columns: 1fr; gap: 0; margin: 0; }
+.biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 11px 0; border: 0; border-bottom: 1px solid var(--nbb-line); border-radius: 0; background: transparent; text-align: left; }
+.biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details div:last-child { border-bottom: 0; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-details dd { text-align: right; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-journey { grid-column: 1 / -1; }
+@media (max-width: 500px) {
+  .biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-panel { grid-template-columns: minmax(85px, .6fr) minmax(0, 1.4fr); gap: 14px; }
+  .biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number strong { font-size: clamp(3.2rem, 14vw, 4.5rem); }
+  .biplano-page:not(.playoffs-nbb-page) .stage-coaster-card .playoffs-coaster-details div { display: grid; gap: 3px; padding: 9px 0; }
+  .biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-details dd { text-align: left; }
+}
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-extras { grid-column: 1 / -1; display: grid; gap: 12px; width: 100%; margin-top: 6px; text-align: left; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu { border-top: 1px solid var(--nbb-line); }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu summary { position: relative; padding: 16px 32px 16px 0; color: var(--nbb-text); font-weight: 800; cursor: pointer; list-style: none; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu summary::-webkit-details-marker { display: none; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu summary::after { content: "+"; position: absolute; right: 4px; font-size: 1.2rem; font-weight: 400; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu[open] summary::after { content: "−"; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu-content { padding: 0 0 18px; color: var(--nbb-muted); }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-menu-content > p { margin: 0; font-size: .85rem; line-height: 1.5; text-transform: none; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-points { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-points > span { color: var(--nbb-muted); font-size: .85rem; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-points > strong { color: #e98628; font-size: 1.35rem; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 220px)); gap: 12px; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-shop-product { overflow: hidden; border: 1px solid var(--nbb-line); border-radius: 10px; background: var(--nbb-surface); }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-shop-product img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-shop-product div { display: grid; gap: 6px; padding: 12px; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-shop-product strong { color: var(--nbb-text); font-size: .85rem; }
+.biplano-page:not(.playoffs-nbb-page) .playoffs-shop-product span { color: var(--stage-gold); font-size: .85rem; font-weight: 800; }
+html[data-manager-theme="light"] .biplano-page:not(.playoffs-nbb-page) .playoffs-points > strong { color: #b9570e; }
+
+.biplano-page:not(.playoffs-nbb-page) .playoffs-coaster-number .coaster-number-unavailable { font-size: 1.15rem; letter-spacing: 0; line-height: 1.4; }
