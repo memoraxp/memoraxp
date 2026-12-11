@@ -1,0 +1,114 @@
+/* Shared institutional navigation for the ecosystem home pages. */
+.institutional-footer { box-sizing:border-box; background:#0d0d11; color:#f7f7f8; padding:72px max(6%, calc((100% - 1440px)/2)) 24px; font-family:Manrope,Arial,sans-serif; text-align:left; }
+.institutional-footer * { box-sizing:border-box; }
+.institutional-footer__inner { display:grid; grid-template-columns:1.6fr 1fr 1fr 1.2fr; gap:48px; }
+.institutional-footer__eyebrow,.institutional-label { color:var(--ecosystem-accent,#ff1745); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+.institutional-footer h2 { color:#fff; font-size:clamp(27px,3vw,38px); line-height:1.1; margin:17px 0; }
+.institutional-footer h3 { color:#fff; font-size:13px; margin:0 0 20px; }
+.institutional-footer p,.institutional-footer a { color:#bdbdc6; font-size:14px; line-height:1.7; }
+.institutional-footer p { margin:0; max-width:320px; }
+.institutional-footer a { text-decoration:none; overflow-wrap:anywhere; }
+.institutional-footer a:hover,.institutional-footer a:focus-visible { color:#fff; text-decoration:underline; }
+.institutional-footer__links { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.institutional-footer__links h3 { margin-bottom:10px; }
+.institutional-footer__contact a { display:inline-block; margin-top:12px; }
+.institutional-footer__bottom { display:flex; justify-content:space-between; gap:16px; border-top:1px solid #ffffff24; padding-top:24px; margin-top:54px; color:#8f8f9a; font-size:12px; }
+/* Standalone institutional pages. */
+.institutional-page { --institutional-accent:#ff1745; margin:0; background:#101014; color:#f8f8fa; font-family:Manrope,Arial,sans-serif; line-height:1.6; }
+.institutional-page * { box-sizing:border-box; }
+.institutional-page a { color:inherit; }
+.institutional-page a:focus-visible,.institutional-footer a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.institutional-page .institutional-label { color:var(--institutional-accent); }
+.institutional-header { min-height:82px; padding:20px 6%; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid #ffffff20; }
+.institutional-header a { text-decoration:none; font-size:13px; }
+.institutional-header__brand { font-size:23px!important; font-weight:800; letter-spacing:-.04em; }
+.institutional-header__brand span { color:var(--institutional-accent); }
+.institutional-header nav { display:flex; gap:30px; }
+.institutional-header__back { color:#ccc!important; }
+.institutional-container { width:min(1280px,88%); margin:auto; }
+.institutional-hero { padding:110px 0 90px; background:radial-gradient(ellipse at 80% 15%,color-mix(in srgb,var(--institutional-accent) 24%,transparent),transparent 52%),#101014; }
+.institutional-page h1,.institutional-page h2,.institutional-page h3 { line-height:1.08; letter-spacing:-.04em; }
+.institutional-hero h1 { font-size:clamp(52px,9vw,120px); margin:30px 0 100px; }
+.institutional-hero h1 em { font-style:normal; color:var(--institutional-accent); }
+.institutional-hero__bottom { display:grid; grid-template-columns:1fr 1fr; gap:40px; border-top:1px solid #ffffff40; padding-top:28px; }
+.institutional-hero__bottom h2 { margin:0; font-size:24px; }
+.institutional-hero__bottom p { max-width:550px; margin:0; color:#d1d1d9; font-size:clamp(18px,2vw,24px); }
+.institutional-section { padding:110px 0; }
+.institutional-section h2,.institutional-page-footer h2 { font-size:clamp(38px,5vw,64px); margin:18px 0 36px; }
+.institutional-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.institutional-cards article { border:1px solid #ffffff28; padding:30px; min-height:250px; }
+.institutional-cards span { color:var(--institutional-accent); font-size:12px; font-weight:bold; }
+.institutional-cards h3 { font-size:25px; margin:45px 0 16px; }
+.institutional-cards p,.institutional-section p:not(.institutional-label) { color:#bbbcc7; max-width:560px; }
+.institutional-section--light { background:#eeeae6; color:#16151b; }
+.institutional-section--light p:not(.institutional-label) { color:#4e4a54; }
+.institutional-split { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+.institutional-split p:not(.institutional-label) { font-size:18px; }
+.institutional-button { display:inline-block; margin-top:20px; padding:15px 20px; border:1px solid currentColor; text-decoration:none; font-size:13px; font-weight:700; }
+.institutional-button:hover { background:var(--institutional-accent); color:#fff; border-color:var(--institutional-accent); }
+.institutional-section--compact { border-top:1px solid #ffffff20; padding:70px 0; }
+.institutional-page-footer { background:#08080b; padding:80px 0 24px; }
+.institutional-page-footer nav { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.institutional-page-footer nav h3 { font-size:15px; margin:0 0 10px; }
+.institutional-page-footer a { color:#d2d2d8; text-decoration:none; }
+.institutional-page-footer a:hover { text-decoration:underline; }
+.institutional-page-footer__bottom { border-top:1px solid #ffffff25; margin-top:70px; padding-top:22px; font-size:12px; color:#92929e; }
+@media(max-width:850px) { .institutional-footer__inner { grid-template-columns:repeat(2,1fr); gap:38px; } .institutional-header nav { display:none; } .institutional-cards { grid-template-columns:1fr; } .institutional-cards article { min-height:0; } .institutional-cards h3 { margin-top:25px; } }
+@media(max-width:560px) { .institutional-footer { padding:55px 6% 24px; } .institutional-footer__inner { grid-template-columns:1fr 1fr; gap:36px 22px; } .institutional-footer__intro,.institutional-footer__contact { grid-column:1/-1; } .institutional-footer__bottom { flex-direction:column; } .institutional-header { padding:18px 6%; } .institutional-header__back { font-size:11px!important; } .institutional-hero { padding:80px 0 60px; } .institutional-hero h1 { margin-bottom:65px; } .institutional-hero__bottom,.institutional-split { grid-template-columns:1fr; gap:20px; } .institutional-section { padding:75px 0; } }
+
+/* Identidade das páginas institucionais, alinhada às respectivas homes. */
+@font-face { font-family:'Institutional Outfit'; src:url('fontes/Outfit-VariableFont_wght.ttf') format('truetype'); font-display:swap; }
+.institutional-page { font-family:'Institutional Outfit',Arial,sans-serif; }
+.institutional-header__brand { display:flex; align-items:center; width:180px; height:44px; flex-shrink:0; }
+.institutional-header__brand img { display:block; width:100%; height:100%; object-fit:contain; object-position:left center; }
+.institutional-page--memora .institutional-header { background:linear-gradient(90deg,#281218,#171419 50%,#233f99); }
+.institutional-page--memora .institutional-hero { background:linear-gradient(90deg,rgba(23,20,25,.94),rgba(23,20,25,.68) 53%,rgba(23,20,25,.26)),url('memora/assets/edicao-toninho-borbo-biplano/tokens/m4.png') right 8% center/min(50vw,660px) auto no-repeat,radial-gradient(circle at 80% 38%,rgba(42,167,165,.5),transparent 28%),linear-gradient(135deg,#281218,#171419 46%,#233f99); }
+.institutional-page--memora .institutional-cards article { background:#1a1720; border-radius:18px; }
+.institutional-page--studio { background:#030303; }
+.institutional-page--studio .institutional-header { background:#000; }
+.institutional-page--studio .institutional-header__brand { width:200px; }
+.institutional-page--studio .institutional-hero { background:linear-gradient(90deg,rgba(0,0,0,.97),rgba(0,0,0,.84) 46%,rgba(0,0,0,.4)),linear-gradient(0deg,#030303,transparent 40%),url('memorastudio/assets/images/studio-hero-clean.webp') center/cover; }
+.institutional-page--studio .institutional-section--light { background:#151515; color:#fff; }
+.institutional-page--studio .institutional-section--light p:not(.institutional-label) { color:#c8c8c8; }
+.institutional-page--studio .institutional-cards article { background:#090909; border-color:#ffffff30; border-top:3px solid #fa012b; }
+.institutional-page--xp { background:#110b1c; }
+.institutional-page--xp .institutional-header { background:#190c21; }
+.institutional-page--xp .institutional-header__brand img { object-fit:cover; object-position:center; border-radius:4px; }
+.institutional-page--xp .institutional-hero { background:linear-gradient(90deg,rgba(12,6,23,.96),rgba(17,8,30,.83) 48%,rgba(17,8,30,.36)),linear-gradient(0deg,#110b1c,transparent 38%),url('memora/assets/home/pdf-img-013.png') center 42%/cover; }
+.institutional-page--xp .institutional-cards article { background:#201229; border-color:#ffffff35; }
+.institutional-page--xp #parcerias { background:radial-gradient(ellipse at 78% 20%,#55235e,transparent 46%),#1b1028; }
+.institutional-page--ticket { background:#fff; color:#171329; --institutional-accent:#8b359d!important; }
+.institutional-page--ticket .institutional-header { background:linear-gradient(115deg,#fff,#f7f2fb); border-color:#7134a42a; }
+.institutional-page--ticket .institutional-header__brand { width:200px; }
+.institutional-page--ticket .institutional-header__back { color:#4e485d!important; }
+.institutional-page--ticket .institutional-hero { background:radial-gradient(circle at 84% 40%,rgba(143,84,207,.13),transparent 28%),linear-gradient(115deg,#fff 0%,#fff 56%,#f7f2fb 100%); }
+.institutional-page--ticket .institutional-hero h1 em { color:#a2328c; background:linear-gradient(90deg,#ff2538,#de245f 48%,#682fa0); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.institutional-page--ticket .institutional-hero__bottom { border-color:#7134a430; }
+.institutional-page--ticket .institutional-hero__bottom p,.institutional-page--ticket .institutional-section p:not(.institutional-label) { color:#676276; }
+.institutional-page--ticket .institutional-cards article { border-color:#e8e5ee; background:#fff; border-radius:20px; box-shadow:0 7px 22px rgba(31,19,61,.07); }
+.institutional-page--ticket #proposito { background:#f8f7fb; }
+.institutional-page--ticket .institutional-section--light { background:#f5f1fa; color:#171329; }
+.institutional-page--ticket .institutional-section--compact { border-color:#e8e5ee; }
+.institutional-page--ticket .institutional-button { border-radius:999px; }
+.institutional-page--ticket .institutional-page-footer { background:linear-gradient(120deg,#171044,#28105a 52%,#43116b); color:#fff; }
+@media(max-width:560px) {
+  .institutional-header__brand,.institutional-page--studio .institutional-header__brand,.institutional-page--ticket .institutional-header__brand { width:150px; height:40px; }
+  .institutional-page--memora .institutional-hero { background:linear-gradient(90deg,rgba(23,20,25,.95),rgba(23,20,25,.76)),url('memora/assets/edicao-toninho-borbo-biplano/tokens/m4.png') right center/85% auto no-repeat,linear-gradient(135deg,#281218,#171419 46%,#233f99); }
+}
+
+.institutional-footer .institutional-footer__logo { margin:17px 0; width:min(200px,100%); height:54px; }
+.institutional-footer__logo img { display:block; width:100%; height:100%; object-fit:contain; object-position:left center; }
+
+/* A mesma assinatura do cabeçalho aparece com mais destaque nos rodapés. */
+.ecosystem-page--ticket .site-header .brand.ecosystem-brand { width: clamp(240px, 18vw, 310px); height: 74px; }
+.ecosystem-page--ticket .institutional-footer .institutional-footer__logo {
+  width: min(330px, 100%);
+  height: 110px;
+  padding: 0;
+  background: transparent;
+}
+.ecosystem-page--ticket .site-footer .footer-brand img { width: 260px; height: 88px; }
+@media (max-width: 560px) {
+  .ecosystem-page--ticket .site-header .brand.ecosystem-brand { width: min(57vw, 235px); height: 64px; }
+  .ecosystem-page--ticket .institutional-footer .institutional-footer__logo { width: min(300px, 100%); }
+}

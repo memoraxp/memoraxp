@@ -16,3 +16,6 @@
 .hero{min-height:calc(100svh - var(--header-height))}
 .hero-content{padding-top:80px}
 @media(max-width:700px){.hero-logo{height:clamp(135px,44vw,210px)}.hero-content{padding-top:80px}}
+
+/* Aproxima o fundo da seção do roxo presente na imagem. */
+.collect { background: #251b30; }

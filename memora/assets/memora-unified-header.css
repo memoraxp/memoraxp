@@ -48,3 +48,18 @@ html.has-nav-scrolled .memora-inner-page .site-header.memora-unified-header { ba
   .memora-inner-page .memora-unified-header .manager-theme-text { display: none; }
   .memora-inner-page .memora-header-controls { gap: 10px; }
 }
+
+.memora-inner-page .memora-unified-header .memora-id-profile-trigger {
+  flex: none;
+  min-width: 0;
+  max-width: none;
+  background: var(--header-control-bg, transparent);
+  border-color: var(--header-control-border, rgba(255, 255, 255, .2));
+  color: var(--header-text);
+}
+
+.memora-inner-page .memora-id-profile-dock,
+html.has-nav-scrolled .memora-inner-page .memora-id-profile-dock {
+  top: var(--header-height);
+  justify-items: end;
+}

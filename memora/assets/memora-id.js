@@ -266,6 +266,67 @@
     });
   }
 
+  const backgroundStorageKey = "memora:id:background";
+  const applyBackground = (image) => {
+    document.body.style.setProperty("--memora-id-custom-background", image ? `url("${image}")` : "none");
+    document.body.classList.toggle("has-custom-background", Boolean(image));
+  };
+
+  const bindBackgroundSettings = () => {
+    const input = document.querySelector("[data-background-input]");
+    const reset = document.querySelector("[data-background-reset]");
+    const status = document.querySelector("[data-background-status]");
+    if (!input || !reset || !status) return;
+    try {
+      applyBackground(window.localStorage.getItem(backgroundStorageKey));
+    } catch (error) {
+      status.textContent = "Não foi possível acessar as preferências deste navegador.";
+    }
+    let selection = 0;
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      const currentSelection = ++selection;
+      input.value = "";
+      if (!file) return;
+      if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+        status.textContent = "Escolha uma imagem de até 2 MB.";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => { if (currentSelection === selection) status.textContent = "Não foi possível ler a imagem."; };
+      reader.onload = () => {
+        if (currentSelection !== selection) return;
+        const image = new Image();
+        image.onerror = () => { if (currentSelection === selection) status.textContent = "Não foi possível abrir esta imagem."; };
+        image.onload = () => {
+          if (currentSelection !== selection) return;
+          try {
+            window.localStorage.setItem(backgroundStorageKey, reader.result);
+            applyBackground(reader.result);
+            status.textContent = "Plano de fundo atualizado e salvo neste navegador.";
+          } catch (error) {
+            status.textContent = "Não foi possível salvar a imagem. Tente uma imagem menor.";
+          }
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    reset.addEventListener("click", () => {
+      ++selection;
+      try {
+        window.localStorage.removeItem(backgroundStorageKey);
+        applyBackground(null);
+        status.textContent = "Plano de fundo padrão restaurado.";
+      } catch (error) {
+        status.textContent = "Não foi possível restaurar o fundo neste navegador.";
+      }
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === backgroundStorageKey || event.key === null) applyBackground(event.key === null ? null : event.newValue);
+    });
+  };
+
   const bindControls = () => {
     document.querySelector("[data-profile-toggle]")?.addEventListener("click", toggleProfileMenu);
     if (document.querySelector("[data-difusora-feed]")) {
@@ -293,5 +354,6 @@
     renderUpdates();
     bindLocalActions();
     bindControls();
+    bindBackgroundSettings();
   });
 })();

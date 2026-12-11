@@ -23,6 +23,7 @@
       <div class="header-actions">
         <a class="header-cta" href="index.html#edicoes">Edições</a>
         <a class="header-cta login-cta" href="index.html#login">Login</a>
+        <button class="header-cta memora-id-profile-trigger" type="button" data-profile-toggle aria-expanded="false" aria-controls="memora-id-profile-menu">Perfil</button>
       </div>
     </header>
 
@@ -45,11 +46,18 @@
             </div>
           </div>
           <dl class="memora-id-stats" aria-label="Métricas do perfil" data-profile-stats></dl>
+          <div class="memora-id-background-settings">
+            <span>Plano de fundo</span>
+            <div class="memora-id-background-actions">
+              <label class="memora-id-action-button memora-id-background-upload">Escolher imagem
+                <input type="file" accept="image/*" data-background-input>
+              </label>
+              <button class="memora-id-action-button" type="button" data-background-reset>Restaurar padrão</button>
+            </div>
+            <p data-background-status role="status">A imagem fica salva neste navegador. Tamanho máximo: 2 MB.</p>
+          </div>
         </div>
       </aside>
-      <div class="memora-id-profile-trigger-wrap">
-        <button class="header-cta memora-id-profile-trigger" type="button" data-profile-toggle aria-expanded="false" aria-controls="memora-id-profile-menu">Perfil</button>
-      </div>
     </div>
 
     <main>

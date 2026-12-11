@@ -2941,3 +2941,45 @@ html[data-manager-theme="light"] .memora-manager-page[data-manager-edition] .man
 }
 .memora-manager-page .manager-shop-remove:hover,
 .memora-manager-page .manager-shop-remove:focus-visible { background: #a62439; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Keep the creator profile consistent with the collector profile. */
+.memora-manager-page .memora-id-profile-dock .memora-id-profile-menu {
+  width: min(620px, calc(100vw - 36px));
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(20, 20, 20, 0.97);
+}
+
+.memora-manager-page .memora-id-profile-dock .memora-id-profile-menu-inner {
+  gap: 18px;
+  padding: 20px;
+}
+
+.memora-manager-page .memora-id-profile-dock .memora-id-contact span,
+.memora-manager-page .memora-id-profile-dock .memora-id-contact-share,
+.memora-manager-page .memora-id-profile-dock .memora-id-stats div {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+html[data-manager-theme="light"] .memora-manager-page .memora-id-profile-dock .memora-id-profile-menu {
+  border-color: rgba(35, 35, 35, 0.12);
+  background: rgba(250, 249, 246, 0.98);
+}
+
+html[data-manager-theme="light"] .memora-manager-page .memora-id-profile-dock .memora-id-contact span,
+html[data-manager-theme="light"] .memora-manager-page .memora-id-profile-dock .memora-id-contact-share,
+html[data-manager-theme="light"] .memora-manager-page .memora-id-profile-dock .memora-id-stats div {
+  border-color: rgba(35, 35, 35, 0.12);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 700px) {
+  .memora-manager-page .memora-id-profile-dock .memora-id-profile-menu {
+    width: calc(100vw - 24px);
+  }
+  .memora-manager-page .memora-id-profile-dock .memora-id-profile-menu-inner {
+    gap: 14px;
+    padding: 16px;
+  }
+}

@@ -6821,7 +6821,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
   color: var(--white);
   background:
     radial-gradient(circle at 8% 18%, rgba(228, 28, 62, 0.2), transparent 28%),
-    linear-gradient(135deg, #080808 0%, #171419 52%, #24160e 100%);
+    linear-gradient(135deg, #060606 0%, #100e12 52%, #19100c 100%);
 }
 
 .studio-home-band::before {
@@ -6850,7 +6850,7 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
 }
 
 .studio-home-copy h2 span {
-  color: var(--honey);
+  color: var(--brand);
 }
 
 .studio-home-copy > p:not(.eyebrow) {
@@ -6888,9 +6888,9 @@ html[data-manager-theme="light"] .playoffs-nbb-page .digital-card-hint { color: 
 }
 
 .studio-home-actions .primary-button {
-  background: var(--honey);
-  color: var(--ink);
-  box-shadow: 0 16px 32px rgba(255, 177, 27, 0.18);
+  background: var(--brand);
+  color: var(--white);
+  box-shadow: 0 16px 32px rgba(228, 28, 62, 0.25);
 }
 
 .studio-home-media {
