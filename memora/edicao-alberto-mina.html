@@ -98,7 +98,7 @@
             <div class="biplano-title-image-wrap alberto-title-wrap"><h1 id="edition-title">Alberto Miná</h1><img class="biplano-title-image" src="assets/edicao-alberto-mina/tokens/m7.png" alt="Token da edição Alberto Miná"></div>
             <div class="biplano-album-copy"><p>Uma edição dedicada a Alberto Miná e ao universo das artes marciais, celebrando a disciplina, as histórias e as conexões construídas ao longo do caminho.</p><p>Conteúdo provisório para apresentação.</p></div>
 
-            <div class="toninho-hero-actions" aria-label="Acessos rápidos da edição"><a href="assets/edicao-alberto-mina/midias/Biography%20-%20Alberto%20Mina%20-%20UFC%20PI.pdf" data-biography-open>Biografia</a></div>
+            <div class="toninho-hero-actions" aria-label="Acessos rápidos da edição"><a href="assets/edicao-alberto-mina/midias/WhatsApp%20Video%202023-03-26%20at%2016.08.43.mp4" data-highlights-open>Highlights</a></div>
           </div>
           <div class="toninho-hero-visual" aria-label="Imagem da edição Alberto Miná"><span class="toninho-hero-kicker">#1</span><img class="biplano-logo alberto-hero-photo" src="assets/edicao-alberto-mina/arena.jpg" alt="Alberto Miná no octógono"></div>
         </div>
@@ -133,13 +133,23 @@
                       <span>M&iacute;dias</span><span class="biplano-menu-arrow" aria-hidden="true"></span>
                     </button>
                     <div class="biplano-menu-panel" id="capsula-midias-panel" role="region" aria-labelledby="capsula-midias-toggle" aria-hidden="true">
-                      <div class="biplano-menu-content alberto-media-list">
+                      <div class="biplano-menu-content">
+                        <section class="alberto-slideshow" data-alberto-slideshow aria-label="Fotos da trajetória de Alberto Miná">
+                          <div class="alberto-slideshow-stage" data-slideshow-stage></div>
+                          <div class="alberto-slideshow-info" aria-live="polite"><strong data-slideshow-title></strong><span data-slideshow-count></span></div>
+                          <div class="alberto-slideshow-controls">
+                            <button type="button" data-slideshow-prev aria-label="Mídia anterior">&#8592; Anterior</button>
+                            <button type="button" data-slideshow-play aria-pressed="false">Iniciar apresentação</button>
+                            <button type="button" data-slideshow-next aria-label="Próxima mídia">Próxima &#8594;</button>
+                          </div>
+                        </section>
+                        <div class="alberto-media-list">
+                        <button type="button" data-fight-video="1 - Alberto Mina vs Jefferson Fibirú - Cage Fight Nordeste - May 31st, 2005.mp4"><strong>Alberto Miná <span>vs.</span> Jefferson Fibirú</strong><small>Cage Fight Nordeste · 31 mai 2005</small></button>
+                        <button type="button" data-fight-video="2 - Alberto Mina vs Michel Ribeiro - Instigação Combat - October 5th, 2005.mp4"><strong>Alberto Miná <span>vs.</span> Michel Ribeiro</strong><small>Instigação Combat · 5 out 2005</small></button>
+                        <button type="button" data-fight-video="3 - Alberto Mina vs Michael Slominski - Intense Fighting - April 1st, 2006.mp4"><strong>Alberto Miná <span>vs.</span> Michael Slominski</strong><small>Intense Fighting · 1 abr 2006</small></button>
+                        <button type="button" data-fight-video="4 - Alberto Mina vs Enrique Anton - ZT Fight Night 2 - June 25th, 2006.mp4"><strong>Alberto Miná <span>vs.</span> Enrique Anton</strong><small>ZT Fight Night 2 · 25 jun 2006</small></button>
                         <button type="button" data-fight-video="7 - Alberto Mina vs Edgelson Lua - Ultimate Challenge Dynamite - October 24th, 2009.mp4"><strong>Alberto Miná <span>vs.</span> Edgelson Lua</strong><small>Ultimate Challenge Dynamite · 24 out 2009</small></button>
-                        <button type="button" data-fight-video="9 - Alberto Mina vs Boy Eggels - Ultimate Fighting Greece 1 - August 7th, 2011.mp4"><strong>Alberto Miná <span>vs.</span> Boy Eggels</strong><small>Ultimate Fighting Greece 1 · 7 ago 2011</small></button>
-                        <button type="button" data-fight-video="10 - Alberto Mina vs Glenn Sparv - Rebel FC 1 - 2013.mp4"><strong>Alberto Miná <span>vs.</span> Glenn Sparv</strong><small>Rebel FC 1 · 2013</small></button>
-                        <button type="button" data-fight-video="11 - Alberto Mina vs Shinsho Anzai - UFC Fight Night 48 - 2014.mp4"><strong>Alberto Miná <span>vs.</span> Shinsho Anzai</strong><small>UFC Fight Night 48 · 2014</small></button>
-                        <button type="button" data-fight-video="12 - Alberto Mina vs Yoshihiro Akiyama - UFC Fight Night 79 Henderson vs Masvidal - November 28th, 2015.mp4"><strong>Alberto Miná <span>vs.</span> Yoshihiro Akiyama</strong><small>UFC Fight Night 79 · 28 nov 2015</small></button>
-                        <button type="button" data-fight-video="13 - Alberto Mina vs Mike Pyle - UFC Fight Night 90.mp4"><strong>Alberto Miná <span>vs.</span> Mike Pyle</strong><small>UFC Fight Night 90</small></button>
+                        </div>
                       </div>
                     </div>
                   </div></div></article>
@@ -177,25 +187,6 @@
         <button type="button" data-fight-close aria-label="Fechar vídeo">&times;</button>
       </div>
       <video controls playsinline preload="none" data-fight-player>Seu navegador não consegue reproduzir este vídeo.</video>
-    </dialog>
-    <dialog class="alberto-biography" aria-labelledby="alberto-biography-title" data-biography-dialog>
-      <div class="alberto-biography-header">
-        <h2 id="alberto-biography-title">Biografia de Alberto Miná</h2>
-        <button type="button" data-biography-close aria-label="Fechar biografia">&times;</button>
-      </div>
-      <object class="alberto-biography-document" data-biography-pdf data="assets/edicao-alberto-mina/midias/Biography%20-%20Alberto%20Mina%20-%20UFC%20PI.pdf#view=Fit" type="application/pdf" aria-label="Apresentação da biografia de Alberto Miná">
-        <p>Seu navegador não consegue exibir a apresentação aqui. Abra o PDF pelo link abaixo.</p>
-      </object>
-      <div class="alberto-biography-video" data-biography-video-view hidden>
-        <video controls playsinline preload="none" data-biography-video>
-          <source src="assets/edicao-alberto-mina/midias/WhatsApp%20Video%202023-03-26%20at%2016.08.43.mp4" type="video/mp4">
-          Seu navegador não consegue reproduzir este vídeo.
-        </video>
-      </div>
-      <div class="alberto-biography-links">
-        <button type="button" data-biography-video-toggle aria-pressed="false">Assistir ao vídeo do slide 12</button>
-        <a href="assets/edicao-alberto-mina/midias/Biography%20-%20Alberto%20Mina%20-%20UFC%20PI.pdf" target="_blank" rel="noopener">Abrir apresentação em PDF</a>
-      </div>
     </dialog>
     <div class="digital-card-theater" data-digital-card-theater hidden role="dialog" aria-modal="true" aria-label="Card Digital Memora">
       <button class="digital-card-close" type="button" data-digital-card-close aria-label="Fechar Card Digital">&times;</button>
@@ -245,27 +236,15 @@
         fightPlayer.load();
       });
 
-      const biographyLink = document.querySelector("[data-biography-open]");
-      const biographyDialog = document.querySelector("[data-biography-dialog]");
-      if (biographyLink && biographyDialog && typeof biographyDialog.showModal === "function") {
-        const pdf = biographyDialog.querySelector("[data-biography-pdf]");
-        const videoView = biographyDialog.querySelector("[data-biography-video-view]");
-        const video = biographyDialog.querySelector("[data-biography-video]");
-        const videoToggle = biographyDialog.querySelector("[data-biography-video-toggle]");
-        const showBiographyVideo = (show) => {
-          pdf.hidden = show;
-          videoView.hidden = !show;
-          videoToggle.setAttribute("aria-pressed", String(show));
-          videoToggle.textContent = show ? "Voltar à apresentação" : "Assistir ao vídeo do slide 12";
-          if (!show) video.pause();
-        };
-        biographyLink.addEventListener("click", (event) => {
+      const highlightsLink = document.querySelector("[data-highlights-open]");
+      if (highlightsLink && typeof fightDialog.showModal === "function") {
+        highlightsLink.addEventListener("click", (event) => {
           event.preventDefault();
-          biographyDialog.showModal();
+          fightTitle.textContent = "Highlights de Alberto Miná";
+          fightPlayer.src = highlightsLink.href;
+          fightDialog.showModal();
+          fightPlayer.play().catch(() => {});
         });
-        videoToggle.addEventListener("click", () => showBiographyVideo(videoView.hidden));
-        biographyDialog.addEventListener("close", () => showBiographyVideo(false));
-        biographyDialog.querySelector("[data-biography-close]").addEventListener("click", () => biographyDialog.close());
       }
 
       const openBiplanoPanel = (panel) => {
@@ -587,6 +566,7 @@
       <script src="assets/memora-product-catalog.js"></script>
     <script src="assets/edition-coaster-sync.js"></script>
     <script src="assets/vaquinha.js"></script>
+    <script src="assets/edicao-alberto-mina/slideshow.js"></script>
   <script src="../memora-ecosystem.js"></script>
   </body>
 </html>

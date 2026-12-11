@@ -11,5 +11,16 @@
       if (localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, JSON.stringify([launch]));
       localStorage.setItem(versionKey, "done");
     }
+    if (editionId === "alberto-mina") {
+      const restoreKey = `memora:${editionId}:capsule-launch-restored-v1`;
+      if (localStorage.getItem(restoreKey) !== "done") {
+        const records = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (Array.isArray(records) && !records.some((record) => record.id === launch.id)) {
+          records.push(launch);
+          localStorage.setItem(storageKey, JSON.stringify(records));
+        }
+        localStorage.setItem(restoreKey, "done");
+      }
+    }
   } catch { /* The seed remains available for read-only display. */ }
 })();
