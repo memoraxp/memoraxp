@@ -14,16 +14,14 @@
     <link rel="stylesheet" href="assets/memora-manager.css">
       <link rel="stylesheet" href="assets/memora-collectors.css">
       <link rel="stylesheet" href="assets/memora-capsule-shared.css">
+  <link rel="stylesheet" href="../memora-ecosystem.css">
+    <link rel="stylesheet" href="assets/memora-unified-header.css">
   </head>
-  <body class="memora-id-page memora-manager-page" data-manager-edition="alberto-mina" data-capsule-unified>
-    <header class="site-header memora-id-header" aria-label="Navegação do Memora Manager">
-      <a class="brand" href="index.html#top" aria-label="Memora"><img src="assets/home/pdf-img-000.png" alt="Memora"></a>
-      <label class="manager-theme-switch">
-        <input type="checkbox" role="switch" data-manager-theme-toggle aria-label="Ativar tema claro do Memora Manager">
-        <span class="manager-theme-track" aria-hidden="true"><span class="manager-theme-thumb"></span></span>
-        <span class="manager-theme-text">Tema claro</span>
-      </label>
-      <nav class="nav-links" aria-label="Seções do Memora Manager">
+  <body class="memora-id-page memora-manager-page ecosystem-page memora-inner-page" data-manager-edition="alberto-mina" data-capsule-unified>
+    <header class="site-header ecosystem-header memora-unified-header" data-ecosystem-header aria-label="Navegação principal">
+  <div class="ecosystem-header__inner">
+    <a class="brand ecosystem-brand" href="index.html#top" aria-label="Memora"><img src="assets/home/pdf-img-000.png" alt="Memora"></a>
+    <nav class="nav-links ecosystem-primary-nav" aria-label="Seções do Memora Manager">
         <a href="#colmeia">Colmeia</a>
         <a href="#panel-arte" data-manager-panel-link>Arte</a>
         <a href="#panel-coaster" data-manager-panel-link>Coaster</a>
@@ -34,11 +32,34 @@
         <a href="#difusora">Difusora</a>
         <a href="#configuracoes">Configurações</a>
       </nav>
-      <div class="header-actions">
+    <div class="memora-header-controls"><label class="manager-theme-switch">
+        <input type="checkbox" role="switch" data-manager-theme-toggle aria-label="Ativar tema claro do Memora Manager">
+        <span class="manager-theme-track" aria-hidden="true"><span class="manager-theme-thumb"></span></span>
+        <span class="manager-theme-text">Tema claro</span>
+      </label><div class="header-actions ecosystem-actions">
         <a class="header-cta" href="#colmeia">Minhas edições</a>
         <a class="header-cta login-cta" href="#configuracoes">Conta</a>
       </div>
-    </header>
+      <button class="ecosystem-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="memora-mobile-menu" data-ecosystem-menu-toggle><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="ecosystem-mobile-menu" id="memora-mobile-menu" data-ecosystem-mobile-menu hidden>
+    <nav aria-label="Navegação móvel">
+        <a href="#colmeia">Colmeia</a>
+        <a href="#panel-arte" data-manager-panel-link>Arte</a>
+        <a href="#panel-coaster" data-manager-panel-link>Coaster</a>
+        <a href="#panel-comunidade" data-manager-panel-link>Comunidade</a>
+        <a href="#panel-token" data-manager-panel-link>Token</a>
+        <a href="#panel-pagamentos" data-manager-panel-link>Pagamentos</a>
+        <a href="#panel-capsula" data-manager-panel-link>Capsula</a>
+        <a href="#difusora">Difusora</a>
+        <a href="#configuracoes">Configurações</a>
+
+        <a class="header-cta" href="#colmeia">Minhas edições</a>
+        <a class="header-cta login-cta" href="#configuracoes">Conta</a>
+      </nav>
+  </div>
+</header>
 
     <div class="memora-id-profile-dock" data-profile-dock>
       <aside class="memora-id-profile-menu" id="manager-profile-menu" data-profile-menu hidden>
@@ -50,8 +71,8 @@
               <h2 data-profile-name>Alberto Miná</h2>
               <p class="memora-id-handle" data-profile-type>Realizador da edição Alberto Miná</p>
               <p class="memora-id-contact" data-profile-contact>
-                
-                
+
+
               </p>
               <p class="memora-id-role">Centro de comando das edições criadas, endossadas ou gerenciadas por este realizador.</p>
               <label class="memora-id-contact-share">
@@ -258,5 +279,6 @@
     <script src="assets/alberto-shop-sync.js"></script>
     <script src="assets/snap-scroll.js"></script>
       <script src="assets/memora-collectors.js"></script>
+  <script src="../memora-ecosystem.js"></script>
   </body>
 </html>

@@ -22,3 +22,32 @@ html[data-manager-theme="light"] body.memora-manager-page[data-capsule-unified] 
 body[data-capsule-unified] :is(#capsula, [data-section="capsula"]) .toninho-timeline-mock-content img[src$="/mlogo.png"] {
   clip-path: polygon(50% 12%, 88% 31%, 88% 69%, 50% 88%, 12% 69%, 12% 31%);
 }
+
+/* Match the edition timeline in every manager, including the Toninho layout. */
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock {
+  position: relative; display: grid; gap: 34px; max-width: 900px; max-height: 450px;
+  margin: 32px auto 42px; padding: 10px 0; overflow-y: auto; scrollbar-gutter: stable;
+}
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-item {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr); align-items: center; min-height: 126px;
+}
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-content {
+  position: relative; display: grid; grid-column: 1; grid-row: 1; justify-self: end; width: min(100%, 330px);
+  min-height: 0; gap: 8px; padding: 0 18px; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-item:nth-child(even) .toninho-timeline-mock-content { grid-column: 3; justify-self: start; }
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-content img { width: 72px; height: 82px; object-fit: contain; }
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .manager-capsule-remove {
+  position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 30px; height: 30px;
+  padding: 0; border: 1px solid var(--manager-panel-border); border-radius: 50%;
+  background: var(--manager-field-bg); color: var(--manager-text-strong); font: 400 21px/1 Arial, sans-serif; cursor: pointer;
+}
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .manager-capsule-remove:hover,
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .manager-capsule-remove:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-content p { padding-right: 22px; }
+@media (max-width: 620px) {
+  body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock { gap: 22px; max-height: 430px; padding-left: 38px; }
+  body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-item { grid-template-columns: 28px minmax(0, 1fr); min-height: 0; }
+  body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-content,
+  body.memora-manager-page[data-capsule-unified] [data-section="capsula"] .toninho-timeline-mock-item:nth-child(even) .toninho-timeline-mock-content { grid-column: 2; justify-self: stretch; width: 100%; padding: 0 0 0 12px; }
+}

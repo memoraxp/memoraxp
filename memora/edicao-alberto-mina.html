@@ -21,18 +21,16 @@
       <link rel="stylesheet" href="assets/coaster-products.css">
       <link rel="stylesheet" href="assets/memora-capsule-shared.css">
       <link rel="stylesheet" href="assets/memora-difusora-compact.css">
+  <link rel="stylesheet" href="../memora-ecosystem.css">
+    <link rel="stylesheet" href="assets/memora-unified-header.css">
   </head>
-  <body class="biplano-page toninho-page alberto-page" data-edition-id="alberto-mina" data-edition-name="Edição Alberto Miná" data-capsule-unified>
-    <header class="site-header biplano-header" aria-label="Navegação da edição">
-      <a class="brand" href="index.html#top" aria-label="Memora">
+  <body class="biplano-page toninho-page alberto-page ecosystem-page memora-inner-page" data-edition-id="alberto-mina" data-edition-name="Edição Alberto Miná" data-capsule-unified>
+    <header class="site-header ecosystem-header memora-unified-header" data-ecosystem-header aria-label="Navegação principal">
+  <div class="ecosystem-header__inner">
+    <a class="brand ecosystem-brand" href="index.html#top" aria-label="Memora">
         <img src="assets/home/pdf-img-000.png" alt="Memora">
       </a>
-      <label class="manager-theme-switch">
-        <input type="checkbox" role="switch" data-manager-theme-toggle aria-label="Ativar tema claro da edição">
-        <span class="manager-theme-track" aria-hidden="true"><span class="manager-theme-thumb"></span></span>
-        <span class="manager-theme-text">Tema claro</span>
-      </label>
-      <nav class="nav-links" aria-label="Recursos da edição">
+    <nav class="nav-links ecosystem-primary-nav" aria-label="Recursos da edição">
         <a href="#token">Token</a>
         <a href="#arte">Arte</a>
         <a href="#comunidade">Comunidade</a>
@@ -41,11 +39,32 @@
         <a href="#coaster">Coaster</a>
       <a href="#difusora">Difusora</a>
         </nav>
-      <div class="header-actions">
+    <div class="memora-header-controls"><label class="manager-theme-switch">
+        <input type="checkbox" role="switch" data-manager-theme-toggle aria-label="Ativar tema claro da edição">
+        <span class="manager-theme-track" aria-hidden="true"><span class="manager-theme-thumb"></span></span>
+        <span class="manager-theme-text">Tema claro</span>
+      </label><div class="header-actions ecosystem-actions">
         <a class="header-cta login-cta" href="index.html#login">Login</a>
         <a class="header-cta back-cta" href="index.html#edicoes">Voltar</a>
       </div>
-    </header>
+      <button class="ecosystem-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="memora-mobile-menu" data-ecosystem-menu-toggle><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="ecosystem-mobile-menu" id="memora-mobile-menu" data-ecosystem-mobile-menu hidden>
+    <nav aria-label="Navegação móvel">
+        <a href="#token">Token</a>
+        <a href="#arte">Arte</a>
+        <a href="#comunidade">Comunidade</a>
+        <a href="#capsula">Cápsula</a>
+        <a href="#pagamentos">Pagamentos</a>
+        <a href="#coaster">Coaster</a>
+      <a href="#difusora">Difusora</a>
+
+        <a class="header-cta login-cta" href="index.html#login">Login</a>
+        <a class="header-cta back-cta" href="index.html#edicoes">Voltar</a>
+      </nav>
+  </div>
+</header>
     <div class="memora-id-profile-dock edition-profile-dock" data-profile-dock>
       <aside class="memora-id-profile-menu" id="edition-profile-menu" data-profile-menu hidden>
         <div class="section-inner memora-id-profile-menu-inner">
@@ -75,13 +94,13 @@
       <section class="biplano-hero" aria-labelledby="edition-title">
         <div class="section-inner biplano-hero-inner">
           <div class="toninho-hero-copy">
-            <p class="eyebrow">Memora · edição especial</p>
+            <p class="eyebrow">Memora</p>
             <div class="biplano-title-image-wrap alberto-title-wrap"><h1 id="edition-title">Alberto Miná</h1><img class="biplano-title-image" src="assets/edicao-alberto-mina/tokens/m7.png" alt="Token da edição Alberto Miná"></div>
             <div class="biplano-album-copy"><p>Uma edição dedicada a Alberto Miná e ao universo das artes marciais, celebrando a disciplina, as histórias e as conexões construídas ao longo do caminho.</p><p>Conteúdo provisório para apresentação.</p></div>
-            <div class="toninho-hero-meta" aria-label="Resumo da edição"><span>Alberto Miná</span><span>Artes marciais</span><span>Colecionável</span></div>
-            <div class="toninho-hero-actions" aria-label="Acessos rápidos da edição"><a href="#token">Abrir token</a><a href="#difusora">Ver difusora</a></div>
+
+            <div class="toninho-hero-actions" aria-label="Acessos rápidos da edição"><a href="assets/edicao-alberto-mina/midias/Biography%20-%20Alberto%20Mina%20-%20UFC%20PI.pdf" data-biography-open>Biografia</a></div>
           </div>
-          <div class="toninho-hero-visual" aria-label="Imagem da edição Alberto Miná"><span class="toninho-hero-kicker">EDIÇÃO ESPECIAL</span><img class="biplano-logo alberto-hero-photo" src="assets/edicao-alberto-mina/arena.jpg" alt="Alberto Miná no octógono"></div>
+          <div class="toninho-hero-visual" aria-label="Imagem da edição Alberto Miná"><span class="toninho-hero-kicker">#1</span><img class="biplano-logo alberto-hero-photo" src="assets/edicao-alberto-mina/arena.jpg" alt="Alberto Miná no octógono"></div>
         </div>
       </section>
       <section class="biplano-difusora biplano-difusora--compact" id="difusora" aria-labelledby="difusora-title" data-edition-id="alberto-mina" data-edition-name="Edi&ccedil;&atilde;o Alberto Miná">
@@ -100,7 +119,7 @@
             <article class="biplano-resource" id="token">
               <span class="resource-number">01</span><h3>Token</h3>
               <div class="biplano-actions" aria-label="Ações de Token">
-                <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="token-sobre-toggle" aria-expanded="false" aria-controls="token-sobre-panel"><span>Sobre Alberto Miná</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="token-sobre-panel" role="region" aria-labelledby="token-sobre-toggle" aria-hidden="true"><div class="biplano-menu-content"><h4>Uma trajetória nas artes marciais</h4><p>Esta edição celebra Alberto Miná e as histórias que o esporte carrega: dedicação, respeito, evolução e as conexões criadas ao longo do caminho.</p><p>Texto provisório. Mais informações sobre a trajetória serão adicionadas em breve.</p><img src="assets/edicao-alberto-mina/treino.jpg" alt="Alberto Miná sentado no tatame após o treino" loading="lazy"></div></div></div>
+                <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="token-sobre-toggle" aria-expanded="false" aria-controls="token-sobre-panel"><span>Sobre Alberto Miná</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="token-sobre-panel" role="region" aria-labelledby="token-sobre-toggle" aria-hidden="true"><div class="biplano-menu-content alberto-biography-story"><p class="alberto-biography-note">Documento histórico: as informações refletem o período em que o texto foi escrito.</p><details class="alberto-biography-topic"><summary>BIOGRAFIA</summary><div class="alberto-biography-topic-content"><p>Nascido em Campina Grande, Alberto Min&#225; iniciou sua carreira  nas Artes Marciais aos 5 anos de idade. Por ser um menino hiperativo, seu pai o levou a academia de seu amigo de inf&#226;ncia, o professor Roberto Fialho, para que pudesse gastar suas energias com algum esporte.</p><p>O lugar em que o atleta se desenvolveu n&#227;o poderia ter sido melhor. O seu sensei, o professor Roberto Fialho foi aluno do ilustre Ivan Gomes, personalidade marcante na cidade de Campina Grande, reconhecido internacionalmente. Sob os ensinamentos de Roberto Fialho, outros atletas conseguiram destaque nacional como a judoca medalhista ol&#237;mpica Edinanci Silva.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image2.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>A lenda, Ivan Gomes, Roberto Fialho e Alberto Min&#225;</p><p>Com o ambiente ideal para o seu desenvolvimento, e impulsionado por um projeto social a partir do incentivo p&#250;blico, o jovem ganhou destaque e come&#231;ou a se dedicar &#224;s competi&#231;&#245;es de jud&#244;.  Alguns anos mais tarde, durante a adolesc&#234;ncia come&#231;ou a se dedicar ao Jiu-Jitsu, obtendo destaque imediato. Colecionou v&#225;rios t&#237;tulos a n&#237;vel municipal, estadual e norte-nordeste, obtendo a confian&#231;a do seu treinador para tornar-se o instrutor da sua academia.</p><p>Com mais de 15 anos de experi&#234;ncia no Jiu-Jitsu, Alberto Min&#225; &#233; graduado na Faixa Preta de Jud&#244; (3o Dan) e na Faixa Preta de Jiu-Jitsu (3o Dan). Al&#233;m das Artes Marciais, possui gradua&#231;&#227;o em Educa&#231;&#227;o F&#237;sica e P&#243;s-Gradua&#231;&#227;o em Fisiologia do Exerc&#237;cio.</p></div></details><details class="alberto-biography-topic"><summary>REPRESENTANDO A PARA&#205;BA</summary><div class="alberto-biography-topic-content"><p>No ano de 2007, o atleta foi o &#250;nico representante da Para&#237;ba e de Campina Grande na seletiva dos Jogos Pan-Americanos. Devido a uma experi&#234;ncia fora do pa&#237;s o atleta adquiriu conhecimentos da luta ol&#237;mpica, modalidade bastante diferente da sua especialidade e trouxe de volta bagagem suficiente para disputar uma vaga nos Jogos Pan-Americanos de 2007 no Rio de Janeiro.</p><p>A empreitada teve a cobertura da imprensa local por conta do know-how de Alberto na cidade. O atleta disputou a seletiva para o Pan, mas pela falta de estrutura e investimento n&#227;o conquistou a vaga. Conquistou o quarto lugar na seletiva, no entanto, para ele foi uma experi&#234;ncia marcante  por ter sido o respons&#225;vel por levar o nome de Campina Grande e da Para&#237;ba pela primeira vez para uma competi&#231;&#227;o a n&#237;vel nacional de luta ol&#237;mpica.</p></div></details><details class="alberto-biography-topic"><summary>O IN&#205;CIO NO MMA</summary><div class="alberto-biography-topic-content"><p>Durante a adolesc&#234;ncia, Alberto come&#231;ou a ajudar os seus parceiros de treino na pr&#225;tica das Artes Marciais Mistas e sentiu que este poderia ser um novo desafio para a j&#225; reconhecida carreira. Profissionalmente, estreou no MMA no ano de 2005 em Campina Grande. Realizou duas lutas na cidade obtendo vit&#243;rias marcantes, por finaliza&#231;&#227;o e nocaute t&#233;cnico.</p><p>Impulsionado por um outro atleta da cidade que morava em Londres, o seu trabalho foi reconhecido e o Alberto foi convidado para trabalhar na Inglaterra, onde nos primeiros anos, realizou duas lutas no circuito europeu, mais uma vez obtendo vit&#243;rias por finaliza&#231;&#227;o.</p><p>Em paralelo, ministrava aulas de Jud&#244;, Jiu-Jitsu e MMA, como alternativa para se manter fora do pa&#237;s, onde encontrou diversas dificuldades por conta da falta de incentivo e patroc&#237;nio. Tamb&#233;m por este motivo, nunca p&#244;de dedicar-se totalmente ao esporte, tendo que abdicar dos treinos e sua prepara&#231;&#227;o para poder se manter fora do pa&#237;s, na busca de uma vida melhor.</p></div></details><details class="alberto-biography-topic"><summary>CAMPE&#195;O DO ULTIMATE CHALLENGE NO REINO UNIDO</summary><div class="alberto-biography-topic-content"><p>As apresenta&#231;&#245;es em terras brit&#226;nicas lhe renderam bons frutos. Foi convidado para lutar na &#250;ltima edi&#231;&#227;o do evento mais tradicional da Europa, o Cage Rage, conseguindo mais uma vit&#243;ria expressiva. O evento passou a se chamar Ultimate Challenge e o &#234;xito do Alberto, o condicionou para uma disputa de cintur&#227;o no novo evento. Em outubro de 2009, sagrou-se campe&#227;o do evento mais expressivo da Europa com uma finaliza&#231;&#227;o sobre um dos melhores atletas do evento.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image3.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image4.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image5.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image6.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Com a posse do t&#237;tulo seguiu para um pr&#243;ximo desafio: a defesa do t&#237;tulo dos meio-m&#233;dios da organiza&#231;&#227;o. Em fevereiro de 2010, nocauteou o destaque brit&#226;nico Dean Amasinger no terceiro round, mantendo o cintur&#227;o em Campina Grande.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image7.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image8.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image9.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image3.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image10.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div></div></details><details class="alberto-biography-topic"><summary>JORNADA PELO MUNDO</summary><div class="alberto-biography-topic-content"><p>Com o destaque na Europa devido aos t&#237;tulos conquistados, Alberto passou a realizar semin&#225;rios de Artes Marciais por diversos pa&#237;ses, somando mais de 32 na&#231;&#245;es visitadas, sempre levando o nome de Campina Grande nas suas viagens. Passou por pa&#237;ses como It&#225;lia, Pol&#244;nia, Chipre, Dubai e Gr&#233;cia, estes dois &#250;ltimos onde viveu por um bom per&#237;odo. Foram aproximadamente 2 anos de excurs&#245;es ao redor do mundo.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image11.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image12.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image13.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image14.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image15.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image16.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div></div></details><details class="alberto-biography-topic"><summary>CARREIRA NO UFC</summary><div class="alberto-biography-topic-content"><p>Ap&#243;s uma luta na Gr&#233;cia e algumas les&#245;es que impossibilitaram o atleta de competir, Alberto mudou-se para Hong Kong, na &#193;sia. Ent&#227;o com o cartel invicto com 10 lutas e reconhecido mundialmente, o atleta ficou sob o radar do UFC na primeira edi&#231;&#227;o do UFC Macau em 2012.</p><p>O lutador ent&#227;o fechou um acordo com o UFC para um contrato, mas por ter estado inativo por alguns meses, a organiza&#231;&#227;o pediu que o atleta realizasse mais uma luta para voltar a ativa e da&#237; eles poderiam negociar um contrato. Alberto ent&#227;o assinou um contrato de uma luta no REBEL FC, conseguindo um nocaute espetacular no evento em Cingapura.</p><p>Foi a partir deste evento que o lutador come&#231;ou a usar uma de suas marcas registradas, o chap&#233;u de couro para representar suas origens. O lutador entra vestindo o chap&#233;u e tamb&#233;m o utiliza ap&#243;s suas vit&#243;rias, fato que ficou conhecido na cidade e que faz que o mundo todo conhe&#231;a as suas ra&#237;zes, fincadas aqui na cidade de Campina Grande.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image17.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image18.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image19.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image20.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image21.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Com o contrato assinado e tendo sua estreia adiada por conta de seu advers&#225;rio n&#227;o ter batido o peso, Alberto estreou em 23 de agosto de 2014 no UFC Macau, realizado bem perto de onde o atleta viva, a cidade de Hong Kong.  Alberto conseguiu um nocaute espetacular no primeiro round, mantendo a tradi&#231;&#227;o de sempre finalizar as suas lutas, sendo reconhecido com o pr&#234;mio de Performance da Noite pelo UFC.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image22.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image23.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image24.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Em paralelo as lutas, Alberto mant&#233;m sua profiss&#227;o de professor de Jud&#244;, Jiu-Jitsu e MMA na cidade de Hong Kong, mantendo para poder custear os seus treinos. Entretanto a sua profiss&#227;o nunca o permitiu treinar em tempo integral, fato que o impossibilita de lutar com mais frequ&#234;ncia na organiza&#231;&#227;o.</p><p>Na sua segunda luta, realizada em 28 de novembro de 2015, Alberto enfrentou a lenda asi&#225;tica Yoshihiro Akiyama no UFC Fight Night realizado na Cor&#233;ia do Sul. Foi uma luta bastante dura, mas Alberto resistiu a press&#227;o da torcida que apoiava o atleta da casa e quase nocauteou o coreano no segundo round. A a luta acabou indo para para a decis&#227;o dos ju&#237;zes, onde Alberto venceu por decis&#227;o dividida.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image25.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image26.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image27.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image28.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image29.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>O ponto alto de sua carreira no UFC aconteceu recentemente. Alberto foi convidado para lutar no fim de semana do UFC 200, o maior evento realizado pelo UFC at&#233; ent&#227;o. Estava escalado para enfrentar o americano Mike Pyle, veterano, com mais de 17 lutas na organiza&#231;&#227;o. Dada a import&#226;ncia do combate, na semana que antecedeu o evento houve uma ampla divulga&#231;&#227;o na internet e nas TVs da cidade de Campina Grande, falando de suas origens, sua hist&#243;ria e o grande passo que estava por vir.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image30.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image31.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Disposto a voltar a finalizar suas lutas, Alberto fez a melhor apresenta&#231;&#227;o de sua carreira, dominando completamente o advers&#225;rio e finalizando o combate com uma joelhada voadora no segundo round que levou o advers&#225;rio &#224; lona. A vit&#243;ria deu bastante visibilidade ao campinense, sendo acessada mais de 100.000 vezes no YouTube e conseguindo a segunda posi&#231;&#227;o no ESPN&#39;s Play of The Day, tradicional programa de esportes nos Estados Unidos e o seu nocaute foi reconhecido por diversos sites especializados como o melhor nocaute do evento.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image32.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image33.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image34.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image35.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image36.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image37.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image38.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image39.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>“Para&#237;ba e Campina Grande, muito obrigado! Eu sa&#237; do Brasil s&#243; com a passagem no bolso, doze anos atr&#225;s, e cheguei at&#233; aqui. N&#227;o desistam dos seus sonhos. Acredite em voc&#234; mesmo!”</p><p>Alberto Min&#225;</p></div></details><details class="alberto-biography-topic"><summary>T&#205;TULOS IMPORTANTES</summary><div class="alberto-biography-topic-content"><p>Dversas vezes 1o lugar em campeonatos municipais, estaduais e Norte-Nordeste de Jud&#244; e Jiu Jitsu;</p><p>Campe&#227;o europeu no Urban Gorillaz de Grappling em 2006 na categoria meio-m&#233;dio e Absoluto;</p><p>Quarto colocado na Seletiva dos Jogos Pan-Americanos do Rio em 2007 na Luta Ol&#237;mpica;</p><p>3x Campe&#227;o Asi&#225;tico de Jiu-Jitsu na faixa preta.</p><p>2x Campe&#227;o do Ultimate Challenge MMA no Reino Unido;</p><p>Invicto no MMA (13 vit&#243;rias, nenhuma derrota);</p><p>Pr&#234;mio de Performance da noite no UFC (2 vezes em 3 lutas);</p><p>Segundo melhor atleta do Brasil na categoria at&#233; 77 quilos.</p></div></details><details class="alberto-biography-topic"><summary>Reconhecimento</summary><div class="alberto-biography-topic-content"><p>Em 2010, Alberto j&#225; era reconhecido pelo site Bloody Elbow como um dos destaques da categoria dos meio-m&#233;dios no MMA. O seu nome sempre esteve cotado entre os melhores da categoria no mundo por conta da sua t&#233;cnica e do seu cartel invicto.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image40.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Ap&#243;s a sua &#250;ltima luta o atleta se credenciou como o segundo melhor lutador da categoria no Brasil, segundo informa&#231;&#245;es do site Nocaute na Rede ficando atr&#225;s apenas da lenda brasileira Demian Maia.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image41.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image42.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Dentre mais de 630 atletas no UFC, apenas 28 est&#227;o invictos e Alberto &#233; um deles.  O campinense atualmente ocupa a posi&#231;&#227;o de n&#250;mero 36 entre os melhores lutadores do mundo na categoria.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image43.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image44.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div></div></details><details class="alberto-biography-topic"><summary>Projetos Sociais</summary><div class="alberto-biography-topic-content"><p>Sempre que pode, Alberto Min&#225; tenta retribuir &#224; sua cidade todo o apoio que ela lhe ofereceu. Em 2016, o atleta financiou kits de material escolar que foram distribu&#237;dos a mais de 60 crian&#231;as carentes da cidade.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image45.jpg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image46.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Alberto tamb&#233;m viabilizou a doa&#231;&#227;o de dezenas de kimonos cedidos pela academia em que trabalhava na cidade de Hong Kong na China, para crian&#231;as carentes de Campina Grande. A equipe do Quartel da Luta, liderada por alunos de Alberto em parceria com Roberto Fialho garante o acompanhamento das crian&#231;as na escola e nos treinamentos, fazendo que fiquem longe das ruas e fornecendo um aprendizado diferente, com base nos valores das artes marciais.</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image47.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Alunos de Alberto em Hong Kong</p><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image48.jpeg" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><div class="alberto-biography-images"><img src="assets/edicao-alberto-mina/midias/biografia/image49.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image50.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"><img src="assets/edicao-alberto-mina/midias/biografia/image51.png" alt="Registro da trajetória de Alberto Miná" loading="lazy"></div><p>Alunos usando os kimonos doados por Alberto em Parceria com Roberto Fialho em Campina Grande</p></div></details></div></div></div>
                 <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="token-edicao-toggle" aria-expanded="false" aria-controls="token-edicao-panel"><span>Sobre a edição</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="token-edicao-panel" role="region" aria-labelledby="token-edicao-toggle" aria-hidden="true"><div class="biplano-menu-content"><p>Um colecionável Memora para aproximar pessoas, histórias e momentos do universo das artes marciais.</p></div></div></div>
               </div>
             </article>
@@ -109,7 +128,21 @@
               <h3>Cápsula do Tempo</h3>
               <p>Um espaço para guardar os momentos e as histórias desta edição. Registros e datas provisórios.</p>
               <div class="toninho-timeline-mock" data-timeline-scroll aria-label="Linha do tempo de acontecimentos"></div>
-            </article>
+            <div class="biplano-actions"><div class="biplano-expandable">
+                    <button class="biplano-menu-toggle" type="button" id="capsula-midias-toggle" aria-expanded="false" aria-controls="capsula-midias-panel">
+                      <span>M&iacute;dias</span><span class="biplano-menu-arrow" aria-hidden="true"></span>
+                    </button>
+                    <div class="biplano-menu-panel" id="capsula-midias-panel" role="region" aria-labelledby="capsula-midias-toggle" aria-hidden="true">
+                      <div class="biplano-menu-content alberto-media-list">
+                        <button type="button" data-fight-video="7 - Alberto Mina vs Edgelson Lua - Ultimate Challenge Dynamite - October 24th, 2009.mp4"><strong>Alberto Miná <span>vs.</span> Edgelson Lua</strong><small>Ultimate Challenge Dynamite · 24 out 2009</small></button>
+                        <button type="button" data-fight-video="9 - Alberto Mina vs Boy Eggels - Ultimate Fighting Greece 1 - August 7th, 2011.mp4"><strong>Alberto Miná <span>vs.</span> Boy Eggels</strong><small>Ultimate Fighting Greece 1 · 7 ago 2011</small></button>
+                        <button type="button" data-fight-video="10 - Alberto Mina vs Glenn Sparv - Rebel FC 1 - 2013.mp4"><strong>Alberto Miná <span>vs.</span> Glenn Sparv</strong><small>Rebel FC 1 · 2013</small></button>
+                        <button type="button" data-fight-video="11 - Alberto Mina vs Shinsho Anzai - UFC Fight Night 48 - 2014.mp4"><strong>Alberto Miná <span>vs.</span> Shinsho Anzai</strong><small>UFC Fight Night 48 · 2014</small></button>
+                        <button type="button" data-fight-video="12 - Alberto Mina vs Yoshihiro Akiyama - UFC Fight Night 79 Henderson vs Masvidal - November 28th, 2015.mp4"><strong>Alberto Miná <span>vs.</span> Yoshihiro Akiyama</strong><small>UFC Fight Night 79 · 28 nov 2015</small></button>
+                        <button type="button" data-fight-video="13 - Alberto Mina vs Mike Pyle - UFC Fight Night 90.mp4"><strong>Alberto Miná <span>vs.</span> Mike Pyle</strong><small>UFC Fight Night 90</small></button>
+                      </div>
+                    </div>
+                  </div></div></article>
             <article class="biplano-resource" id="arte"><span class="resource-number">03</span><h3>Arte</h3><div class="biplano-actions" aria-label="Ações de Arte">
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="arte-wallpapers-toggle" aria-expanded="false" aria-controls="arte-wallpapers-panel"><span>Wallpapers</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="arte-wallpapers-panel" role="region" aria-labelledby="arte-wallpapers-toggle" aria-hidden="true"><div class="biplano-menu-content"><div class="biplano-wallpaper-grid" data-wallpaper-gallery></div></div></div></div>
               <button class="digital-card-button" type="button" id="arte-capa" data-edition-cover-open>Abrir Capa da Edição</button><button class="digital-card-button" type="button" data-digital-card-open>Abrir Card Digital</button>
@@ -119,8 +152,8 @@
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="comunidade-tbt-toggle" aria-expanded="false" aria-controls="comunidade-tbt-panel"><span>#TBT</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="comunidade-tbt-panel" role="region" aria-labelledby="comunidade-tbt-toggle" aria-hidden="true"><div class="biplano-menu-content"><p>Um espaço para relembrar momentos da comunidade. Em breve.</p></div></div></div>
             </div></article>
             <article class="biplano-resource" id="pagamentos"><span class="resource-number">05</span><h3>Pagamentos</h3><div class="biplano-actions" aria-label="Ações de Pagamentos">
-              <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="pagamentos-vaquinha-toggle" aria-expanded="false" aria-controls="pagamentos-vaquinha-panel"><span>Vaquinha</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="pagamentos-vaquinha-panel" role="region" aria-labelledby="pagamentos-vaquinha-toggle" aria-hidden="true"><div class="biplano-menu-content"><p>Nenhuma campanha disponível no momento.</p></div></div></div>
-              <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="pagamentos-resgate-toggle" aria-expanded="false" aria-controls="pagamentos-resgate-panel"><span>Resgates</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="pagamentos-resgate-panel" role="region" aria-labelledby="pagamentos-resgate-toggle" aria-hidden="true"><div class="biplano-menu-content"><p>Informações sobre resgates serão disponibilizadas em breve.</p></div></div></div>
+              <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="pagamentos-vaquinha-toggle" aria-expanded="true" aria-controls="pagamentos-vaquinha-panel"><span>Vaquinha beneficente</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel is-open" id="pagamentos-vaquinha-panel" role="region" aria-labelledby="pagamentos-vaquinha-toggle" aria-hidden="false" style="max-height: none"><div class="biplano-menu-content alberto-campaign"><p>Vaquinha em prol da comunidade do Tambor em Campina Grande para aquisição de kimonos para projeto social em parceria com a Academia Fialho.</p><div class="alberto-campaign-values"><span>Arrecadado até aqui <strong>R$ 4.450</strong></span><span>Meta <strong>R$ 10.000</strong></span></div><div class="alberto-campaign-progress" role="progressbar" aria-label="Progresso da vaquinha" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="4450" aria-valuetext="R$ 4.450 de R$ 10.000"><span></span></div><p class="alberto-campaign-percentage">44,5% da meta</p><button class="digital-card-button" type="button" data-campaign-info-open>Seja um colaborador</button><p class="alberto-campaign-message" data-campaign-info hidden>As informações para colaborar serão disponibilizadas em breve.</p></div></div></div>
+              <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="pagamentos-resgate-toggle" aria-expanded="false" aria-controls="pagamentos-resgate-panel"><span>Resgates</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="pagamentos-resgate-panel" role="region" aria-labelledby="pagamentos-resgate-toggle" aria-hidden="true"><div class="biplano-menu-content" data-edition-redemptions aria-live="polite"></div></div></div>
             </div></article>
             <article class="biplano-resource biplano-coaster" id="coaster">
   <span class="resource-number">06</span><h3>Coaster</h3>
@@ -138,6 +171,32 @@
         </div>
       </section>
     </main>
+    <dialog class="alberto-fight-dialog" aria-labelledby="alberto-fight-title" data-fight-dialog>
+      <div class="alberto-biography-header">
+        <h2 id="alberto-fight-title" data-fight-title></h2>
+        <button type="button" data-fight-close aria-label="Fechar vídeo">&times;</button>
+      </div>
+      <video controls playsinline preload="none" data-fight-player>Seu navegador não consegue reproduzir este vídeo.</video>
+    </dialog>
+    <dialog class="alberto-biography" aria-labelledby="alberto-biography-title" data-biography-dialog>
+      <div class="alberto-biography-header">
+        <h2 id="alberto-biography-title">Biografia de Alberto Miná</h2>
+        <button type="button" data-biography-close aria-label="Fechar biografia">&times;</button>
+      </div>
+      <object class="alberto-biography-document" data-biography-pdf data="assets/edicao-alberto-mina/midias/Biography%20-%20Alberto%20Mina%20-%20UFC%20PI.pdf#view=Fit" type="application/pdf" aria-label="Apresentação da biografia de Alberto Miná">
+        <p>Seu navegador não consegue exibir a apresentação aqui. Abra o PDF pelo link abaixo.</p>
+      </object>
+      <div class="alberto-biography-video" data-biography-video-view hidden>
+        <video controls playsinline preload="none" data-biography-video>
+          <source src="assets/edicao-alberto-mina/midias/WhatsApp%20Video%202023-03-26%20at%2016.08.43.mp4" type="video/mp4">
+          Seu navegador não consegue reproduzir este vídeo.
+        </video>
+      </div>
+      <div class="alberto-biography-links">
+        <button type="button" data-biography-video-toggle aria-pressed="false">Assistir ao vídeo do slide 12</button>
+        <a href="assets/edicao-alberto-mina/midias/Biography%20-%20Alberto%20Mina%20-%20UFC%20PI.pdf" target="_blank" rel="noopener">Abrir apresentação em PDF</a>
+      </div>
+    </dialog>
     <div class="digital-card-theater" data-digital-card-theater hidden role="dialog" aria-modal="true" aria-label="Card Digital Memora">
       <button class="digital-card-close" type="button" data-digital-card-close aria-label="Fechar Card Digital">&times;</button>
 
@@ -163,11 +222,52 @@
 
     <div class="edition-cover-theater" data-edition-cover-theater hidden role="dialog" aria-modal="true" aria-label="Capa da edição Alberto Miná">
       <button class="digital-card-close" type="button" data-edition-cover-close aria-label="Fechar capa da edição">&times;</button>
-      <img src="assets/edicao-alberto-mina/treino.jpg" alt="Capa da edição Alberto Miná" data-edition-cover-image>
+      <img src="assets/edicao-alberto-mina/arena.jpg" alt="Alberto Miná no octógono" data-edition-cover-image>
     </div>
 
 
     <script>
+      const fightDialog = document.querySelector("[data-fight-dialog]");
+      const fightPlayer = fightDialog.querySelector("[data-fight-player]");
+      const fightTitle = fightDialog.querySelector("[data-fight-title]");
+      document.querySelectorAll("[data-fight-video]").forEach((button) => {
+        button.addEventListener("click", () => {
+          fightTitle.textContent = button.querySelector("strong").textContent;
+          fightPlayer.src = `assets/edicao-alberto-mina/midias/Lutas%20Editadas/${encodeURIComponent(button.dataset.fightVideo)}`;
+          fightDialog.showModal();
+          fightPlayer.play().catch(() => {});
+        });
+      });
+      fightDialog.querySelector("[data-fight-close]").addEventListener("click", () => fightDialog.close());
+      fightDialog.addEventListener("close", () => {
+        fightPlayer.pause();
+        fightPlayer.removeAttribute("src");
+        fightPlayer.load();
+      });
+
+      const biographyLink = document.querySelector("[data-biography-open]");
+      const biographyDialog = document.querySelector("[data-biography-dialog]");
+      if (biographyLink && biographyDialog && typeof biographyDialog.showModal === "function") {
+        const pdf = biographyDialog.querySelector("[data-biography-pdf]");
+        const videoView = biographyDialog.querySelector("[data-biography-video-view]");
+        const video = biographyDialog.querySelector("[data-biography-video]");
+        const videoToggle = biographyDialog.querySelector("[data-biography-video-toggle]");
+        const showBiographyVideo = (show) => {
+          pdf.hidden = show;
+          videoView.hidden = !show;
+          videoToggle.setAttribute("aria-pressed", String(show));
+          videoToggle.textContent = show ? "Voltar à apresentação" : "Assistir ao vídeo do slide 12";
+          if (!show) video.pause();
+        };
+        biographyLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          biographyDialog.showModal();
+        });
+        videoToggle.addEventListener("click", () => showBiographyVideo(videoView.hidden));
+        biographyDialog.addEventListener("close", () => showBiographyVideo(false));
+        biographyDialog.querySelector("[data-biography-close]").addEventListener("click", () => biographyDialog.close());
+      }
+
       const openBiplanoPanel = (panel) => {
         panel.classList.add("is-open");
         panel.setAttribute("aria-hidden", "false");
@@ -235,7 +335,10 @@
 
         const storageKey = "memora:alberto-mina:wallpapers";
         const configuredStorageKey = "memora:alberto-mina:wallpapersConfigured";
-        const defaultWallpapers = [];
+        const defaultWallpapers = [
+          { name: "Alberto Miná — Biografia no UFC", src: "assets/edicao-alberto-mina/wallpapers/Alberto Mina_ Biografia no UFC.png" },
+          { name: "Alberto Miná — UFC", src: "assets/edicao-alberto-mina/wallpapers/Pôster Gritty de Alberto Mina no UFC.png" },
+        ];
 
         const readStoredWallpapers = () => {
           try {
@@ -243,14 +346,6 @@
             return Array.isArray(parsed) ? parsed.filter((item) => item?.src) : [];
           } catch (error) {
             return [];
-          }
-        };
-
-        const isWallpaperConfigured = () => {
-          try {
-            return window.localStorage.getItem(configuredStorageKey) === "true";
-          } catch (error) {
-            return false;
           }
         };
 
@@ -263,7 +358,9 @@
 
         const renderWallpapers = () => {
           const stored = readStoredWallpapers();
-          const wallpapers = stored.length || isWallpaperConfigured() ? stored : defaultWallpapers;
+          const wallpapers = [...defaultWallpapers, ...stored.filter((wallpaper) =>
+            !defaultWallpapers.some((item) => item.src === wallpaper.src)
+          )];
           gallery.innerHTML = wallpapers.map((wallpaper) => {
             const name = escapeHtml(wallpaper.name || "Wallpaper");
             const src = escapeHtml(wallpaper.src);
@@ -294,7 +391,8 @@
           front: "memora:alberto-mina:cardFront",
           back: "memora:alberto-mina:cardBack",
         };
-        const frontFallback = "assets/edicao-alberto-mina/tokens/MC7.png";
+        const frontFallback = "assets/edicao-alberto-mina/wallpapers/Alberto Mina_ Biografia no UFC.png";
+        const backImageFallback = "assets/edicao-alberto-mina/wallpapers/Pôster Gritty de Alberto Mina no UFC.png";
         const frontImage = theater.querySelector("[data-digital-card-front]");
         const backImage = theater.querySelector("[data-digital-card-back]");
         const backFallback = theater.querySelector("[data-digital-card-back-fallback]");
@@ -302,6 +400,19 @@
         const stage = theater.querySelector("[data-digital-card-stage]");
         const closeButton = theater.querySelector("[data-digital-card-close]");
         let previousBodyOverflow = "";
+
+        frontImage?.addEventListener("error", () => {
+          if (frontImage.dataset.fallbackApplied !== "true") {
+            frontImage.dataset.fallbackApplied = "true";
+            frontImage.src = frontFallback;
+          }
+        });
+        backImage?.addEventListener("error", () => {
+          if (backImage.dataset.fallbackApplied !== "true") {
+            backImage.dataset.fallbackApplied = "true";
+            backImage.src = backImageFallback;
+          }
+        });
 
         const readStoredCardImage = (storageKey) => {
           try {
@@ -315,13 +426,15 @@
           const storedFront = readStoredCardImage(storageKeys.front);
           const storedBack = readStoredCardImage(storageKeys.back);
 
+          if (frontImage) delete frontImage.dataset.fallbackApplied;
+          if (backImage) delete backImage.dataset.fallbackApplied;
+
           if (frontImage) frontImage.src = storedFront || frontFallback;
 
           if (backImage && backFallback) {
-            backImage.hidden = !storedBack;
-            backFallback.hidden = Boolean(storedBack);
-            if (storedBack) backImage.src = storedBack;
-            else backImage.removeAttribute("src");
+            backImage.hidden = false;
+            backFallback.hidden = true;
+            backImage.src = storedBack || backImageFallback;
           }
         };
 
@@ -373,7 +486,7 @@
 
         const storageKey = "memora:alberto-mina:editionCover";
         const configuredStorageKey = "memora:alberto-mina:editionCoverConfigured";
-        const fallbackCover = "assets/edicao-alberto-mina/treino.jpg";
+        const fallbackCover = "assets/edicao-alberto-mina/arena.jpg";
         const coverImage = theater.querySelector("[data-edition-cover-image]");
         const openButtons = Array.from(document.querySelectorAll("[data-edition-cover-open]"));
         const closeButton = theater.querySelector("[data-edition-cover-close]");
@@ -466,12 +579,14 @@
     <script src="assets/memora-id.js"></script>
     <script src="assets/memora-capsule-seed.js"></script>
     <script src="assets/memora-capsule.js"></script>
-    
+
     <script src="assets/memora-difusora.js"></script>
     <script src="assets/memora-theme.js"></script>
     <script src="assets/snap-scroll.js"></script>
       <script src="assets/memora-collectors.js"></script>
       <script src="assets/memora-product-catalog.js"></script>
     <script src="assets/edition-coaster-sync.js"></script>
+    <script src="assets/vaquinha.js"></script>
+  <script src="../memora-ecosystem.js"></script>
   </body>
 </html>

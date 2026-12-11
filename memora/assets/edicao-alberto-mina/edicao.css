@@ -1,7 +1,66 @@
 .biplano-page.alberto-page { background: linear-gradient(180deg, rgba(9,9,10,.76), rgba(13,12,13,.96) 65%), url("arena.jpg") center top / cover fixed no-repeat; }
 html[data-manager-theme="light"] .biplano-page.alberto-page { background: linear-gradient(180deg, rgba(255,248,244,.89), rgba(255,248,244,.97)), url("arena.jpg") center top / cover fixed no-repeat; }
 .alberto-page .alberto-hero-photo { width: min(90%, 460px); max-height: 430px; object-fit: cover; border-radius: 8px; }
-.alberto-page .alberto-title-wrap h1 { margin: 0 0 16px; font-family: "Brush King", Manrope, sans-serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 400; letter-spacing: 0; line-height: 1; text-transform: uppercase; }
+.alberto-page .alberto-title-wrap h1 { max-width: 100%; margin: 0 0 20px; font-family: "Brush King", Manrope, sans-serif; font-size: clamp(1.6rem, 2.4vw, 2.4rem); font-weight: 400; letter-spacing: 0; line-height: 1.15; text-wrap: balance; text-transform: uppercase; }
 .alberto-page .biplano-menu-content > img { max-width: 100%; border-radius: 8px; margin-top: 18px; }
+.alberto-biography-story { line-height: 1.7; }
+.alberto-biography-story h4 { margin: 30px 0 12px; font-size: 1.1rem; line-height: 1.3; }
+.alberto-biography-story p { margin: 0 0 16px; }
+.alberto-biography-story .alberto-biography-note { font-size: .8rem; opacity: .7; }
+.alberto-biography-topic { border-top: 1px solid rgba(128, 128, 128, .3); }
+.alberto-biography-topic:last-child { border-bottom: 1px solid rgba(128, 128, 128, .3); }
+.alberto-biography-topic summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: .95rem; font-weight: 800; line-height: 1.4; cursor: pointer; list-style: none; }
+.alberto-biography-topic summary::-webkit-details-marker { display: none; }
+.alberto-biography-topic summary::after { content: "+"; flex: none; color: #e98628; font-size: 1.3rem; line-height: 1; }
+.alberto-biography-topic[open] summary::after { content: "−"; }
+.alberto-biography-topic-content { padding: 0 0 12px; }
+.alberto-biography-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; gap: 10px; margin: 18px 0; }
+.alberto-biography-images img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.alberto-page .digital-card-stage { width: min(76vw, 390px, calc(56.25svh - 84.375px)); aspect-ratio: 9 / 16; }
+.alberto-page .digital-card-face { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.alberto-page .digital-card-face img { min-width: 0; min-height: 0; object-fit: contain; background: #000; }
+.alberto-page .digital-card-face::before { display: none; }
+.alberto-media-list { display: grid; gap: 8px; }
+.alberto-media-list button { width: 100%; padding: 13px 16px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px; background: rgba(255, 255, 255, .06); color: inherit; font: inherit; line-height: 1.45; text-align: left; cursor: pointer; }
+.alberto-media-list button strong, .alberto-media-list button small { display: block; }
+.alberto-media-list button strong { font-size: .95rem; font-weight: 800; }
+.alberto-media-list button strong span { color: #e98628; font-size: .8em; }
+.alberto-media-list button small { margin-top: 4px; font-size: .78rem; opacity: .7; }
+.alberto-media-list button:hover, .alberto-media-list button:focus-visible { border-color: #e98628; }
+html[data-manager-theme="light"] .alberto-page .alberto-media-list button { border-color: rgba(42, 55, 89, .25); background: rgba(255, 255, 255, .65); }
+.alberto-fight-dialog { width: min(1000px, 94vw); max-width: none; max-height: 90vh; padding: 18px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 16px; background: #171722; color: #fff; }
+.alberto-fight-dialog[open] { display: flex; flex-direction: column; gap: 14px; }
+.alberto-fight-dialog::backdrop { background: rgba(0, 0, 0, .8); }
+.alberto-fight-dialog video { display: block; width: 100%; max-height: calc(90vh - 100px); background: #000; }
 .alberto-page .alberto-collector-avatars { display: grid; grid-template-columns: repeat(5, minmax(0, 68px)); width: min(100%, 380px); gap: 10px; }
 .alberto-page .alberto-collector-avatar { display: block; width: 100%; aspect-ratio: 1; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); background: url("colecionadores-demo.png") var(--avatar-x) var(--avatar-y) / 400% 400% no-repeat; }
+.alberto-biography {
+  width: min(1100px, 94vw);
+  height: min(900px, 90vh);
+  max-width: none;
+  max-height: none;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: #171722;
+  color: #fff;
+}
+
+.alberto-biography[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alberto-biography::backdrop { background: rgba(0, 0, 0, 0.8); }
+.alberto-biography-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.alberto-biography-header h2 { margin: 0; font-size: 1.1rem; }
+.alberto-biography-header button { border: 0; background: transparent; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; }
+.alberto-biography-document { flex: 1; width: 100%; min-height: 0; background: #262630; }
+.alberto-biography-document p { padding: 16px; }
+.alberto-biography-video { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: #09090d; }
+.alberto-biography-video[hidden], .alberto-biography-document[hidden] { display: none; }
+.alberto-biography-video video { max-width: 100%; max-height: 100%; }
+.alberto-biography-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px; }
+.alberto-biography-links a, .alberto-biography-links button { color: #a8ecea; font: inherit; }
+.alberto-biography-links button { padding: 7px 12px; border: 1px solid rgba(168, 236, 234, 0.45); border-radius: 999px; background: transparent; cursor: pointer; }

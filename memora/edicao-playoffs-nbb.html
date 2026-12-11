@@ -17,21 +17,32 @@
       <link rel="stylesheet" href="assets/coaster-products.css">
       <link rel="stylesheet" href="assets/memora-capsule-shared.css">
       <link rel="stylesheet" href="assets/memora-difusora-compact.css">
+  <link rel="stylesheet" href="../memora-ecosystem.css">
+    <link rel="stylesheet" href="assets/memora-unified-header.css">
   </head>
-  <body class="biplano-page stage-page playoffs-nbb-page edition-modern-page" data-edition-id="playoffs-nbb" data-edition-name="Playoffs NBB - Unifacisa x Corinthians" data-capsule-unified>
-    <header class="site-header memora-id-header" aria-label="Navega&ccedil;&atilde;o da edi&ccedil;&atilde;o">
-      <a class="brand" href="index.html#top" aria-label="Memora"><img src="assets/home/pdf-img-000.png" alt="Memora"></a>
-      <label class="manager-theme-switch">
-        <input type="checkbox" role="switch" data-manager-theme-toggle aria-label="Ativar tema claro">
-        <span class="manager-theme-track" aria-hidden="true"><span class="manager-theme-thumb"></span></span>
-        <span class="manager-theme-text">Tema claro</span>
-      </label>
-      <nav class="nav-links" aria-label="Recursos da edi&ccedil;&atilde;o">
+  <body class="biplano-page stage-page playoffs-nbb-page edition-modern-page ecosystem-page memora-inner-page" data-edition-id="playoffs-nbb" data-edition-name="Playoffs NBB - Unifacisa x Corinthians" data-capsule-unified>
+    <header class="site-header ecosystem-header memora-unified-header" data-ecosystem-header aria-label="Navegação principal">
+  <div class="ecosystem-header__inner">
+    <a class="brand ecosystem-brand" href="index.html#top" aria-label="Memora"><img src="assets/home/pdf-img-000.png" alt="Memora"></a>
+    <nav class="nav-links ecosystem-primary-nav" aria-label="Recursos da edi&ccedil;&atilde;o">
         <a href="#token">Token</a><a href="#capsula">C&aacute;psula</a><a href="#arte">Arte</a>
         <a href="#comunidade">Comunidade</a><a href="#pagamentos">Pagamentos</a><a href="#coaster">Coaster</a><a href="#difusora">Difusora</a>
       </nav>
-      <div class="header-actions"><a class="header-cta" href="index.html#edicoes">Edi&ccedil;&otilde;es</a><button class="header-cta login-cta" type="button" data-memora-login>Perfil</button></div>
-    </header>
+    <div class="memora-header-controls"><label class="manager-theme-switch">
+        <input type="checkbox" role="switch" data-manager-theme-toggle aria-label="Ativar tema claro">
+        <span class="manager-theme-track" aria-hidden="true"><span class="manager-theme-thumb"></span></span>
+        <span class="manager-theme-text">Tema claro</span>
+      </label><div class="header-actions ecosystem-actions"><a class="header-cta" href="index.html#edicoes">Edi&ccedil;&otilde;es</a><button class="header-cta login-cta" type="button" data-memora-login>Perfil</button></div>
+      <button class="ecosystem-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="memora-mobile-menu" data-ecosystem-menu-toggle><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="ecosystem-mobile-menu" id="memora-mobile-menu" data-ecosystem-mobile-menu hidden>
+    <nav aria-label="Navegação móvel">
+        <a href="#token">Token</a><a href="#capsula">C&aacute;psula</a><a href="#arte">Arte</a>
+        <a href="#comunidade">Comunidade</a><a href="#pagamentos">Pagamentos</a><a href="#coaster">Coaster</a><a href="#difusora">Difusora</a>
+      <a class="header-cta" href="index.html#edicoes">Edi&ccedil;&otilde;es</a><button class="header-cta login-cta" type="button" data-memora-login>Perfil</button></nav>
+  </div>
+</header>
 
     <main>
       <section class="biplano-hero playoffs-nbb-hero" aria-labelledby="edition-title">
@@ -44,7 +55,7 @@
             </h1>
             <p class="playoffs-nbb-event-info">21/05/2026 - 19:00 - Gin&aacute;sio Wlamir Marques</p>
             <p>Uma experi&ecirc;ncia Memora Stage criada para eternizar o confronto entre Unifacisa e Corinthians nos Playoffs do NBB, conectando o token f&iacute;sico a informa&ccedil;&otilde;es do evento, conte&uacute;dos exclusivos, registros da partida e &agrave; comunidade de torcedores.</p>
-            <div class="biplano-hero-meta" aria-label="Metadados da edi&ccedil;&atilde;o"><span>Playoffs NBB</span><span>Basquete</span><span>Unifacisa x Corinthians</span><span>Memora Stage</span></div>
+
             <div class="playoffs-nbb-score" aria-label="Resultado da partida">
               <span class="playoffs-nbb-score-status">Jogo finalizado</span>
               <div class="playoffs-nbb-score-teams">
@@ -53,7 +64,7 @@
                 <div class="playoffs-nbb-team"><img src="assets/edicao-playoffs-nbb/logo/Blogo2.png" alt="Logo do Corinthians"><span>Corinthians</span></div>
               </div>
             </div>
-            <div class="biplano-hero-actions"><a href="#token">Abrir token</a></div>
+            <div class="biplano-hero-actions"><a href="#token">Biografia</a></div>
             <section class="playoffs-nbb-difusora" id="difusora" aria-labelledby="difusora-title" data-edition-id="playoffs-nbb" data-edition-name="Playoffs NBB - Unifacisa x Corinthians">
               <div class="playoffs-nbb-difusora-layout">
               <h2 class="playoffs-nbb-difusora-title" id="difusora-title">Difusora <span aria-hidden="true">-</span></h2>
@@ -83,6 +94,14 @@
             <span class="resource-number">02</span><h3>C&aacute;psula do Tempo</h3>
             <div class="toninho-timeline-mock" data-timeline-scroll aria-label="Linha do tempo de acontecimentos"></div>
             <div class="biplano-actions">
+                  <div class="biplano-expandable">
+                    <button class="biplano-menu-toggle" type="button" id="capsula-midias-toggle" aria-expanded="false" aria-controls="capsula-midias-panel">
+                      <span>M&iacute;dias</span><span class="biplano-menu-arrow" aria-hidden="true"></span>
+                    </button>
+                    <div class="biplano-menu-panel" id="capsula-midias-panel" role="region" aria-labelledby="capsula-midias-toggle" hidden>
+                      <div class="biplano-menu-content"><p>As m&iacute;dias desta edi&ccedil;&atilde;o estar&atilde;o dispon&iacute;veis em breve.</p></div>
+                    </div>
+                  </div>
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="gallery-toggle" aria-expanded="false" aria-controls="gallery-panel"><span>Galeria do evento</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="gallery-panel" role="region" aria-labelledby="gallery-toggle" hidden><div class="biplano-menu-content"><p>Fotos oficiais ser&atilde;o liberadas ap&oacute;s a curadoria.</p></div></div></div>
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="capsule-highlights-toggle" aria-expanded="false" aria-controls="capsule-highlights-panel"><span>Melhores momentos</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="capsule-highlights-panel" role="region" aria-labelledby="capsule-highlights-toggle" hidden><div class="biplano-menu-content"><p>Links de v&iacute;deo, lances decisivos e resultado final aparecer&atilde;o aqui.</p></div></div></div>
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="backstage-toggle" aria-expanded="false" aria-controls="backstage-panel"><span>Bastidores e entrevistas</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="backstage-panel" role="region" aria-labelledby="backstage-toggle" hidden><div class="biplano-menu-content"><p>Aquecimento, entrevistas e registros da torcida ser&atilde;o publicados pelo Manager.</p></div></div></div>
@@ -112,6 +131,7 @@
             <span class="resource-number">05</span><h3>Pagamentos</h3>
             <div class="stage-credit-summary" data-stage-payments><div><span>Saldo dispon&iacute;vel</span><strong>R$ 48,00</strong></div><div><span>Total adicionado</span><strong>R$ 80,00</strong></div><div><span>Total utilizado</span><strong>R$ 32,00</strong></div></div>
             <div class="biplano-actions">
+              <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="pagamentos-vaquinha-toggle" aria-expanded="true" aria-controls="pagamentos-vaquinha-panel"><span>Vaquinha beneficente</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel is-open" id="pagamentos-vaquinha-panel" role="region" aria-labelledby="pagamentos-vaquinha-toggle" aria-hidden="false" style="max-height: none"><div class="biplano-menu-content alberto-campaign"><p>Vaquinha em prol da comunidade do Tambor em Campina Grande para aquisição de kimonos para projeto social em parceria com a Academia Fialho.</p><div class="alberto-campaign-values"><span>Arrecadado até aqui <strong>R$ 4.450</strong></span><span>Meta <strong>R$ 10.000</strong></span></div><div class="alberto-campaign-progress" role="progressbar" aria-label="Progresso da vaquinha" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="4450" aria-valuetext="R$ 4.450 de R$ 10.000"><span></span></div><p class="alberto-campaign-percentage">44,5% da meta</p><button class="digital-card-button" type="button" data-campaign-info-open>Seja um colaborador</button><p class="alberto-campaign-message" data-campaign-info hidden>As informações para colaborar serão disponibilizadas em breve.</p></div></div></div>
               <button class="digital-card-button" type="button" data-add-credits>Adicionar cr&eacute;ditos</button>
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="history-toggle" aria-expanded="false" aria-controls="history-panel"><span>Hist&oacute;rico de consumo</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="history-panel" role="region" aria-labelledby="history-toggle" hidden><div class="biplano-menu-content"><p>Prot&oacute;tipo: R$ 18,00 na lanchonete e R$ 14,00 na loja oficial.</p></div></div></div>
               <div class="biplano-expandable"><button class="biplano-menu-toggle" type="button" id="points-toggle" aria-expanded="false" aria-controls="points-panel"><span>Pontos de consumo</span><span class="biplano-menu-arrow" aria-hidden="true"></span></button><div class="biplano-menu-panel" id="points-panel" role="region" aria-labelledby="points-toggle" hidden><div class="biplano-menu-content"><p>Bares, lanchonetes, lojas e pontos credenciados ser&atilde;o atualizados pelo realizador.</p></div></div></div>
@@ -168,5 +188,7 @@
     <script src="assets/edition-coaster-sync.js"></script>
     <script src="assets/snap-scroll.js"></script>
       <script src="assets/memora-collectors.js"></script>
+    <script src="assets/vaquinha.js"></script>
+  <script src="../memora-ecosystem.js"></script>
   </body>
 </html>

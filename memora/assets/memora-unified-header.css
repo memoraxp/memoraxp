@@ -1,0 +1,50 @@
+/* The edition and manager headers share the home layout with a neutral glass surface. */
+.memora-inner-page {
+  --ecosystem-accent: #d99a00;
+  --header-bg: rgba(12, 12, 14, .35);
+  --header-bg-scrolled: rgba(12, 12, 14, .45);
+  --header-mobile-bg: rgba(20, 20, 22, .96);
+}
+html[data-manager-theme="light"] .memora-inner-page {
+  --header-bg: rgba(255, 255, 255, .35);
+  --header-bg-scrolled: rgba(255, 255, 255, .5);
+  --header-mobile-bg: rgba(250, 250, 250, .97);
+  --header-text: #202026;
+  --header-text-muted: #35353b;
+  --header-hover: #000;
+  --header-border: rgba(0, 0, 0, .13);
+  --header-control-border: rgba(0, 0, 0, .2);
+  --header-control-bg: rgba(255, 255, 255, .2);
+  --header-hover-bg: rgba(0, 0, 0, .07);
+}
+.memora-inner-page .site-header.memora-unified-header,
+html.has-nav-scrolled .memora-inner-page .site-header.memora-unified-header,
+html[data-manager-theme="light"] .memora-inner-page .site-header.memora-unified-header,
+html[data-manager-theme="light"].has-nav-scrolled .memora-inner-page .site-header.memora-unified-header {
+  position: sticky;
+  top: 0;
+  height: var(--header-height);
+  padding: 0;
+  background: var(--header-bg) !important;
+  border-bottom: 1px solid transparent;
+  color: var(--header-text);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+html.has-nav-scrolled .memora-inner-page .site-header.memora-unified-header { background: var(--header-bg-scrolled) !important; }
+.memora-inner-page .memora-header-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.memora-inner-page .memora-unified-header .manager-theme-switch { position: static; display: inline-flex; flex: none; align-items: center; gap: 8px; margin: 0; color: var(--header-text); white-space: nowrap; }
+.memora-inner-page .memora-unified-header .manager-theme-text { font-size: .72rem; }
+.memora-inner-page .memora-unified-header .ecosystem-primary-nav a { color: var(--header-text-muted); }
+.memora-inner-page .memora-unified-header .ecosystem-mobile-menu { backdrop-filter: blur(18px); }
+.memora-inner-page .memora-unified-header .ecosystem-mobile-menu nav > a,
+.memora-inner-page .memora-unified-header .ecosystem-mobile-menu nav > button { color: var(--header-text-muted); }
+@media (max-width: 1400px) {
+  .memora-inner-page .memora-unified-header .ecosystem-primary-nav,
+  .memora-inner-page .memora-unified-header .ecosystem-actions { display: none; }
+  .memora-inner-page .ecosystem-header__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .memora-inner-page .memora-unified-header .ecosystem-menu-toggle { display: block; }
+}
+@media (max-width: 560px) {
+  .memora-inner-page .memora-unified-header .manager-theme-text { display: none; }
+  .memora-inner-page .memora-header-controls { gap: 10px; }
+}

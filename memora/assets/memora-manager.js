@@ -71,7 +71,7 @@
       },
       sold: 42,
       activeTokens: 31,
-      unitPrice: 35,
+      unitPrice: 50,
       tokenCode: "AURA",
       tokenTotal: 100,
       qrReads: 621,
@@ -114,7 +114,7 @@
       },
       sold: 57,
       activeTokens: 36,
-      unitPrice: 35,
+      unitPrice: 50,
       tokenCode: "ADAB",
       tokenTotal: 100,
       qrReads: 304,
@@ -158,7 +158,7 @@
       },
       sold: 68,
       activeTokens: 24,
-      unitPrice: 35,
+      unitPrice: 50,
       tokenCode: "FKOS",
       tokenTotal: 100,
       qrReads: 774,
@@ -201,7 +201,7 @@
       },
       sold: 67,
       activeTokens: 0,
-      unitPrice: 35,
+      unitPrice: 50,
       tokenCode: "TBRB",
       tokenTotal: 100,
       qrReads: 412,
@@ -233,7 +233,7 @@
       managerPage: "manager-black-phoenix.html", publicPage: "edicao-black-phoenix.html",
       titleLogo: "assets/edicao-black-phoenix/logo/Logotipo Black Phoenix Angular.png",
       manager: { name: "Black Phoenix", type: "Manager da banda", contact: [], avatar: "assets/edicao-black-phoenix/tokens/MC6.png", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
-      sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "BLPH", tokenTotal: 100, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 100, campaign: "A definir",
+      sold: 0, activeTokens: 0, unitPrice: 50, tokenCode: "BLPH", tokenTotal: 100, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 100, campaign: "A definir",
       collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
     },
     {
@@ -251,7 +251,7 @@
       wallpapers: [], digitalCard: { front: "assets/edicao-vito-quintans/tokens/MC8.png" },
       managerPage: "manager-vito-quintans.html", publicPage: "edicao-vito-quintans.html",
       manager: { name: "Vito Quintans", type: "Artista e realizador", contact: [], avatar: "assets/edicao-vito-quintans/imagens/retrato.jpg", stats: { Edições: 1, "Vendas totais": 0, "Tokens ativos": 0, Comunidade: 0 } },
-      sold: 0, activeTokens: 0, unitPrice: 0, tokenCode: "", tokenTotal: 0, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 0, campaign: "A definir",
+      sold: 0, activeTokens: 0, unitPrice: 50, tokenCode: "", tokenTotal: 0, qrReads: 0, checkins: 0, revenue: "R$ 0,00", emergency: 0, stock: 0, campaign: "A definir",
       collectors: [], links: ["Página da edição"], logs: [], points: [], memories: []
     },
     {
@@ -268,7 +268,7 @@
       titleLogo: "assets/edicao-playoffs-nbb/logo/logounifacisa.png",
       titleLogoAlt: "Unifacisa",
       manager: { name: "Unifacisa", type: "Realizador da edi??o Playoffs NBB", contact: ["Memora Stage", "Opera??o do evento", "facisa@memora.app"], avatar: "assets/edicao-playoffs-nbb/tokens/m5.png", stats: { "Edi??es": 1, "Tokens totais": 300, "Tokens ativados": 225, Comunidade: 225 } },
-      sold: 225, activeTokens: 225, unitPrice: 40, tokenCode: "NBB", tokenTotal: 300,
+      sold: 225, activeTokens: 225, unitPrice: 50, tokenCode: "NBB", tokenTotal: 300,
       qrReads: 744, checkins: 318, revenue: "R$ 18.600,00", emergency: 19, stock: 75,
       campaign: "Cr?ditos do evento em modo de prot?tipo",
       collectors: [
@@ -438,9 +438,13 @@
 
     const managerTitle = document.querySelector("#manager-title");
     if (managerTitle) {
-      managerTitle.innerHTML = !isScopedManagerPage() && edition.titleLogo
-        ? `<img class="manager-title-logo" src="${escapeHtml(edition.titleLogo)}" alt="${escapeHtml(edition.name)}">`
-        : escapeHtml(managerName);
+      if (edition.id === "playoffs-nbb") {
+        managerTitle.innerHTML = 'Playoffs NBB <span class="manager-title-subtitle">Unifacisa x Corinthians</span>';
+      } else if (edition.titleLogo) {
+        managerTitle.innerHTML = `<img class="manager-title-logo" src="${escapeHtml(edition.titleLogo)}" alt="${escapeHtml(edition.name)}">`;
+      } else {
+        managerTitle.textContent = edition.name.replace(/^Edição\s+/i, "");
+      }
     }
 
     const heroEyebrow = document.querySelector(".manager-hero-copy .eyebrow");
@@ -1254,31 +1258,12 @@
             return `<article class="manager-sales-point-card"><strong>${escapeHtml(point.name)}</strong><dl><div><dt>Disponibilizados</dt><dd>${point.allocated} tokens</dd></div><div><dt>Vendidos</dt><dd>${point.sold == null ? "Não informado" : `${point.sold} tokens`}</dd></div><div><dt>Disponiveis</dt><dd>${available == null ? "Não informado" : `${available} tokens`}</dd></div><div><dt>Receita gerada</dt><dd>${pointRevenue}</dd></div></dl></article>`;
           }).join("") : `<p class="manager-sales-empty">Nenhum ponto de venda cadastrado para esta edição.</p>`}</div>
         </section>` : edition.points.map((point) => `<article class="manager-payment-card"><strong>${escapeHtml(point)}</strong><span>Ponto de venda</span><p>Contato e endereco mockados para controle logistico.</p></article>`).join("")}
-        ${true ? `<article class="manager-payment-card manager-campaign-card"><div><strong>Vaquinha online</strong><p data-campaign-status>Campanha não iniciada.</p></div><button class="memora-id-action-button" type="button" data-campaign-activate>Ativar vaquinha online</button></article>` : `<article class="manager-payment-card"><strong>Vaquinha / campanha online</strong><span>${escapeHtml(edition.campaign)}</span><p>Area exibida para modulos Stage e Artist quando houver campanha.</p></article>`}
+        <article class="manager-payment-card manager-campaign-card"><div class="manager-campaign-details"><strong>Vaquinha beneficente</strong><p>Vaquinha em prol da comunidade do Tambor em Campina Grande para aquisição de kimonos para projeto social em parceria com a Academia Fialho.</p><div class="alberto-campaign-values"><span>Arrecadado até aqui <strong>R$ 4.450</strong></span><span>Meta <strong>R$ 10.000</strong></span></div><div class="alberto-campaign-progress" role="progressbar" aria-label="Progresso da vaquinha" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="4450" aria-valuetext="R$ 4.450 de R$ 10.000"><span></span></div><p class="alberto-campaign-percentage">44,5% da meta</p><button class="memora-id-action-button" type="button" data-campaign-info-open>Seja um colaborador</button><p class="alberto-campaign-message" data-campaign-info hidden>As informações para colaborar serão disponibilizadas em breve.</p></div></article>
       </div>
     `;
-    const campaignButton = document.querySelector("[data-campaign-activate]");
-    if (campaignButton) {
-      const status = document.querySelector("[data-campaign-status]");
-      const key = `memora:${edition.id}:campaign-active`;
-      try {
-        if (window.localStorage.getItem(key) === "true") {
-          status.textContent = "Campanha ativa neste navegador.";
-          campaignButton.disabled = true;
-          campaignButton.textContent = "Vaquinha ativada";
-        }
-      } catch (error) { /* The campaign remains available for this session. */ }
-      campaignButton.addEventListener("click", () => {
-        try {
-          window.localStorage.setItem(key, "true");
-          status.textContent = "Campanha ativa neste navegador.";
-          campaignButton.disabled = true;
-          campaignButton.textContent = "Vaquinha ativada";
-        } catch (error) {
-          status.textContent = "Não foi possível salvar a ativação neste navegador.";
-        }
-      });
-    }
+    document.querySelector('[data-section="pagamentos"] [data-campaign-info-open]')?.addEventListener("click", (event) => {
+      event.currentTarget.parentElement.querySelector("[data-campaign-info]").hidden = false;
+    });
   };
 
   const renderCapsule = (edition) => {
@@ -1492,6 +1477,29 @@
     bindAccordions();
     bindControls();
     setActiveEdition(initialEditionIndex, { scroll: false });
+    const coasterPanel = document.querySelector('[data-section="coaster"]');
+    if (coasterPanel) {
+      const addDemoRemoveButtons = () => {
+        coasterPanel.querySelectorAll('.manager-shop-product').forEach((card) => {
+          if (card.querySelector('[data-demo-remove-product]')) return;
+          const button = document.createElement('button');
+          const name = card.querySelector('strong')?.textContent.trim() || 'produto';
+          button.type = 'button';
+          button.className = 'manager-shop-remove';
+          button.dataset.demoRemoveProduct = '';
+          button.setAttribute('aria-label', `Retirar ${name} (demonstração)`);
+          button.title = 'Retirar produto (demonstração)';
+          button.textContent = '×';
+          card.append(button);
+        });
+      };
+      coasterPanel.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-demo-remove-product]');
+        if (button) button.closest('.manager-shop-product')?.remove();
+      });
+      new MutationObserver(addDemoRemoveButtons).observe(coasterPanel, { childList: true, subtree: true });
+      addDemoRemoveButtons();
+    }
     requestAnimationFrame(() => {
       centerActiveCell("auto");
       openManagerPanelLink(window.location.hash, { instant: true });

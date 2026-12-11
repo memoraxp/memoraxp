@@ -8,8 +8,7 @@
   window.MemoraCapsuleSeed = { editionId, launch };
   try {
     if (localStorage.getItem(versionKey) !== "done") {
-      localStorage.setItem(storageKey, JSON.stringify([launch]));
-      if (editionId === "playoffs-nbb") localStorage.removeItem("memora:playoffs-nbb:timeline");
+      if (localStorage.getItem(storageKey) === null) localStorage.setItem(storageKey, JSON.stringify([launch]));
       localStorage.setItem(versionKey, "done");
     }
   } catch { /* The seed remains available for read-only display. */ }

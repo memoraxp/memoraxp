@@ -2404,12 +2404,15 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   grid-area: actions;
   display: flex;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 560px;
   gap: 10px;
   margin-top: 2px;
 }
 
 .toninho-hero-actions a {
   display: inline-flex;
+  flex: 1 1 auto;
   min-height: 42px;
   align-items: center;
   justify-content: center;
@@ -2514,6 +2517,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   }
 
   .toninho-page .biplano-album-copy {
+    width: 100%;
     max-width: 380px;
     text-align: center;
   }
@@ -2521,6 +2525,10 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   .toninho-hero-meta,
   .toninho-hero-actions {
     justify-content: center;
+  }
+
+  .toninho-hero-actions {
+    max-width: 380px;
   }
 
   .toninho-hero-visual {
@@ -2627,12 +2635,15 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   grid-area: actions;
   display: flex;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 560px;
   gap: 10px;
   margin-top: 2px;
 }
 
 .edition-modern-page .edition-hero-actions a {
   display: inline-flex;
+  flex: 1 1 auto;
   min-height: 42px;
   align-items: center;
   justify-content: center;
@@ -2743,6 +2754,7 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   }
 
   .edition-modern-page .biplano-album-copy {
+    width: 100%;
     max-width: 380px;
     text-align: center;
   }
@@ -2750,6 +2762,10 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   .edition-modern-page .edition-hero-meta,
   .edition-modern-page .edition-hero-actions {
     justify-content: center;
+  }
+
+  .edition-modern-page .edition-hero-actions {
+    max-width: 380px;
   }
 
   .edition-modern-page .edition-hero-visual {
@@ -3329,10 +3345,20 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   background: rgba(12, 10, 18, 0.92);
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
   backface-visibility: hidden;
+  -webkit-mask-image: linear-gradient(#000, #000), url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="58" height="20" viewBox="0 0 58 20"%3E%3Crect width="58" height="20" rx="10" fill="%23000"/%3E%3C/svg%3E');
+  -webkit-mask-size: 100% 100%, 58px 20px;
+  -webkit-mask-position: center, center 14px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="58" height="20" viewBox="0 0 58 20"%3E%3Crect width="58" height="20" rx="10" fill="%23000"/%3E%3C/svg%3E');
+  mask-size: 100% 100%, 58px 20px;
+  mask-position: center, center 14px;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
 }
 
 .digital-card-face::before {
-  content: "";
+  content: none;
   position: absolute;
   top: 14px;
   left: 50%;
@@ -3353,6 +3379,14 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
   height: 100%;
   object-fit: cover;
 }
+
+.alberto-campaign-values { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.alberto-campaign-values span { display: grid; gap: 4px; font-size: .78rem; opacity: .9; }
+.alberto-campaign-values strong { color: #e98628; font-size: 1.15rem; }
+.alberto-campaign-progress { height: 10px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: rgba(128, 128, 128, .25); }
+.alberto-campaign-progress span { display: block; width: 44.5%; height: 100%; border-radius: inherit; background: #e98628; }
+.alberto-campaign-percentage { margin: 7px 0 18px; font-size: .78rem; opacity: .75; }
+.alberto-campaign-message { margin-top: 12px; font-size: .85rem; }
 
 .digital-card-back-fallback {
   display: grid;
@@ -4190,7 +4224,8 @@ html[data-manager-theme="light"] .biplano-page.black-phoenix-page {
 
   .toninho-hero-actions,
   .edition-modern-page .edition-hero-actions {
-    width: min(100%, 420px);
+    width: 100%;
+    max-width: 520px;
   }
 
   .toninho-hero-actions a,
@@ -6497,6 +6532,20 @@ html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-hero .biplano-
 html[data-manager-theme="light"] .playoffs-nbb-page .memora-id-header .nav-links a { color: var(--edition-text-strong); }
 html[data-manager-theme="light"] .playoffs-nbb-page .memora-id-header .manager-theme-text { color: var(--edition-text-muted); }
 html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-token .toninho-hero-kicker { color: rgba(42, 55, 89, 0.48); }
+
+/* Número da peça em destaque sobre a imagem da edição. */
+.biplano-page .toninho-hero-kicker,
+.biplano-page.edition-modern-page .edition-hero-kicker,
+.playoffs-nbb-page .playoffs-nbb-token .toninho-hero-kicker {
+  z-index: 2;
+  color: #e98628;
+}
+
+html[data-manager-theme="light"] .biplano-page .toninho-hero-kicker,
+html[data-manager-theme="light"] .biplano-page .edition-hero-kicker,
+html[data-manager-theme="light"] .playoffs-nbb-page .playoffs-nbb-token .toninho-hero-kicker {
+  color: #b9570e;
+}
 
 /* Playoffs NBB: interactive media, statistics and accessible lightbox. */
 .playoffs-nbb-page {

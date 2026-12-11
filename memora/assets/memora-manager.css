@@ -2680,6 +2680,9 @@ html[data-manager-theme="light"] .memora-manager-page:is([data-manager-edition="
 html[data-manager-theme="light"] .memora-manager-page:is([data-manager-edition="alberto-mina"],[data-manager-edition="vito-quintans"],[data-manager-edition="aura"],[data-manager-edition="black-phoenix"],[data-manager-edition="distance"],[data-manager-edition="fourkaos"],[data-manager-edition="playoffs-nbb"],[data-manager-edition="toninho-borbo-biplano"]) [data-section="pagamentos"] .manager-payment-card > span { color: #147755; }
 .memora-manager-page:is([data-manager-edition="alberto-mina"],[data-manager-edition="vito-quintans"],[data-manager-edition="aura"],[data-manager-edition="black-phoenix"],[data-manager-edition="distance"],[data-manager-edition="fourkaos"],[data-manager-edition="playoffs-nbb"],[data-manager-edition="toninho-borbo-biplano"]) .manager-campaign-card { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; }
 .memora-manager-page:is([data-manager-edition="alberto-mina"],[data-manager-edition="vito-quintans"],[data-manager-edition="aura"],[data-manager-edition="black-phoenix"],[data-manager-edition="distance"],[data-manager-edition="fourkaos"],[data-manager-edition="playoffs-nbb"],[data-manager-edition="toninho-borbo-biplano"]) .manager-campaign-card > div { display: grid; gap: 7px; }
+.memora-manager-page .manager-campaign-details { width: 100%; }
+.memora-manager-page .manager-campaign-details .alberto-campaign-values strong { color: #e98628; font-size: 1.15rem; }
+.memora-manager-page .manager-campaign-details button { justify-self: start; }
 .memora-manager-page:is([data-manager-edition="alberto-mina"],[data-manager-edition="vito-quintans"],[data-manager-edition="aura"],[data-manager-edition="black-phoenix"],[data-manager-edition="distance"],[data-manager-edition="fourkaos"],[data-manager-edition="playoffs-nbb"],[data-manager-edition="toninho-borbo-biplano"]) .manager-campaign-card button:disabled { opacity: .65; cursor: default; }
 .memora-manager-page:is([data-manager-edition="alberto-mina"],[data-manager-edition="vito-quintans"],[data-manager-edition="aura"],[data-manager-edition="black-phoenix"],[data-manager-edition="distance"],[data-manager-edition="fourkaos"],[data-manager-edition="playoffs-nbb"],[data-manager-edition="toninho-borbo-biplano"]) .manager-accordion-panel[hidden] { display: none; }
 .memora-manager-page:is([data-manager-edition="alberto-mina"],[data-manager-edition="vito-quintans"],[data-manager-edition="aura"],[data-manager-edition="black-phoenix"],[data-manager-edition="distance"],[data-manager-edition="fourkaos"],[data-manager-edition="playoffs-nbb"],[data-manager-edition="toninho-borbo-biplano"])::after {
@@ -2873,3 +2876,68 @@ html[data-manager-theme="light"] .memora-manager-page[data-manager-edition] .man
 @media (max-width: 500px) { .memora-manager-page[data-manager-edition="playoffs-nbb"] .manager-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .memora-manager-page .manager-shop-product .manager-product-prices { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 .memora-manager-page .manager-shop-product .manager-product-prices .manager-points-price { padding-left: 9px; border-left: 1px solid var(--manager-panel-border); color: var(--manager-text-muted); font-size: .85rem; }
+
+/* Edition titles follow the typography and artwork used in the home carousel. */
+@font-face {
+  font-family: "Outfit SemiBold";
+  src: url("../../fontes/Outfit-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+.memora-manager-page .manager-hero-copy #manager-title {
+  font-family: "Outfit SemiBold", Arial, sans-serif;
+  font-weight: 600;
+}
+.memora-manager-page .manager-title-logo {
+  display: block;
+  width: min(100%, 340px);
+  max-height: none;
+}
+.memora-manager-page[data-manager-edition="fourkaos"] .manager-title-logo { width: min(100%, 390px); }
+.memora-manager-page[data-manager-edition="aura"] .manager-title-logo { width: min(100%, 300px); }
+.memora-manager-page[data-manager-edition="distance"] .manager-title-logo { width: min(100%, 520px); border-radius: 8px; }
+.memora-manager-page[data-manager-edition="playoffs-nbb"] .manager-hero-copy #manager-title {
+  display: grid;
+  width: min(100%, 620px);
+  font-size: clamp(1rem, 2.2vw, 2.4rem);
+  line-height: .88;
+}
+.memora-manager-page .manager-title-subtitle {
+  margin-top: 10px;
+  color: #f3bb24;
+  font-family: Manrope, sans-serif;
+  font-size: .38em;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.15;
+}
+
+.memora-manager-page[data-manager-edition="vito-quintans"] .manager-hero-copy #manager-title {
+  font-family: "RetroSignature", cursive;
+  font-size: clamp(3.1rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.memora-manager-page .manager-shop-product { position: relative; }
+.memora-manager-page .manager-shop-remove {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+  background: rgba(15, 15, 20, .75);
+  color: #fff;
+  font: 400 24px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.memora-manager-page .manager-shop-remove:hover,
+.memora-manager-page .manager-shop-remove:focus-visible { background: #a62439; outline: 2px solid #fff; outline-offset: 2px; }

@@ -98,7 +98,7 @@
   height: var(--header-height);
   overflow: visible;
   padding: 0;
-  border-bottom: 1px solid var(--header-border);
+  border-bottom: 1px solid transparent;
   background: var(--header-bg);
   color: var(--header-text);
   box-shadow: none;
@@ -110,7 +110,7 @@
 .ecosystem-header.is-scrolled,
 html.has-nav-scrolled .ecosystem-header {
   padding: 0;
-  border-bottom-color: var(--header-border);
+  border-bottom-color: transparent;
   background: var(--header-bg-scrolled);
   box-shadow: var(--header-shadow);
 }

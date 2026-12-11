@@ -65,7 +65,8 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1120 && !mobileMenu.hidden) closeMenu();
+      const desktopBreakpoint = header?.classList.contains("memora-unified-header") ? 1400 : 1120;
+      if (window.innerWidth > desktopBreakpoint && !mobileMenu.hidden) closeMenu();
     });
   }
 })();
