@@ -45,16 +45,17 @@
         <div class="event-hex-frame hex-frame">
           <div class="event-image hex-primary">
             <img src="${event.image}" alt="${event.title}" loading="lazy" style="object-position: ${event.objectPosition || "center"}">
-            <span class="event-tag hex-icon">${event.tag}</span>
+            <span class="event-tag hex-icon">Exemplo</span>
             <button class="event-favorite${favorites.has(event.title) ? " active" : ""}" type="button" aria-label="${favorites.has(event.title) ? "Remover dos favoritos" : "Favoritar"} ${event.title}" aria-pressed="${favorites.has(event.title)}" data-favorite="${event.title}">${favorites.has(event.title) ? "♥" : "♡"}</button>
           </div>
         </div>
         <div class="event-body">
-          <span class="event-date">${event.date}</span>
+          <span class="event-date">${event.fictional ? `${event.date} · FICTÍCIO` : "Evento demonstrativo"}</span>
           <h3>${event.title}</h3>
+          ${event.description ? `<p class="event-description">${event.description}</p>` : ""}
           <p class="event-location">${locationIcon}${event.location}</p>
           <div class="event-bottom">
-            <div class="event-price"><small>Ingressos a partir de</small><strong>${event.price}</strong></div>
+            <div class="event-price"><small>Disponibilidade</small><strong>Em breve</strong></div>
             <a class="event-arrow" href="em-breve.html" aria-label="Ver ${event.title}">→</a>
           </div>
         </div>
@@ -67,7 +68,7 @@
     const term = normalize(searchInput ? searchInput.value.trim() : "");
     const filtered = data.events.filter((event) => {
       const matchesCategory = activeCategory === "Todos" || event.category === activeCategory;
-      const haystack = normalize(`${event.title} ${event.category} ${event.location}`);
+      const haystack = normalize(`${event.title} ${event.category} ${event.location} ${event.description || ""}`);
       return matchesCategory && (!term || haystack.includes(term));
     });
     eventGrid.innerHTML = filtered.map(eventMarkup).join("");
@@ -114,11 +115,11 @@
     image.style.objectPosition = item.objectPosition || "center";
     hero.querySelector(".event-kicker").textContent = `${item.category} • ${item.location.split(" • ").pop()}`;
     hero.querySelector(".featured-content h2").textContent = item.title;
-    hero.querySelector(".featured-content p").textContent = item.location;
+    hero.querySelector(".featured-content p").textContent = item.description || item.location;
     const meta = hero.querySelectorAll(".featured-meta span");
-    meta[0].textContent = parts[0];
-    meta[1].textContent = parts[parts.length - 1];
-    hero.querySelector(".floating-ticket strong").textContent = item.price;
+    meta[0].textContent = item.fictional ? parts[0] : "EXEMPLO";
+    meta[1].textContent = item.fictional ? "FICTÍCIO" : "EM BREVE";
+    hero.querySelector(".floating-ticket strong").textContent = "Em breve";
     hero.querySelector("[data-hero-counter]").textContent = `${String(heroIndex + 1).padStart(2, "0")} / ${String(data.events.length).padStart(2, "0")}`;
     favorite.dataset.favorite = item.title;
     const saved = favorites.has(item.title);

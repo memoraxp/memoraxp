@@ -12,6 +12,17 @@ window.MEMORA_TICKET_DATA = {
   ],
   events: [
     {
+      title: "Guns N’ Roses Experience",
+      category: "Música",
+      date: "26 DEZ • SÁBADO • 19:30",
+      location: "A Toca Bar e Petiscaria",
+      description: "Abertura: Insid Out • Show principal: Red Heart",
+      image: "assets/images/tickets/guns-experience-referencia.png",
+      objectPosition: "center",
+      tag: "Evento fictício",
+      fictional: true
+    },
+    {
       title: "Fourkaos — Live Experience",
       category: "Música",
       date: "26 SET • SÁBADO • 20:00",
